@@ -1,0 +1,373 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Collection {
+  id                String    @id @default(cuid())
+  name              String
+  description       String?
+  symbol            String
+  contractAddress   String?   @unique
+  creatorId         String
+  ownerId           String
+  imageUrl          String?
+  bannerUrl         String?
+  websiteUrl        String?
+  maxSupply         Int?
+  mintPrice         Decimal?  @db.Decimal(18, 8)
+  royaltyPercentage Decimal   @default(0) @db.Decimal(5, 2)
+  isPublic          Boolean   @default(true)
+  isVerified        Boolean   @default(false)
+  totalVolume       Decimal   @default(0) @db.Decimal(18, 8)
+  floorPrice        Decimal?  @db.Decimal(18, 8)
+  itemCount         Int       @default(0)
+  ownerCount        Int       @default(0)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  nfts              Nft[]
+  royalties         Royalty[]
+
+  @@index([creatorId])
+  @@index([isPublic, isVerified])
+  @@index([createdAt])
+  @@map("collections")
+}
+
+model Nft {
+  id                  String               @id @default(cuid())
+  tokenId             BigInt
+  contractAddress     String
+  collectionId        String?
+  ownerId             String
+  creatorId           String
+  name                String
+  description         String?
+  mediaType           String
+  imageUrl            String
+  mediaUrl            String
+  animationUrl        String?
+  fileSize            BigInt?
+  fileFormat          String?
+  duration            Int?
+  dimensions          String?
+  metadataUri         String
+  metadataHash        String?
+  mediaIpfsHash       String?
+  blockchain          String               @default("polygon")
+  tokenStandard       String               @default("ERC721")
+  mintTransactionHash String?
+  blockNumber         BigInt?
+  currentPrice        Decimal?             @db.Decimal(18, 8)
+  lastSalePrice       Decimal?             @db.Decimal(18, 8)
+  isForSale           Boolean              @default(false)
+  isAuctionActive     Boolean              @default(false)
+  isExplicit          Boolean              @default(false)
+  isFlagged           Boolean              @default(false)
+  moderationStatus    String               @default("pending")
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  lastTransferAt      DateTime?
+  auctions            Auction[]
+  bids                Bid[]
+  marketplaceListings MarketplaceListing[]
+  attributes          NftAttribute[]
+  likes               NftLike[]
+  views               NftView[]
+  collection          Collection?          @relation(fields: [collectionId], references: [id])
+  offers              Offer[]
+  royalties           Royalty[]
+  transactions        Transaction[]
+
+  @@unique([tokenId, contractAddress])
+  @@index([ownerId])
+  @@index([creatorId])
+  @@index([collectionId])
+  @@index([isForSale])
+  @@index([mediaType])
+  @@index([createdAt])
+  @@index([currentPrice])
+  @@map("nfts")
+}
+
+model NftAttribute {
+  id          String  @id @default(cuid())
+  nftId       String
+  traitType   String
+  value       String
+  displayType String?
+  maxValue    String?
+  nft         Nft     @relation(fields: [nftId], references: [id], onDelete: Cascade)
+
+  @@index([nftId])
+  @@index([traitType])
+  @@index([value])
+  @@map("nft_attributes")
+}
+
+model MarketplaceListing {
+  id              String    @id @default(cuid())
+  nftId           String
+  sellerId        String
+  price           Decimal   @db.Decimal(18, 8)
+  currency        String    @default("MATIC")
+  listingType     String
+  status          String    @default("active")
+  startTime       DateTime  @default(now())
+  endTime         DateTime?
+  soldTo          String?
+  soldPrice       Decimal?  @db.Decimal(18, 8)
+  soldAt          DateTime?
+  transactionHash String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  nft             Nft       @relation(fields: [nftId], references: [id])
+  offers          Offer[]
+
+  @@index([nftId])
+  @@index([sellerId])
+  @@index([status])
+  @@index([price])
+  @@index([createdAt])
+  @@map("marketplace_listings")
+}
+
+model Auction {
+  id              String    @id @default(cuid())
+  nftId           String
+  sellerId        String
+  auctionType     String
+  startPrice      Decimal   @db.Decimal(18, 8)
+  reservePrice    Decimal?  @db.Decimal(18, 8)
+  currentPrice    Decimal   @db.Decimal(18, 8)
+  startTime       DateTime
+  endTime         DateTime
+  duration        Int
+  status          String    @default("active")
+  isExtended      Boolean   @default(false)
+  winnerId        String?
+  winningBid      Decimal?  @db.Decimal(18, 8)
+  finalizedAt     DateTime?
+  transactionHash String?
+  bidCount        Int       @default(0)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  nft             Nft       @relation(fields: [nftId], references: [id])
+  bids            Bid[]
+
+  @@index([nftId])
+  @@index([sellerId])
+  @@index([status])
+  @@index([endTime])
+  @@index([currentPrice])
+  @@map("auctions")
+}
+
+model Bid {
+  id        String    @id @default(cuid())
+  auctionId String?
+  nftId     String
+  bidderId  String
+  amount    Decimal   @db.Decimal(18, 8)
+  currency  String    @default("MATIC")
+  status    String    @default("active")
+  isWinning Boolean   @default(false)
+  createdAt DateTime  @default(now())
+  expiresAt DateTime?
+  auction   Auction?  @relation(fields: [auctionId], references: [id])
+  nft       Nft       @relation(fields: [nftId], references: [id])
+
+  @@index([auctionId])
+  @@index([nftId])
+  @@index([bidderId])
+  @@index([amount])
+  @@index([createdAt])
+  @@map("bids")
+}
+
+model Offer {
+  id          String              @id @default(cuid())
+  nftId       String
+  listingId   String?
+  offererId   String
+  amount      Decimal             @db.Decimal(18, 8)
+  currency    String              @default("MATIC")
+  status      String              @default("pending")
+  expiresAt   DateTime
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  respondedAt DateTime?
+  listing     MarketplaceListing? @relation(fields: [listingId], references: [id])
+  nft         Nft                 @relation(fields: [nftId], references: [id])
+
+  @@index([nftId])
+  @@index([listingId])
+  @@index([offererId])
+  @@index([status])
+  @@index([amount])
+  @@index([expiresAt])
+  @@map("offers")
+}
+
+model Transaction {
+  id              String   @id @default(cuid())
+  nftId           String
+  fromAddress     String
+  toAddress       String
+  fromUserId      String?
+  toUserId        String?
+  transactionType String
+  amount          Decimal? @db.Decimal(18, 8)
+  currency        String?  @default("MATIC")
+  transactionHash String   @unique
+  blockNumber     BigInt
+  gasUsed         BigInt?
+  gasPrice        Decimal? @db.Decimal(18, 8)
+  marketplaceFee  Decimal? @db.Decimal(18, 8)
+  royaltyFee      Decimal? @db.Decimal(18, 8)
+  createdAt       DateTime @default(now())
+  blockTimestamp  DateTime
+  nft             Nft      @relation(fields: [nftId], references: [id])
+
+  @@index([nftId])
+  @@index([fromAddress])
+  @@index([toAddress])
+  @@index([transactionType])
+  @@index([blockTimestamp])
+  @@index([amount])
+  @@map("transactions")
+}
+
+model Royalty {
+  id               String      @id @default(cuid())
+  collectionId     String?
+  nftId            String?
+  recipientAddress String
+  recipientUserId  String?
+  percentage       Decimal     @db.Decimal(5, 2)
+  isActive         Boolean     @default(true)
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+  collection       Collection? @relation(fields: [collectionId], references: [id])
+  nft              Nft?        @relation(fields: [nftId], references: [id])
+
+  @@index([collectionId])
+  @@index([nftId])
+  @@index([recipientAddress])
+  @@map("royalties")
+}
+
+model NftLike {
+  id        String   @id @default(cuid())
+  nftId     String
+  userId    String
+  createdAt DateTime @default(now())
+  nft       Nft      @relation(fields: [nftId], references: [id], onDelete: Cascade)
+
+  @@unique([nftId, userId])
+  @@index([nftId])
+  @@index([userId])
+  @@map("nft_likes")
+}
+
+model NftView {
+  id           String   @id @default(cuid())
+  nftId        String
+  userId       String?
+  ipAddress    String?
+  userAgent    String?
+  referer      String?
+  viewDuration Int?
+  createdAt    DateTime @default(now())
+  nft          Nft      @relation(fields: [nftId], references: [id], onDelete: Cascade)
+
+  @@index([nftId])
+  @@index([userId])
+  @@index([createdAt])
+  @@map("nft_views")
+}
+
+model Follow {
+  id          String   @id @default(cuid())
+  followerId  String
+  followingId String
+  createdAt   DateTime @default(now())
+
+  @@unique([followerId, followingId])
+  @@index([followerId])
+  @@index([followingId])
+  @@map("follows")
+}
+
+model Category {
+  id          String     @id @default(cuid())
+  name        String     @unique
+  slug        String     @unique
+  description String?
+  imageUrl    String?
+  parentId    String?
+  nftCount    Int        @default(0)
+  isActive    Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  parent      Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id])
+  children    Category[] @relation("CategoryHierarchy")
+
+  @@index([parentId])
+  @@index([slug])
+  @@map("categories")
+}
+
+model Analytics {
+  id              String   @id @default(cuid())
+  entityType      String
+  entityId        String
+  views           Int      @default(0)
+  likes           Int      @default(0)
+  shares          Int      @default(0)
+  totalSaleVolume Decimal  @default(0) @db.Decimal(18, 8)
+  averagePrice    Decimal? @db.Decimal(18, 8)
+  saleCount       Int      @default(0)
+  date            DateTime @db.Date
+  periodType      String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([entityType, entityId, date, periodType])
+  @@index([entityType, entityId])
+  @@index([date])
+  @@map("analytics")
+}
+
+model Activity {
+  id           String   @id @default(cuid())
+  userId       String
+  activityType String
+  entityType   String
+  entityId     String
+  metadata     Json?
+  createdAt    DateTime @default(now())
+
+  @@index([userId])
+  @@index([activityType])
+  @@index([createdAt])
+  @@index([entityType, entityId])
+  @@map("activities")
+}
+
+model SystemConfig {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String
+  dataType    String   @default("string")
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("system_config")
+}

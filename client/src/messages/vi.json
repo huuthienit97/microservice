@@ -1,0 +1,2527 @@
+{
+  "Common": {
+    "loading": "Đang tải...",
+    "error": "Lỗi",
+    "success": "Thành công",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "edit": "Sửa",
+    "create": "Tạo",
+    "update": "Cập nhật",
+    "submit": "Gửi",
+    "close": "Đóng",
+    "confirm": "Xác nhận",
+    "yes": "Có",
+    "no": "Không",
+    "back": "Quay lại",
+    "next": "Tiếp theo",
+    "previous": "Trước đó",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "clear": "Xóa",
+    "export": "Xuất",
+    "import": "Nhập",
+    "download": "Tải xuống",
+    "upload": "Tải lên"
+  },
+  "Navigation": {
+    "home": "Trang chủ",
+    "dashboard": "Bảng điều khiển",
+    "blogs": "Bài viết",
+    "profile": "Hồ sơ",
+    "settings": "Cài đặt",
+    "logout": "Đăng xuất",
+    "login": "Đăng nhập",
+    "register": "Đăng ký",
+    "admin": "Quản trị",
+    "users": "Người dùng",
+    "organizations": "Tổ chức",
+    "roles": "Vai trò",
+    "storage": "Lưu trữ",
+    "personalProfile": "Hồ sơ cá nhân",
+    "adminDashboard": "Bảng điều khiển Quản trị",
+    "blogManagement": "Quản lý Bài viết",
+    "userManagement": "Quản lý Users",
+    "storageManagement": "Quản lý Storage",
+    "enterpriseSystem": "NEXTVISION AI",
+    "nftChallenge": "NextVision AI Challenge",
+    "challengeManagement": "Quản lý Cuộc thi",
+    "drive": "Drive"
+  },
+  "AdminChallenges": {
+    "title": "Challenge Management",
+    "subtitle": "Quản lý và giám sát tất cả challenges trong hệ thống",
+    "totalChallenges": "Tổng số Challenges",
+    "published": "Đã xuất bản",
+    "draft": "Bản nháp",
+    "active": "Đang hoạt động",
+    "quickCreate": "Tạo nhanh",
+    "createNewChallenge": "Tạo Challenge mới",
+    "registrationRequests": "Yêu cầu đăng ký",
+    "pendingRequests": "Yêu cầu chờ duyệt",
+    "detailsTab": "Chi tiết Challenge",
+    "roundsTab": "Quản lý vòng thi",
+    "participantsTab": "Quản lý thí sinh",
+    "registrationRequestsTab": "Yêu cầu đăng ký",
+    "submissionsTab": "Quản lý bài nộp",
+    "editChallenge": "Chỉnh sửa Challenge",
+    "backToChallenges": "← Quay lại Challenges",
+    "confirmDelete": "Xác nhận xóa",
+    "deleteWarning": "Bạn có chắc chắn muốn xóa &ldquo;{title}&rdquo;? Hành động này không thể hoàn tác.",
+    "delete": "Xóa",
+    "loading": "Đang tải...",
+    "authenticating": "Đang xác thực...",
+    "checkingAccess": "Đang kiểm tra quyền truy cập...",
+    "pleaseLogin": "Vui lòng đăng nhập",
+    "loginRequired": "Yêu cầu đăng nhập",
+    "denied": "Truy cập bị từ chối",
+    "noPermission": "Bạn không có quyền truy cập trang này",
+    "requiredRole": "Yêu cầu vai trò: Manager hoặc Admin",
+    "currentRoles": "Vai trò hiện tại:",
+    "backToMain": "Quay lại trang chính",
+    "profile": "Hồ sơ"
+  },
+  "Auth": {
+    "signInWithGoogle": "Đăng nhập với Google",
+    "signUpWithGoogle": "Đăng ký với Google",
+    "orContinueWith": "Hoặc tiếp tục với",
+    "googleSignInError": "Đăng nhập Google thất bại. Vui lòng thử lại.",
+    "signingIn": "Đang đăng nhập...",
+    "processingGoogleSignIn": "Đang xử lý đăng nhập Google...",
+    "pleaseWait": "Vui lòng đợi trong khi chúng tôi hoàn tất xác thực.",
+    "authenticationFailed": "Xác thực thất bại",
+    "redirectingToLogin": "Chuyển hướng đến trang đăng nhập...",
+    "signUpSuccess": "Tạo tài khoản thành công!",
+    "signInSuccess": "Đăng nhập thành công!",
+    "login": {
+      "title": "Đăng Nhập",
+      "subtitle": "Đăng nhập vào tài khoản của bạn",
+      "email": "Địa chỉ Email",
+      "password": "Mật khẩu",
+      "emailPlaceholder": "Nhập email của bạn",
+      "passwordPlaceholder": "Nhập mật khẩu của bạn",
+      "forgotPassword": "Quên mật khẩu?",
+      "noAccount": "Chưa có tài khoản?",
+      "signUp": "Đăng ký",
+      "signingIn": "Đang đăng nhập...",
+      "success": "Đăng nhập thành công! Đang chuyển hướng...",
+      "invalidCredentials": "Email hoặc mật khẩu không đúng",
+      "serverError": "Đã xảy ra lỗi máy chủ"
+    },
+    "register": {
+      "title": "Tạo Tài Khoản",
+      "subtitle": "Tạo tài khoản mới để bắt đầu",
+      "firstName": "Tên",
+      "lastName": "Họ",
+      "email": "Địa chỉ Email", 
+      "password": "Mật khẩu",
+      "confirmPassword": "Xác nhận mật khẩu",
+      "firstNamePlaceholder": "Nhập tên của bạn",
+      "lastNamePlaceholder": "Nhập họ của bạn",
+      "emailPlaceholder": "Nhập email của bạn",
+      "passwordPlaceholder": "Nhập mật khẩu của bạn",
+      "confirmPasswordPlaceholder": "Xác nhận mật khẩu của bạn",
+      "hasAccount": "Đã có tài khoản?",
+      "signIn": "Đăng nhập",
+      "noAccount": "Chưa có tài khoản?",
+      "signUpFree": "Đăng ký miễn phí",
+      "creating": "Đang tạo tài khoản...",
+      "success": "Đăng ký thành công! Vui lòng đăng nhập.",
+      "passwordMismatch": "Mật khẩu không khớp",
+      "emailExists": "Email đã tồn tại"
+    },
+    "forgotPassword": {
+      "title": "Quên mật khẩu?",
+      "subtitle": "Nhập email để nhận hướng dẫn đặt lại",
+      "email": "Địa chỉ Email",
+      "emailPlaceholder": "Nhập email của bạn",
+      "sendInstructions": "Gửi hướng dẫn",
+      "backToLogin": "Nhớ mật khẩu rồi? Đăng nhập ngay",
+      "success": "Hướng dẫn đặt lại đã được gửi đến email của bạn"
+    },
+    "verifyEmail": {
+      "title": "Xác Thực Email",
+      "subtitle": "Vui lòng kiểm tra email và nhấn vào liên kết xác thực",
+      "resend": "Gửi lại Email",
+      "backToLogin": "Quay lại đăng nhập"
+    }
+  },
+  "Dashboard": {
+    "title": "Bảng Điều Khiển",
+    "welcome": "Chào mừng trở lại!",
+    "overview": "Tổng quan",
+    "recentActivity": "Hoạt động gần đây",
+    "quickActions": "Thao tác nhanh",
+    "statistics": "Thống kê",
+    "viewProfile": "Xem hồ sơ",
+    "manageFiles": "Quản lý tệp"
+  },
+  "Profile": {
+    "title": "Hồ Sơ",
+    "personalInfo": "Thông tin cá nhân",
+    "contactInfo": "Thông tin liên hệ",
+    "securitySettings": "Cài đặt bảo mật",
+    "firstName": "Tên",
+    "lastName": "Họ",
+    "email": "Email",
+    "phone": "Số điện thoại",
+    "bio": "Tiểu sử",
+    "location": "Địa điểm",
+    "website": "Website",
+    "timezone": "Múi giờ",
+    "language": "Ngôn ngữ",
+    "notifications": "Thông báo",
+    "privacy": "Quyền riêng tư",
+    "updateProfile": "Cập nhật hồ sơ",
+    "changePassword": "Đổi mật khẩu",
+    "profileUpdated": "Hồ sơ đã được cập nhật thành công",
+    "currentPassword": "Mật khẩu hiện tại",
+    "newPassword": "Mật khẩu mới",
+    "confirmNewPassword": "Xác nhận mật khẩu mới",
+    "passwordChanged": "Mật khẩu đã được thay đổi thành công",
+    
+    "tabs": {
+      "profile": "Thông tin cá nhân",
+      "organization": "Tổ chức doanh nghiệp",
+      "password": "Đổi mật khẩu",
+      "security": "Cài đặt bảo mật"
+    },
+    
+    "sections": {
+      "basicInfo": "Thông tin cơ bản",
+      "contactInfo": "Thông tin liên hệ",
+      "addressInfo": "Thông tin địa chỉ",
+      "preferences": "Cài đặt cá nhân"
+    },
+    
+    "fields": {
+      "firstName": "Họ",
+      "lastName": "Tên",
+      "displayName": "Tên hiển thị",
+      "bio": "Tiểu sử",
+      "phone": "Số điện thoại",
+      "dateOfBirth": "Ngày sinh",
+      "address": "Địa chỉ",
+      "city": "Thành phố",
+      "country": "Quốc gia",
+      "timezone": "Múi giờ",
+      "language": "Ngôn ngữ"
+    },
+    
+    "placeholders": {
+      "firstName": "Nhập họ của bạn",
+      "lastName": "Nhập tên của bạn",
+      "displayName": "Tên hiển thị công khai (tùy chọn)",
+      "bio": "Viết vài dòng về bản thân bạn...",
+      "phone": "0123456789",
+      "address": "Số nhà, tên đường, quận/huyện...",
+      "city": "Hồ Chí Minh, Hà Nội, Đà Nẵng...",
+      "selectCountry": "Chọn quốc gia",
+      "selectTimezone": "Chọn múi giờ"
+    },
+    
+    "status": {
+      "notUpdated": "Chưa cập nhật",
+      "required": "Bắt buộc",
+      "optional": "Tùy chọn"
+    },
+    
+    "actions": {
+      "edit": "Chỉnh sửa",
+      "save": "Lưu",
+      "saving": "Đang lưu...",
+      "cancel": "Hủy",
+      "uploadAvatar": "Tải lên ảnh đại diện",
+      "changeAvatar": "Thay đổi ảnh đại diện"
+    },
+    
+    "messages": {
+      "profileLoading": "Đang tải thông tin profile...",
+      "profileLoadFailed": "Không thể tải thông tin profile",
+      "profileAutoCreating": "Đang tự động tạo profile...",
+      "profileAutoCreateFailed": "Không thể tải thông tin profile",
+      "profileSaving": "Đang cập nhật thông tin...",
+      "profileSaveSuccess": "Cập nhật thông tin thành công!",
+      "profileSaveFailed": "Không thể cập nhật thông tin",
+      "accessDenied": "Truy cập bị từ chối",
+      "loginRequired": "Bạn cần đăng nhập để truy cập trang này.",
+      "goToLogin": "Đăng nhập"
+    },
+    
+    "headers": {
+      "accountSettings": "Cài đặt tài khoản",
+      "profileCompletion": "Hoàn thiện hồ sơ",
+      "lastUpdated": "Cập nhật lần cuối",
+      "profileDetails": "Chi tiết thông tin"
+    },
+    
+    "verification": {
+      "emailVerified": "Email đã xác thực",
+      "emailNotVerified": "Email chưa xác thực"
+    },
+    
+    "business": {
+      "title": "Thông tin doanh nghiệp",
+      "basicInfo": "Thông tin cơ bản",
+      "contactInfo": "Liên hệ",
+      "businessInfo": "Thông tin kinh doanh",
+      "systemLimits": "Giới hạn hệ thống",
+      "modificationRequest": "Yêu cầu chỉnh sửa thông tin",
+      "lastUpdated": "Cập nhật lần cuối",
+      "editInfo": "Chỉnh sửa thông tin",
+      "viewDetails": "Xem chi tiết",
+      "manageOrganization": "Quản lý tổ chức",
+      
+      "status": {
+        "active": "Hoạt động",
+        "inactive": "Tạm dừng",
+        "pending": "Đang chờ duyệt",
+        "approved": "Đã được duyệt",
+        "rejected": "Bị từ chối"
+      },
+      
+      "fields": {
+        "industry": "Ngành nghề",
+        "employees": "Nhân viên",
+        "annualRevenue": "Doanh thu năm",
+        "maxUsers": "Tối đa người dùng",
+        "maxTeams": "Tối đa teams",
+        "maxProjects": "Tối đa dự án",
+        "adminNote": "Ghi chú"
+      },
+      
+      "noOrganization": {
+        "title": "Chưa thuộc tổ chức nào",
+        "description": "Bạn chưa thuộc về tổ chức nào hoặc chưa có yêu cầu tạo tổ chức nào được phê duyệt.",
+        "createRequest": "Tạo yêu cầu tổ chức"
+      },
+      
+      "loadingError": "Không thể tải thông tin doanh nghiệp"
+    }
+  },
+  
+  "Organization": {
+    "title": "Quản lý tổ chức doanh nghiệp",
+    "description": "Tạo và quản lý các yêu cầu thành lập tổ chức doanh nghiệp của bạn.",
+    
+    "actions": {
+      "createRequest": "Tạo yêu cầu mới",
+      "viewDetail": "Chi tiết",
+      "tryAgain": "Thử lại",
+      "loginAgain": "Đăng nhập lại"
+    },
+    
+    "empty": {
+      "title": "Chưa có yêu cầu tổ chức nào",
+      "description": "Tạo yêu cầu đầu tiên để thành lập tổ chức doanh nghiệp của bạn."
+    },
+    
+    "list": {
+      "title": "Danh sách yêu cầu tổ chức",
+      "businessType": "Loại hình",
+      "createdAt": "Tạo lúc",
+      "adminNote": "Ghi chú từ admin"
+    },
+    
+    "status": {
+      "pending": "Đang chờ",
+      "approved": "Đã duyệt", 
+      "rejected": "Từ chối",
+      "more_info_required": "Cần thêm thông tin"
+    },
+    
+    "messages": {
+      "loading": "Đang tải...",
+      "invalidData": "Dữ liệu không hợp lệ từ server",
+      "loadError": "Có lỗi xảy ra khi tải dữ liệu",
+      "sessionExpired": "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
+      "loadDataError": "Lỗi tải dữ liệu",
+      "loginRequired": "Yêu cầu đăng nhập"
+    }
+  },
+  
+  "Password": {
+    "title": "Đổi mật khẩu", 
+    "description": "Cập nhật mật khẩu của bạn để bảo mật tài khoản",
+    
+    "fields": {
+      "currentPassword": "Mật khẩu hiện tại",
+      "newPassword": "Mật khẩu mới",
+      "confirmPassword": "Xác nhận mật khẩu mới"
+    },
+    
+    "placeholders": {
+      "currentPassword": "Nhập mật khẩu hiện tại",
+      "newPassword": "Nhập mật khẩu mới", 
+      "confirmPassword": "Nhập lại mật khẩu mới"
+    },
+    
+    "requirements": {
+      "title": "Yêu cầu mật khẩu:",
+      "length": "Ít nhất 8 ký tự",
+      "uppercase": "Chữ hoa",
+      "lowercase": "Chữ thường", 
+      "number": "Số",
+      "special": "Ký tự đặc biệt"
+    },
+    
+    "actions": {
+      "update": "Cập nhật mật khẩu",
+      "updating": "Đang cập nhật..."
+    },
+    
+    "messages": {
+      "fillAllFields": "Vui lòng điền đầy đủ thông tin",
+      "passwordMismatch": "Mật khẩu xác nhận không khớp",
+      "requirementsFailed": "Mật khẩu mới không đáp ứng yêu cầu bảo mật",
+      "updateSuccess": "Đổi mật khẩu thành công! Vui lòng đăng nhập lại.",
+      "updateFailed": "Đổi mật khẩu thất bại. Vui lòng kiểm tra mật khẩu hiện tại."
+    }
+  },
+  
+  "Security": {
+    "overview": {
+      "title": "Tổng quan bảo mật",
+      "description": "Kiểm tra và cài đặt các tính năng bảo mật cho tài khoản của bạn"
+    },
+    
+    "email": {
+      "title": "Đổi email",
+      "description": "Cập nhật địa chỉ email của tài khoản",
+      "currentEmail": "Email hiện tại",
+      "newEmail": "Email mới",
+      "changeEmail": "Đổi email",
+      "verified": "Đã xác thực",
+      "notVerified": "Chưa xác thực",
+      "sendVerification": "Gửi email xác thực",
+      "sending": "Đang gửi...",
+      "currentPassword": "Mật khẩu hiện tại"
+    },
+    
+    "twoFactor": {
+      "title": "Xác thực 2 lớp",
+      "enabled": "Đã bật",
+      "disabled": "Chưa bật",
+      "enable": "Bật",
+      "disable": "Tắt",
+      "processing": "Đang xử lý..."
+    },
+    
+    "sessions": {
+      "title": "Phiên đăng nhập",
+      "description": "Quản lý các thiết bị đã đăng nhập vào tài khoản của bạn",
+      "logoutAll": "Đăng xuất tất cả",
+      "logout": "Đăng xuất",
+      "current": "Hiện tại",
+      "lastActive": "Hoạt động cuối",
+      "justNow": "Vừa xong",
+      "minutesAgo": "phút trước", 
+      "hoursAgo": "giờ trước",
+      "daysAgo": "ngày trước"
+    },
+    
+    "recommendations": {
+      "title": "Khuyến nghị bảo mật",
+      "enable2FA": {
+        "title": "Bật xác thực 2 lớp",
+        "description": "Tăng cường bảo mật tài khoản bằng cách bật xác thực 2 lớp. Điều này giúp bảo vệ tài khoản của bạn ngay cả khi mật khẩu bị lộ."
+      },
+      "checkSessions": {
+        "title": "Thường xuyên kiểm tra phiên đăng nhập", 
+        "description": "Định kỳ kiểm tra các thiết bị đã đăng nhập và đăng xuất các thiết bị không còn sử dụng."
+      },
+      "strongPassword": {
+        "title": "Sử dụng mật khẩu mạnh",
+        "description": "Đặt mật khẩu phức tạp với ít nhất 8 ký tự, bao gồm chữ hoa, chữ thường, số và ký tự đặc biệt."
+      }
+    },
+    
+    "actions": {
+      "cancel": "Hủy", 
+      "update": "Cập nhật email",
+      "updating": "Đang cập nhật..."
+    },
+    
+    "messages": {
+      "fillAllFields": "Vui lòng điền đầy đủ thông tin",
+      "emailMustBeDifferent": "Email mới phải khác email hiện tại",
+      "emailChangeSuccess": "Đổi email thành công!",
+      "emailChangeFailed": "Đổi email thất bại. Vui lòng kiểm tra lại thông tin.",
+      "verificationSent": "Email xác thực đã được gửi! Vui lòng kiểm tra hộp thư của bạn.",
+      "verificationFailed": "Không thể gửi email xác thực",
+      "2faEnabled": "Đã bật xác thực 2 lớp",
+      "2faDisabled": "Đã tắt xác thực 2 lớp", 
+      "2faToggleFailed": "Không thể thay đổi cài đặt xác thực 2 lớp",
+      "sessionTerminated": "Đã đăng xuất phiên làm việc thành công",
+      "sessionTerminateFailed": "Không thể đăng xuất phiên làm việc",
+      "allSessionsTerminated": "Đã đăng xuất {count} phiên làm việc khác",
+      "allSessionsTerminateFailed": "Không thể đăng xuất tất cả phiên làm việc khác",
+      "loadSessionsFailed": "Không thể tải danh sách phiên đăng nhập"
+    },
+    
+    "placeholders": {
+      "newEmail": "Nhập email mới",
+      "currentPassword": "Nhập mật khẩu hiện tại"
+    }
+  },
+  "Storage": {
+    "title": "Lưu Trữ",
+    "myFiles": "Tệp của tôi",
+    "upload": "Tải lên tệp",
+    "createFolder": "Tạo thư mục",
+    "folderName": "Tên thư mục",
+    "fileName": "Tên tệp",
+    "fileSize": "Kích thước tệp",
+    "dateModified": "Ngày sửa đổi",
+    "actions": "Thao tác",
+    "download": "Tải xuống",
+    "share": "Chia sẻ",
+    "rename": "Đổi tên",
+    "move": "Di chuyển",
+    "delete": "Xóa",
+    "preview": "Xem trước",
+    "dragDrop": "Kéo và thả tệp vào đây, hoặc nhấp để duyệt",
+    "uploading": "Đang tải lên...",
+    "uploadSuccess": "Tải lên tệp thành công",
+    "uploadError": "Tải lên thất bại",
+    "deleteConfirm": "Bạn có chắc chắn muốn xóa mục này?",
+    "deleteFileConfirm": "Bạn có chắc chắn muốn xóa tệp này?",
+    "deleteFilesConfirm": "Bạn có chắc chắn muốn xóa {count} tệp?",
+    "folderCreated": "Tạo thư mục thành công",
+    "itemRenamed": "Đổi tên mục thành công",
+    "itemDeleted": "Xóa mục thành công",
+    "quotaUsed": "Dung lượng đã sử dụng",
+    "quotaLimit": "Giới hạn dung lượng",
+    "gridView": "Xem dạng lưới",
+    "listView": "Xem dạng danh sách",
+    "keyboardShortcuts": "Phím tắt",
+    "refresh": "Làm mới",
+    "advancedSearch": "Tìm kiếm nâng cao",
+    "findDuplicates": "Tìm tệp trùng lặp",
+    "breadcrumb": "Đường dẫn",
+    "root": "Gốc",
+    "search": "Tìm kiếm tệp và thư mục...",
+    "ascending": "tăng dần",
+    "descending": "giảm dần",
+    "name": "Tên",
+    "date": "Ngày",
+    "size": "Kích thước",
+    "sortBy": "Sắp xếp theo:",
+    "noFiles": "Chưa có tệp nào",
+    "noFilesDesc": "Bắt đầu bằng việc tải lên tệp đầu tiên của bạn",
+    "dragDropDesc": "Kéo và thả tệp vào trang này hoặc sử dụng khu vực tải lên ở trên",
+    "noFilesFound": "Không tìm thấy tệp hoặc thư mục nào",
+    "tryAdjusting": "Thử điều chỉnh từ khóa tìm kiếm của bạn",
+    "clear": "Xóa",
+    "found": "Tìm thấy",
+    "and": "và",
+    "folders": "thư mục",
+    "files": "tệp",
+    "matching": "khớp với",
+    "in": "trong",
+    "clearAdvancedSearch": "Xóa tìm kiếm nâng cao",
+    "clearSearch": "Xóa tìm kiếm",
+    "storageInsights": "Thống kê lưu trữ",
+    "popularFileTypes": "Loại tệp phổ biến",
+    "thisWeek": "Tuần này",
+    "uploads": "Tải lên",
+    "foldersCreated": "Thư mục",
+    "findDuplicatesTip": "Tìm trùng lặp để tiết kiệm dung lượng",
+    "recentFiles": "Tệp gần đây",
+    "viewAllRecentFiles": "Xem tất cả tệp gần đây",
+    "myStorageAnalytics": "Thống kê lưu trữ của tôi",
+    "totalFiles": "Tổng số tệp",
+    "totalFolders": "Tổng số thư mục",
+    "storageUsed": "Dung lượng đã dùng",
+    "thisMonth": "Tháng này",
+    "fileTypesDistribution": "Phân bố loại tệp",
+    "activitySummary": "Tóm tắt hoạt động",
+    "today": "Hôm nay",
+    "thisMonthActivity": "Tháng này",
+    "filesCreatedToday": "Tệp được tạo hôm nay",
+    "activeChallenges": "Thách thức đang hoạt động",
+    "lastUpdated": "Cập nhật lần cuối:",
+    "refreshData": "Làm mới dữ liệu",
+    "duplicateFilesManager": "Quản lý tệp trùng lặp",
+    "advancedSearchTitle": "Tìm kiếm nâng cao",
+    "fileVersioning": "Phiên bản tệp"
+  },
+  "Admin": {
+    "title": "Bảng Điều Khiển Quản Trị",
+    "userManagement": "Quản lý người dùng",
+    "organizationManagement": "Quản lý tổ chức",
+    "roleManagement": "Quản lý vai trò",
+    "systemSettings": "Cài đặt hệ thống",
+    "users": {
+      "title": "Người dùng",
+      "totalUsers": "Tổng số người dùng",
+      "activeUsers": "Người dùng hoạt động",
+      "inactiveUsers": "Người dùng không hoạt động",
+      "createUser": "Tạo người dùng",
+      "editUser": "Sửa người dùng",
+      "deleteUser": "Xóa người dùng",
+      "userCreated": "Tạo người dùng thành công",
+      "userUpdated": "Cập nhật người dùng thành công",
+      "userDeleted": "Xóa người dùng thành công"
+    },
+    "organizations": {
+      "title": "Tổ chức",
+      "createOrganization": "Tạo tổ chức",
+      "editOrganization": "Sửa tổ chức",
+      "deleteOrganization": "Xóa tổ chức",
+      "organizationName": "Tên tổ chức",
+      "description": "Mô tả",
+      "status": "Trạng thái",
+      "members": "Thành viên",
+      "organizationCreated": "Tạo tổ chức thành công",
+      "organizationUpdated": "Cập nhật tổ chức thành công",
+      "organizationDeleted": "Xóa tổ chức thành công"
+    },
+    "roles": {
+      "title": "Vai trò",
+      "createRole": "Tạo vai trò",
+      "editRole": "Sửa vai trò",
+      "deleteRole": "Xóa vai trò",
+      "roleName": "Tên vai trò",
+      "permissions": "Quyền hạn",
+      "roleCreated": "Tạo vai trò thành công",
+      "roleUpdated": "Cập nhật vai trò thành công",
+      "roleDeleted": "Xóa vai trò thành công"
+    }
+  },
+  "HomePage": {
+    "checkingAuth": "Đang kiểm tra xác thực...",
+    "redirectingToDashboard": "Đang chuyển hướng đến Bảng điều khiển...",
+    "redirectingToLogin": "Đang chuyển hướng đến Đăng nhập...",
+    "locale": "Ngôn ngữ"
+  },
+  "Errors": {
+    "notFound": "Không tìm thấy trang",
+    "serverError": "Lỗi máy chủ nội bộ",
+    "networkError": "Lỗi kết nối mạng",
+    "unauthorized": "Truy cập không được phép",
+    "forbidden": "Truy cập bị cấm",
+    "tryAgain": "Thử lại",
+    "goHome": "Về trang chủ"
+  },
+  "Language": {
+    "switch": "Chuyển ngôn ngữ",
+    "english": "English",
+    "vietnamese": "Tiếng Việt"
+  },
+  "SEO": {
+    "site": {
+      "title": "NEXTVISION AI",
+      "tagline": "AI for Media, Music & Future",
+      "description": "Nền tảng AI tiên tiến cho sản xuất nội dung truyền thông và giải trí, cung cấp giải pháp toàn diện từ video quảng cáo đến âm nhạc và NFTs.",
+      "keywords": "AI, trí tuệ nhân tạo, media, âm nhạc, NFT, video quảng cáo, sản xuất nội dung, giải trí, công nghệ, tương lai"
+    },
+    "auth": {
+      "login": {
+        "title": "Đăng nhập - NEXTVISION AI",
+        "description": "Đăng nhập vào nền tảng AI tiên tiến cho sản xuất nội dung truyền thông và giải trí. Truy cập các công cụ AI mạnh mẽ cho media, âm nhạc và NFTs."
+      },
+      "register": {
+        "title": "Đăng ký - NEXTVISION AI",
+        "description": "Tạo tài khoản miễn phí để truy cập nền tảng AI cho media và giải trí. Bắt đầu sản xuất nội dung với công nghệ AI tiên tiến."
+      },
+      "forgotPassword": {
+        "title": "Quên mật khẩu - NEXTVISION AI",
+        "description": "Đặt lại mật khẩu cho tài khoản NEXTVISION AI của bạn. Khôi phục quyền truy cập vào các công cụ AI cho media và âm nhạc."
+      }
+    }
+  },
+  "NFT": {
+    "dashboard": {
+      "title": "NFT Dashboard",
+      "description": "Khám phá thế giới NFT và tham gia cộng đồng sáng tạo",
+      "welcome": "Chào mừng trở lại",
+      "stats": {
+        "totalNFTs": "Tổng NFTs",
+        "activeCreators": "Người sáng tạo",
+        "totalVolume": "Tổng giá trị",
+        "activeChallenges": "Cuộc thi đang diễn ra",
+        "community": "Cộng đồng",
+        "trending": "Xu hướng",
+        "dailyViews": "Lượt xem hôm nay",
+        "monthlyGrowth": "Tăng trưởng tháng"
+      }
+    },
+    "profile": {
+      "level": "Cấp độ",
+      "rank": "Xếp hạng",
+      "joined": "Tham gia",
+      "challenges": "cuộc thi",
+      "collections": "Bộ sưu tập",
+      "won": "Thắng",
+      "nfts": "NFTs"
+    },
+    "challenges": {
+      "title": "Cuộc thi NFT",
+      "description": "Tham gia các cuộc thi để thể hiện tài năng và nhận phần thưởng",
+      "ongoing": "Đang diễn ra",
+      "upcoming": "Sắp diễn ra", 
+      "completed": "Đã kết thúc",
+      "joinChallenge": "Tham gia ngay",
+      "registerEarly": "Đăng ký sớm",
+      "viewResults": "Xem kết quả",
+      "prizePool": "Phần thưởng",
+      "featured": "Nổi bật",
+      "difficulty": {
+        "easy": "Dễ",
+        "medium": "Trung bình",
+        "hard": "Khó"
+      },
+      "status": {
+        "ongoing": "Đang diễn ra",
+        "upcoming": "Sắp diễn ra",
+        "completed": "Đã kết thúc"
+      },
+      "search": "Tìm kiếm cuộc thi...",
+      "filter": "Bộ lọc",
+      "left": "Còn lại",
+      "noResults": "Không tìm thấy cuộc thi",
+      "tryDifferentFilters": "Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm"
+    },
+    "feed": {
+      "title": "Feed Cộng đồng",
+      "description": "Khám phá những gì đang diễn ra trong cộng đồng NFT",
+      "following": "Đang theo dõi",
+      "trending": "Xu hướng",
+      "latest": "Mới nhất",
+      "comingSoon": "Feed Cộng đồng - Sắp ra mắt!",
+      "comingSoonDescription": "Chúng tôi đang phát triển tính năng feed cộng đồng tuyệt vời để bạn có thể kết nối và chia sẻ với những người sáng tạo NFT khác.",
+      "notifyWhenLaunched": "Thông báo cho tôi khi ra mắt",
+      "features": {
+        "socialInteractions": {
+          "title": "Tương tác xã hội",
+          "description": "Like, comment và chia sẻ các tác phẩm yêu thích"
+        },
+        "followArtists": {
+          "title": "Theo dõi nghệ sỹ", 
+          "description": "Theo dõi những nghệ sỹ NFT yêu thích"
+        },
+        "realTimeTrends": {
+          "title": "Xu hướng thời gian thực",
+          "description": "Cập nhật xu hướng NFT mới nhất"
+        }
+      }
+    },
+    "news": {
+      "title": "Tin tức NFT",
+      "description": "Cập nhật những tin tức mới nhất về thế giới NFT",
+      "viewAllNews": "Xem tất cả tin tức",
+      "comingSoon": "Trung tâm tin tức - Sắp ra mắt!",
+      "comingSoonDescription": "Chúng tôi đang xây dựng trung tâm tin tức toàn diện để bạn luôn cập nhật những tin tức mới nhất về NFT, blockchain và thị trường crypto.",
+      "subscribeToUpdates": "Đăng ký nhận tin",
+      "learnMore": "Tìm hiểu thêm",
+      "features": {
+        "trendingNews": {
+          "title": "Tin xu hướng",
+          "description": "Tin tức hot nhất được cập nhật liên tục"
+        },
+        "globalCoverage": {
+          "title": "Tin tức toàn cầu",
+          "description": "Tin tức từ khắp nơi trên thế giới"
+        },
+        "realTimeUpdates": {
+          "title": "Phản ứng nhanh",
+          "description": "Cập nhật tin tức tức thời"
+        },
+        "expertAnalysis": {
+          "title": "Nội dung chuyên sâu",
+          "description": "Phân tích chuyên sâu từ các chuyên gia"
+        }
+      }
+    },
+    "quickActions": {
+      "title": "Hành động nhanh",
+      "createNFT": "Tạo NFT mới",
+      "joinChallenge": "Tham gia cuộc thi",
+      "exploreCollections": "Khám phá bộ sưu tập"
+    },
+    "sidebar": {
+      "dashboard": "Dashboard",
+      "explore": "Khám phá",
+      "myCollections": "Bộ sưu tập của tôi",
+      "challenges": "Cuộc thi",
+      "activity": "Hoạt động"
+    },
+    "communityStats": {
+      "title": "Thống kê cộng đồng",
+      "onlineMembers": "Thành viên online",
+      "nftsCreatedToday": "NFTs mới hôm nay",
+      "activeChallenges": "Cuộc thi đang diễn ra"
+    }
+  },
+  "NftChallenge": {
+    "title": "NextVision AI Challenge",
+    "description": "Tham gia các cuộc thi NextVision AI để thể hiện tài năng sáng tạo và giành phần thưởng giá trị. Hãy tham gia các cuộc thi thú vị, tạo ra những NFT tuyệt vời và nhận thưởng từ cộng đồng.",
+    "hero": {
+      "explore": "Khám phá các cuộc thi NextVision AI hấp dẫn",
+      "description": "Tham gia các cuộc thi NextVision AI để thể hiện tài năng sáng tạo và giành phần thưởng giá trị. Hãy tham gia các cuộc thi thú vị, tạo ra những NFT tuyệt vời và nhận thưởng từ cộng đồng."
+    },
+    "stats": {
+      "totalChallenges": "Tổng cuộc thi",
+      "registrationOpen": "Đang mở đăng ký",
+      "participants": "Người tham gia"
+    },
+    "search": {
+      "placeholder": "Tìm kiếm cuộc thi...",
+      "button": "Tìm kiếm"
+    },
+    "filters": {
+      "allDifficulty": "Tất cả độ khó",
+      "easy": "Dễ",
+      "quiteEasy": "Khá dễ",
+      "medium": "Trung bình",
+      "hard": "Khó",
+      "veryHard": "Rất khó"
+    },
+    "sort": {
+      "newest": "Mới nhất",
+      "upcoming": "Sắp diễn ra",
+      "mostParticipants": "Nhiều người tham gia",
+      "highestPrize": "Giải thưởng cao"
+    },
+    "status": {
+      "upcoming": "Sắp diễn ra",
+      "registrationOpen": "Đang mở đăng ký",
+      "submissionOpen": "Đang nhận bài",
+      "ended": "Đã kết thúc",
+      "unknown": "Chưa xác định"
+    },
+    "challenge": {
+      "difficulty": "Độ khó",
+      "participants": "Thí sinh",
+      "submissions": "Bài nộp",
+      "free": "Miễn phí",
+      "viewDetails": "Xem chi tiết",
+      "join": "Tham gia",
+      "submit": "Nộp bài",
+      "comingSoon": "Sắp mở",
+      "closed": "Đã đóng"
+    },
+    "error": {
+      "title": "Đã xảy ra lỗi",
+      "retry": "Thử lại"
+    },
+    "empty": {
+      "title": "Không tìm thấy cuộc thi nào",
+      "filterMessage": "Hãy thử điều chỉnh bộ lọc hoặc từ khóa tìm kiếm.",
+      "noChallenges": "Hiện tại chưa có cuộc thi nào được công bố.",
+      "clearFilters": "Xóa bộ lọc"
+    },
+    "pagination": {
+      "showing": "Hiển thị trang {current} / {total}",
+      "totalChallenges": "tổng cuộc thi",
+      "first": "Đầu",
+      "previous": "Trước",
+      "next": "Tiếp",
+      "last": "Cuối"
+    }
+  },
+  "NftChallengeDetail": {
+    "title": "NextVision AI Challenge",
+    "description": "Tham gia các cuộc thi NextVision AI để thể hiện tài năng sáng tạo và giành phần thưởng giá trị. Hãy tham gia các cuộc thi thú vị, tạo ra những NFT tuyệt vời và nhận thưởng từ cộng đồng.",
+    "backToList": "Quay lại danh sách",
+    "difficulty": {
+      "label": "Độ khó"
+    },
+    "entryFee": {
+      "label": "Phí tham gia",
+      "free": "Miễn phí"
+    },
+    "participants": {
+      "label": "Thí sinh"
+    },
+    "submissions": {
+      "label": "Bài nộp",
+      "title": "Bài nộp ({count})",
+      "refresh": "Làm mới",
+      "noSubmissions": "Chưa có bài nộp nào",
+      "joinFirst": "Hãy tham gia cuộc thi để có thể nộp bài!",
+      "submitNow": "Thời gian nộp bài đang diễn ra. Hãy nộp bài của bạn!",
+      "notStarted": "Cuộc thi chưa bắt đầu nhận bài.",
+      "ended": "Thời gian nộp bài đã kết thúc."
+    },
+    "tabs": {
+      "overview": "Tổng quan",
+      "rules": "Quy định",
+      "timeline": "Lịch trình",
+      "submissions": "Bài nộp"
+    },
+    "overview": {
+      "description": "Mô tả Challenge",
+      "stats": "Thống kê nổi bật",
+      "views": "Lượt xem",
+      "daysRemaining": "Ngày còn lại",
+      "maxParticipants": "Giới hạn thí sinh"
+    },
+    "rules": {
+      "title": "Quy định và Hướng dẫn",
+      "noRules": "Chưa có quy định cụ thể."
+    },
+    "timeline": {
+      "title": "Lịch trình Challenge",
+      "registration": "Mở đăng ký",
+      "registrationDesc": "Thời gian đăng ký tham gia cuộc thi",
+      "submission": "Thời gian nộp bài",
+      "submissionDesc": "Thời gian nộp bài thi",
+      "submissionPeriod": "Thời gian nộp bài",
+      "roundSubmissionDesc": "Thời gian nộp bài vòng thi",
+      "round": "Vòng",
+      "evaluation": "Đánh giá",
+      "evaluationDesc": "Thời gian chấm điểm bài thi",
+      "announcement": "Công bố kết quả",
+      "announcementDesc": "Thông báo người chiến thắng",
+      "until": "đến",
+      "upcoming": "Sắp tới",
+      "ongoing": "Đang diễn ra",
+      "past": "Đã diễn ra",
+      "completed": "Đã kết thúc",
+      "pending": "Chờ xử lý"
+    },
+    "actions": {
+      "join": "Tham gia Challenge",
+      "joining": "Đang tham gia...",
+      "submit": "Nộp bài thi",
+      "registered": "Đã đăng ký",
+      "comingSoon": "Sắp mở",
+      "ended": "Đã kết thúc",
+      "unknown": "Chưa xác định",
+      "registrationClosed": "Đăng ký đã đóng",
+      "pendingApproval": "Chờ phê duyệt",
+      "favorite": "Yêu thích",
+      "share": "Chia sẻ"
+    },
+    "status": {
+      "upcoming": "Sắp diễn ra",
+      "registrationOpen": "Đang mở đăng ký",
+      "submissionOpen": "Đang nhận bài",
+      "ended": "Đã kết thúc",
+      "unknown": "Chưa xác định"
+    },
+    "error": {
+      "title": "Không thể tải Challenge",
+      "retry": "Thử lại"
+    }
+  },
+  "AdminDashboard": {
+    "title": "Bảng Điều Khiển Quản Trị",
+    "description": "Bảng điều khiển quản trị toàn diện để quản lý người dùng, tình trạng hệ thống và hoạt động hệ thống.",
+    "loading": {
+      "authenticating": "Đang xác thực...",
+      "checkingAccess": "Đang kiểm tra quyền truy cập...",
+      "loadingDashboard": "Đang tải bảng điều khiển..."
+    },
+    "access": {
+      "denied": "Truy Cập Bị Từ Chối",
+      "noPermission": "Bạn không có quyền truy cập bảng quản trị.",
+      "requiredRole": "Cần có vai trò Manager (Level 70+) trở lên.",
+      "currentRoles": "Vai Trò Hiện Tại",
+      "noRoles": "Chưa có vai trò nào"
+    },
+    "overview": {
+      "adminLevel": "Cấp Độ Quản Trị",
+      "adminAccess": "Quyền Quản Trị",
+      "userManagement": "Quản Lý Người Dùng",
+      "ready": "Sẵn Sàng",
+      "active": "Hoạt Động",
+      "services": "Dịch Vụ",
+      "online": "Trực Tuyến",
+      "offline": "Ngoại Tuyến",
+      "activity": "Hoạt Động",
+      "recent": "Gần Đây"
+    },
+    "sections": {
+      "systemHealth": "Tình Trạng Hệ Thống",
+      "systemAlerts": "Cảnh Báo Hệ Thống",
+      "recentActivity": "Hoạt Động Gần Đây",
+      "quickActions": "Thao Tác Nhanh",
+      "systemOverview": "Tổng Quan Hệ Thống"
+    },
+    "services": {
+      "auth": "Dịch Vụ Xác Thực",
+      "user": "Dịch Vụ Người Dùng",
+      "database": "Cơ Sở Dữ Liệu",
+      "redis": "Bộ Nhớ Cache Redis"
+    },
+    "status": {
+      "online": "Trực Tuyến",
+      "offline": "Ngoại Tuyến",
+      "connected": "Đã Kết Nối",
+      "disconnected": "Mất Kết Nối",
+      "active": "Hoạt Động",
+      "inactive": "Không Hoạt Động",
+      "success": "Thành Công",
+      "failed": "Thất Bại"
+    },
+    "alerts": {
+      "highLoad": {
+        "title": "Tải Cao",
+        "message": "Hệ thống đang có tải cao, cần theo dõi hiệu suất"
+      },
+      "update": {
+        "title": "Cập Nhật Hệ Thống",
+        "message": "Có bản cập nhật mới có sẵn"
+      },
+      "noAlerts": "Không có cảnh báo"
+    },
+    "activity": {
+      "createUser": "Tạo Người Dùng",
+      "updateRole": "Cập Nhật Vai Trò",
+      "loginFailed": "Đăng Nhập Thất Bại",
+      "noActivity": "Không có hoạt động"
+    },
+    "actions": {
+      "backToMain": "Quay lại Dashboard Chính",
+      "manageUsers": "Quản Lý Người Dùng",
+      "createUser": "Tạo Người Dùng Mới",
+      "personalProfile": "Hồ Sơ Cá Nhân",
+      "checkSystem": "Kiểm Tra Hệ Thống",
+      "refreshData": "Làm Mới Dữ Liệu",
+      "refreshStatus": "Làm mới trạng thái",
+      "refreshing": "Đang làm mới...",
+      "access": "Truy Cập",
+      "login": "Đăng nhập",
+      "profile": "Hồ sơ",
+      "logout": "Đăng xuất",
+      "createRequest": "Tạo yêu cầu",
+      "viewDetail": "Xem chi tiết",
+      "loginAgain": "Đăng nhập lại",
+      "tryAgain": "Thử lại",
+      "cancel": "Hủy",
+      "updating": "Đang cập nhật...",
+      "update": "Cập nhật",
+      "edit": "Sửa",
+      "saving": "Đang lưu...",
+      "save": "Lưu",
+      "changeAvatar": "Đổi ảnh đại diện",
+      "publish": "Xuất bản",
+      "unpublish": "Gỡ xuất bản"
+    },
+    "navItems": {
+      "dashboard": "Dashboard",
+      "userManagement": "Quản Lý Người Dùng",
+      "organizationManagement": "Quản Lý Tổ Chức",
+      "organizationRequests": "Yêu Cầu Tổ Chức",
+      "registrationRequests": "Yêu Cầu Đăng Ký",
+      "storageManagement": "Quản Lý Kho Lưu Trữ",
+      "blogManagement": "Quản Lý Blog",
+      "challengeManagement": "Quản Lý Cuộc Thi",
+      "createNewUser": "Tạo Người Dùng Mới",
+      "rolesPermissions": "Quyền & Vai Trò"
+    },
+    "navDescriptions": {
+      "dashboard": "Tổng quan hệ thống",
+      "userManagement": "Danh sách và quản lý users",
+      "organizationManagement": "Tạo và quản lý organizations",
+      "organizationRequests": "Xem xét và phê duyệt yêu cầu tạo tổ chức",
+      "registrationRequests": "Xem xét và phê duyệt yêu cầu đăng ký tham gia cuộc thi",
+      "storageManagement": "Quản lý storage system và file storage",
+      "blogManagement": "Quản lý blog posts, categories và content",
+      "challengeManagement": "Tạo và quản lý cuộc thi NextVision AI Challenge",
+      "createNewUser": "Thêm user mới vào hệ thống",
+      "rolesPermissions": "Quản lý roles và permissions"
+    },
+    "roles": {
+      "superAdmin": "Super Admin",
+      "orgAdmin": "Org Admin",
+      "manager": "Manager",
+      "member": "Member"
+    },
+    "modules": {
+      "userManagement": {
+        "title": "Quản Lý Người Dùng",
+        "description": "Quản lý người dùng & phân quyền"
+      },
+      "blogManagement": {
+        "title": "Quản Lý Blog",
+        "stats": "Bài viết: {total} • Đã xuất bản: {published} • Nháp: {draft}"
+      },
+      "storage": {
+        "title": "Kho Lưu Trữ",
+        "stats": "Tệp: {files} • Dung lượng: {size}B"
+      },
+      "systemHealth": {
+        "title": "Tình Trạng Hệ Thống",
+        "description": "Theo dõi trạng thái dịch vụ",
+        "servicesOnline": "Dịch Vụ Trực Tuyến"
+      },
+      "organizations": {
+        "title": "Tổ Chức",
+        "stats": "Tổng: {total} • Hoạt động: {active}"
+      },
+      "security": {
+        "title": "Bảo Mật & Vai Trò",
+        "description": "Kiểm soát truy cập & bảo mật",
+        "level": "Cấp độ: {level}"
+      }
+    },
+    "messages": {
+      "loadError": "Không thể tải dữ liệu dashboard",
+      "confirmSystemCheck": "Bạn có muốn kiểm tra tình trạng hệ thống?",
+      "dataRefreshed": "Đã làm mới dữ liệu thành công",
+      "refreshError": "Không thể làm mới trạng thái",
+      "confirmDelete": "Bạn có chắc chắn muốn xóa mục này?",
+      "deleteError": "Không thể xóa mục",
+      "statusUpdateError": "Không thể cập nhật trạng thái",
+      "noData": "Không có dữ liệu",
+      "showing": "Hiển thị",
+      "to": "đến",
+      "of": "của",
+      "results": "kết quả",
+      "views": "lượt xem",
+      "comments": "bình luận",
+      "likes": "lượt thích",
+      "minutes": "phút"
+    },
+    "visibility": {
+      "private": "Riêng tư",
+      "organization": "Tổ chức",
+      "public": "Công khai"
+    },
+    "welcome": "Chào mừng, {name}",
+    "access": {
+      "pleaseLogin": "Vui lòng đăng nhập",
+      "loginRequired": "Bạn cần đăng nhập để truy cập bảng quản trị.",
+      "login": "Đăng nhập",
+      "denied": "Truy cập bị từ chối",
+      "noPermission": "Bạn không có quyền truy cập trang này.",
+      "requiredRole": "Cần quyền quản trị viên (Cấp độ 70+).",
+      "currentRoles": "Quyền hiện tại của bạn:",
+      "noRoles": "Chưa được gán quyền nào"
+    },
+    "navigation": {
+      "title": "Bảng Điều Khiển Quản Trị",
+      "subtitle": "Quản trị hệ thống",
+      "main": "Điều hướng chính",
+      "quickActions": "Hành động nhanh",
+      "system": "Tình trạng hệ thống",
+      "expand": "Mở rộng",
+      "collapse": "Thu gọn"
+    },
+    "controls": {
+      "theme": "Giao diện",
+      "language": "Ngôn ngữ"
+    },
+    "services": {
+      "auth": "Dịch vụ xác thực",
+      "user": "Dịch vụ người dùng",
+      "database": "Cơ sở dữ liệu",
+      "redis": "Bộ nhớ cache Redis",
+      "storage": "Dịch vụ lưu trữ",
+      "blog": "Dịch vụ blog",
+      "challenge": "Dịch vụ cuộc thi",
+      "payment": "Dịch vụ thanh toán",
+      "nft": "Dịch vụ NFT",
+      "wallet": "Dịch vụ ví",
+      "ppoint": "Dịch vụ PPoint"
+    },
+    "status": {
+      "online": "Trực tuyến",
+      "offline": "Ngoại tuyến",
+      "connected": "Đã kết nối",
+      "disconnected": "Mất kết nối",
+      "active": "Hoạt động",
+      "inactive": "Không hoạt động",
+      "success": "Thành công",
+      "failed": "Thất bại",
+      "published": "Đã xuất bản",
+      "draft": "Bản nháp",
+      "pending": "Chờ duyệt",
+      "scheduled": "Lên lịch",
+      "archived": "Lưu trữ",
+      "rejected": "Bị từ chối",
+      "status": "Trạng thái"
+    },
+    "overview": {
+      "adminLevel": "Cấp Độ Quản Trị",
+      "adminAccess": "Quyền Quản Trị",
+      "userManagement": "Quản Lý Người Dùng",
+      "ready": "Sẵn Sàng",
+      "active": "Hoạt Động",
+      "services": "Dịch Vụ",
+      "online": "Trực Tuyến",
+      "activity": "Hoạt Động",
+      "recent": "Gần Đây",
+      "visibility": "Quyền Hiển Thị",
+      "createdAt": "Ngày Tạo"
+    },
+    "sections": {
+      "overview": "Tổng Quan",
+      "systemHealth": "Tình Trạng Hệ Thống",
+      "systemAlerts": "Cảnh Báo Hệ Thống",
+      "recentActivity": "Hoạt Động Gần Đây",
+      "quickActions": "Thao Tác Nhanh",
+      "systemOverview": "Tổng Quan Hệ Thống"
+    },
+    "alerts": {
+      "highLoad": {
+        "title": "Tải cao",
+        "message": "Hệ thống đang có tải cao, cần theo dõi hiệu suất"
+      },
+      "update": {
+        "title": "Cập nhật hệ thống",
+        "message": "Có bản cập nhật mới có sẵn"
+      },
+      "noAlerts": "Không có cảnh báo"
+    },
+    "activity": {
+      "createUser": "Tạo người dùng",
+      "updateRole": "Cập nhật vai trò",
+      "loginFailed": "Đăng nhập thất bại",
+      "noActivity": "Không có hoạt động"
+    },
+    "modules": {
+      "userManagement": {
+        "title": "Quản lý người dùng",
+        "description": "Quản lý người dùng & phân quyền"
+      },
+      "blogManagement": {
+        "title": "Quản lý bài viết",
+        "stats": "Bài viết: {total} • Đã xuất bản: {published} • Nháp: {draft}",
+        "createNewBlog": "Tạo Bài Viết Mới",
+        "blogList": "Quản Lý Bài Viết",
+        "analytics": "Phân Tích"
+      },
+      "analytics": {
+        "timeRange": {
+          "7d": "7 ngày",
+          "30d": "30 ngày",
+          "90d": "3 tháng",
+          "1y": "1 năm"
+        },
+        "metrics": {
+          "totalBlogs": "Tổng Tin Tức",
+          "totalViews": "Tổng Lượt Xem",
+          "totalLikes": "Tổng Lượt Thích",
+          "totalComments": "Tổng Bình Luận"
+        },
+        "labels": {
+          "published": "đã xuất bản",
+          "blogs": "bài viết",
+          "vsLastMonth": "so với tháng trước"
+        },
+        "sections": {
+          "popularBlogs": "Tin Tức Phổ Biến Nhất",
+          "recentActivity": "Hoạt Động Gần Đây",
+          "categoryBreakdown": "Phân Bố Theo Danh Mục",
+          "statusDistribution": "Phân Bố Trạng Thái"
+        },
+        "messages": {
+          "noData": "Chưa có dữ liệu",
+          "noActivity": "Chưa có hoạt động nào",
+          "noCategoryData": "Chưa có dữ liệu phân loại"
+        }
+      },
+      "storage": {
+        "title": "Kho lưu trữ",
+        "stats": "Tệp: {files} • Dung lượng: {size}B"
+      },
+      "systemHealth": {
+        "title": "Tình trạng hệ thống",
+        "description": "Theo dõi trạng thái dịch vụ",
+        "servicesOnline": "Dịch vụ trực tuyến"
+      },
+      "organizations": {
+        "title": "Tổ chức",
+        "stats": "Tổng: {total} • Hoạt động: {active}"
+      },
+      "security": {
+        "title": "Bảo mật & vai trò",
+        "description": "Kiểm soát truy cập & bảo mật",
+        "level": "Cấp độ: {level}"
+      }
+    }
+  },
+  "AdminRegistrationRequests": {
+    "title": "Quản Lý Yêu Cầu Đăng Ký",
+    "description": "Giao diện quản lý yêu cầu đăng ký toàn diện để xem xét và phê duyệt yêu cầu đăng ký tham gia cuộc thi từ người dùng.",
+    "loading": {
+      "authenticating": "Đang xác thực...",
+      "checkingAccess": "Đang kiểm tra quyền truy cập...",
+      "loadingRequests": "Đang tải yêu cầu..."
+    },
+    "access": {
+      "denied": "Truy cập bị từ chối",
+      "noPermission": "Bạn không có quyền truy cập trang quản lý yêu cầu đăng ký.",
+      "requiredRole": "Yêu cầu vai trò Quản trị viên hoặc Quản lý.",
+      "currentRoles": "Vai trò hiện tại:",
+      "noRoles": "Không có vai trò nào được gán"
+    },
+    "stats": {
+      "totalRequests": "Tổng yêu cầu",
+      "pending": "Đang chờ",
+      "approved": "Đã phê duyệt",
+      "rejected": "Đã từ chối"
+    },
+    "actions": {
+      "refreshData": "Làm mới dữ liệu",
+      "tryAgain": "Thử lại"
+    },
+    "messages": {
+      "loadError": "Không thể tải danh sách yêu cầu",
+      "refreshSuccess": "Dữ liệu đã được làm mới thành công",
+      "noRequests": "Hiện tại không có yêu cầu đăng ký nào đang chờ xử lý.",
+      "processingError": "Không thể xử lý yêu cầu đăng ký. Vui lòng thử lại."
+    },
+    "fields": {
+      "fullName": "Họ và tên",
+      "email": "Email",
+      "entryFee": "Phí tham gia",
+      "submitted": "Đã nộp",
+      "introduction": "Giới thiệu"
+    },
+    "buttons": {
+      "refresh": "Làm mới",
+      "refreshing": "Đang làm mới...",
+      "approve": "Phê duyệt",
+      "reject": "Từ chối",
+      "processing": "Đang xử lý..."
+    }
+  },
+  "AdminUsers": {
+    "title": "Quản lý người dùng",
+    "description": "Giao diện quản lý người dùng toàn diện để quản lý tài khoản, quyền và tổ chức.",
+    "loading": {
+      "authenticating": "Đang xác thực...",
+      "checkingAccess": "Đang kiểm tra quyền truy cập...",
+      "loadingUsers": "Đang tải danh sách người dùng..."
+    },
+    "access": {
+      "denied": "Truy cập bị từ chối",
+      "noPermission": "Bạn không có quyền truy cập trang quản lý người dùng.",
+      "requiredRole": "Cần có vai trò Quản trị viên hoặc Quản lý.",
+      "currentRoles": "Vai trò hiện tại:",
+      "noRoles": "Chưa có vai trò nào"
+    },
+    "overview": {
+      "totalUsers": "Tổng người dùng",
+      "activeUsers": "Đang hoạt động",
+      "organizations": "Tổ chức",
+      "suspendedUsers": "Tạm khóa"
+    },
+    "actions": {
+      "backToDashboard": "Quay lại Dashboard",
+      "addUser": "Thêm người dùng",
+      "editUser": "Chỉnh sửa",
+      "deleteUser": "Xóa",
+      "viewDetails": "Xem chi tiết",
+      "changeStatus": "Thay đổi trạng thái",
+      "bulkActions": "Thao tác hàng loạt",
+      "activate": "Kích hoạt",
+      "deactivate": "Vô hiệu hóa",
+      "suspend": "Tạm khóa",
+      "bulkDelete": "Xóa tất cả",
+      "clearSelection": "Bỏ chọn",
+      "createUser": "Tạo người dùng mới",
+      "refreshData": "Làm mới dữ liệu"
+    },
+    "filters": {
+      "search": "Tìm kiếm",
+      "searchPlaceholder": "Tên hoặc email...",
+      "status": "Trạng thái",
+      "role": "Vai trò",
+      "organization": "Tổ chức",
+      "all": "Tất cả",
+      "active": "Hoạt động",
+      "inactive": "Không hoạt động",
+      "suspended": "Tạm khóa"
+    },
+    "table": {
+      "user": "Người dùng",
+      "status": "Trạng thái",
+      "lastLogin": "Lần đăng nhập cuối",
+      "createdAt": "Ngày tạo",
+      "actions": "Thao tác"
+    },
+    "messages": {
+      "loadError": "Không thể tải danh sách người dùng",
+      "statusUpdateSuccess": "Cập nhật trạng thái thành công",
+      "statusUpdateError": "Không thể cập nhật trạng thái",
+      "deleteSuccess": "Xóa người dùng thành công",
+      "deleteError": "Không thể xóa người dùng",
+      "bulkStatusUpdateSuccess": "Cập nhật trạng thái cho {count} người dùng thành công",
+      "bulkDeleteConfirm": "Bạn có chắc chắn muốn xóa {count} người dùng? Hành động này không thể hoàn tác.",
+      "bulkDeleteSuccess": "Xóa thành công {count} người dùng",
+      "dataRefreshed": "Dữ liệu đã được làm mới",
+      "noUsers": "Không có người dùng nào",
+      "showing": "Hiển thị",
+      "to": "đến",
+      "of": "trong",
+      "results": "kết quả",
+      "usersSelected": "Đã chọn {count} người dùng"
+    },
+    "views": {
+      "list": "Danh sách",
+      "organization": "Theo tổ chức"
+    },
+    "organization": {
+      "expand": "Mở rộng",
+      "collapse": "Thu gọn",
+      "members": "thành viên",
+      "active": "Hoạt động",
+      "inactive": "Không hoạt động"
+    },
+    "status": {
+      "active": "Hoạt động",
+      "inactive": "Không hoạt động",
+      "suspended": "Tạm khóa",
+      "pending": "Chờ duyệt"
+    },
+    "roles": {
+      "admin": "Quản trị viên",
+      "manager": "Quản lý",
+      "user": "Người dùng",
+      "superAdmin": "Siêu quản trị",
+      "orgAdmin": "Quản trị tổ chức"
+    },
+    "errors": {
+      "loadDataFailed": "Không thể tải dữ liệu",
+      "updateStatusSuccess": "Cập nhật trạng thái thành công",
+      "updateStatusFailed": "Không thể cập nhật trạng thái",
+      "deleteUserConfirm": "Bạn có chắc chắn muốn xóa người dùng này?",
+      "deleteUserSuccess": "Xóa người dùng thành công",
+      "deleteUserFailed": "Không thể xóa người dùng",
+      "selectUsersFirst": "Vui lòng chọn ít nhất một người dùng",
+      "bulkUpdateStatusFailed": "Không thể cập nhật trạng thái",
+      "bulkDeleteUsersFailed": "Không thể xóa người dùng"
+    },
+    "placeholders": {
+      "neverLoggedIn": "Chưa đăng nhập",
+      "defaultOrganization": "Tổ chức mặc định",
+      "defaultOrganizationDescription": "Người dùng chưa được phân tổ chức"
+    },
+    "pagination": {
+      "previous": "Trước",
+      "next": "Tiếp",
+      "showing": "Hiển thị",
+      "to": "đến",
+      "of": "trong",
+      "results": "kết quả",
+      "itemsPerPage": "mục mỗi trang"
+    },
+    "confirmations": {
+      "deleteUser": "Bạn có chắc chắn muốn xóa người dùng này?",
+      "bulkDeleteUsers": "Bạn có chắc chắn muốn xóa {count} người dùng này? Hành động này không thể hoàn tác.",
+      "bulkUpdateStatus": "Bạn có chắc chắn muốn cập nhật trạng thái cho {count} người dùng này?"
+    },
+    "messages": {
+      "loadError": "Không thể tải danh sách tổ chức",
+      "deleteConfirm": "Bạn có chắc chắn muốn xóa tổ chức này? Hành động này không thể hoàn tác.",
+      "deleteError": "Không thể xóa tổ chức",
+      "tryAgain": "Thử lại",
+      "showing": "Hiển thị",
+      "to": "đến",
+      "of": "trong",
+      "results": "kết quả"
+    },
+    "table": {
+      "organization": "Tổ chức",
+      "subscription": "Gói",
+      "members": "Thành viên",
+      "status": "Trạng thái",
+      "createdAt": "Ngày tạo",
+      "actions": "Thao tác"
+    },
+    "filters": {
+      "search": "Tìm kiếm tổ chức...",
+      "all": "Tất cả gói"
+    },
+    "actions": {
+      "createOrganization": "Tạo tổ chức mới",
+      "viewDetails": "Xem chi tiết",
+      "editOrganization": "Chỉnh sửa",
+      "deleteOrganization": "Xóa tổ chức"
+    },
+    "pagination": {
+      "previous": "Trước",
+      "next": "Tiếp"
+    },
+    "status": {
+      "active": "Hoạt động",
+      "inactive": "Tạm dừng",
+      "free": "Free",
+      "basic": "Basic",
+      "premium": "Premium",
+      "enterprise": "Enterprise"
+    }
+  },
+  "AdminOrganizationRequests": {
+    "title": "Quản lý yêu cầu tổ chức",
+    "description": "Giao diện quản lý yêu cầu tổ chức toàn diện để xem xét và phê duyệt các yêu cầu tạo tổ chức từ người dùng.",
+    "loading": {
+      "authenticating": "Đang xác thực...",
+      "checkingAccess": "Đang kiểm tra quyền truy cập...",
+      "loadingRequests": "Đang tải danh sách yêu cầu..."
+    },
+    "access": {
+      "denied": "Truy cập bị từ chối",
+      "noPermission": "Bạn không có quyền truy cập trang quản lý yêu cầu tổ chức.",
+      "requiredRole": "Cần có vai trò Quản trị viên.",
+      "currentRoles": "Vai trò hiện tại:",
+      "noRoles": "Chưa có vai trò nào"
+    },
+    "stats": {
+      "totalRequests": "Tổng yêu cầu",
+      "newRequests": "Tạo mới",
+      "modifyRequests": "Chỉnh sửa",
+      "pending": "Chờ duyệt",
+      "approved": "Đã duyệt",
+      "rejected": "Từ chối",
+      "needsInfo": "Cần thông tin"
+    },
+    "actions": {
+      "viewDetails": "Xem chi tiết",
+      "refreshData": "Làm mới dữ liệu",
+      "loginAgain": "Đăng nhập lại",
+      "tryAgain": "Thử lại"
+    },
+    "filters": {
+      "search": "Tìm kiếm",
+      "searchPlaceholder": "Tên tổ chức, ngành nghề, loại hình...",
+      "requestType": "Loại yêu cầu",
+      "status": "Trạng thái",
+      "all": "Tất cả",
+      "new": "Tạo mới",
+      "modify": "Chỉnh sửa",
+      "pending": "Chờ duyệt",
+      "approved": "Đã duyệt",
+      "rejected": "Từ chối",
+      "moreInfoRequired": "Cần thông tin"
+    },
+    "messages": {
+      "loadError": "Không thể tải danh sách yêu cầu",
+      "invalidData": "Dữ liệu không hợp lệ từ server",
+      "expiredSession": "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
+      "noPermission": "Bạn không có quyền truy cập tính năng này.",
+      "refreshSuccess": "Dữ liệu đã được làm mới",
+      "noRequests": "Không có yêu cầu tổ chức nào",
+      "noRequestsFiltered": "Không có yêu cầu nào với trạng thái",
+      "noRequestsGeneral": "Chưa có yêu cầu tạo tổ chức nào trong hệ thống."
+    },
+    "requestTypes": {
+      "new": "Tạo mới",
+      "modify": "Chỉnh sửa"
+    },
+    "status": {
+      "pending": "Chờ duyệt",
+      "approved": "Đã duyệt",
+      "rejected": "Từ chối",
+      "moreInfoRequired": "Cần thông tin"
+    },
+    "labels": {
+      "requestId": "ID yêu cầu",
+      "businessType": "Loại hình kinh doanh",
+      "industry": "Ngành nghề",
+      "employeeCount": "Số nhân viên",
+      "expectedUsers": "Số người dùng dự kiến",
+      "createdAt": "Ngày tạo",
+      "requester": "Người yêu cầu",
+      "reviewNotes": "Ghi chú đánh giá",
+      "reviewedAt": "Đánh giá lúc"
+    },
+    "modal": {
+      "title": "Xem xét yêu cầu tổ chức",
+      "close": "Đóng",
+      "approve": "Phê duyệt",
+      "reject": "Từ chối",
+      "requestInfo": "Yêu cầu thông tin bổ sung",
+      "processing": "Đang xử lý...",
+      "reviewNotes": "Ghi chú đánh giá",
+      "reviewNotesPlaceholder": "Nhập ghi chú đánh giá...",
+      "confirmApprove": "Bạn có chắc muốn phê duyệt yêu cầu này?",
+      "confirmReject": "Bạn có chắc muốn từ chối yêu cầu này?",
+      "confirmRequestInfo": "Bạn có chắc muốn yêu cầu thông tin bổ sung?",
+      "reasonRequired": "Vui lòng nhập lý do từ chối",
+      "infoRequired": "Vui lòng nhập thông tin cần bổ sung",
+      "approveSuccess": "Yêu cầu đã được phê duyệt thành công",
+      "rejectSuccess": "Yêu cầu đã được từ chối",
+      "requestInfoSuccess": "Đã yêu cầu thông tin bổ sung",
+      "error": "Có lỗi xảy ra khi xử lý yêu cầu",
+      "organizationDetails": "Chi tiết tổ chức",
+      "businessInfo": "Thông tin kinh doanh",
+      "documents": "Tài liệu",
+      "justification": "Lý do kinh doanh",
+      "reviewActions": "Hành động đánh giá"
+    }
+  },
+  "AdminStorage": {
+    "title": "Quản lý lưu trữ",
+    "description": "Giao diện quản lý lưu trữ toàn diện với analytics, tìm kiếm nâng cao và quản lý file.",
+    "loading": {
+      "authenticating": "Đang xác thực...",
+      "checkingAccess": "Đang kiểm tra quyền truy cập...",
+      "loadingStorage": "Đang tải dữ liệu lưu trữ...",
+      "refreshing": "Đang làm mới..."
+    },
+    "access": {
+      "denied": "Truy cập bị từ chối",
+      "noPermission": "Bạn không có quyền truy cập trang quản lý lưu trữ.",
+      "requiredRole": "Cần có vai trò Quản trị viên.",
+      "currentRoles": "Vai trò hiện tại:",
+      "noRoles": "Chưa có vai trò nào"
+    },
+    "tabs": {
+      "analytics": "Analytics Dashboard",
+      "search": "Advanced Search",
+      "duplicates": "Duplicate Manager",
+      "versions": "Version Control",
+      "files": "File Management",
+      "settings": "System Settings"
+    },
+    "tabsDescriptions": {
+      "analytics": "Comprehensive storage insights",
+      "search": "Search and filter files",
+      "duplicates": "Optimize storage space",
+      "versions": "File version management",
+      "files": "Browse and manage files",
+      "settings": "Configure storage settings"
+    },
+    "stats": {
+      "totalFiles": "Total Files",
+      "totalFolders": "Total Folders",
+      "totalStorage": "Total Storage",
+      "totalItems": "Total Items",
+      "fileTypeDistribution": "File Type Distribution"
+    },
+    "actions": {
+      "refreshAll": "Refresh All",
+      "refresh": "Refresh",
+      "viewVersions": "View Versions",
+      "findDuplicateFiles": "Find Duplicate Files",
+      "viewAnalyticsDashboard": "View Analytics Dashboard",
+      "advancedFileSearch": "Advanced File Search",
+      "cleanupDeletedFiles": "Cleanup Deleted Files",
+      "edit": "Edit",
+      "tryAgain": "Try Again"
+    },
+    "messages": {
+      "loadError": "Failed to load storage data",
+      "invalidData": "Invalid data from server",
+      "expiredSession": "Session has expired. Please login again.",
+      "noPermission": "You don't have permission to access this feature.",
+      "refreshSuccess": "Data refreshed successfully",
+      "noFiles": "No files found",
+      "noFilesGeneral": "No files have been uploaded yet.",
+      "noFilesFiltered": "No files found with current filters",
+      "storageOptimized": "Storage optimized! Freed up",
+      "selectFileForVersioning": "Select a file from the search results or file management to view its version history.",
+      "noFilesForVersionManagement": "No files found for version management",
+      "filesFound": "files found"
+    },
+    "settings": {
+      "globalSettings": "Global Settings",
+      "defaultUserQuota": "Default User Quota",
+      "defaultUserQuotaValue": "10 GB per user",
+      "maximumFileSize": "Maximum File Size",
+      "maximumFileSizeValue": "100 MB per file",
+      "retentionPolicy": "Retention Policy",
+      "retentionPolicyValue": "Deleted files kept for 30 days",
+      "versionRetention": "Version Retention",
+      "versionRetentionValue": "Keep last 5 versions per file",
+      "storageProvider": "Storage Provider",
+      "localStorage": "Local Storage",
+      "localStorageDescription": "Files stored on local filesystem",
+      "active": "Active",
+      "analyticsMonitoring": "Analytics & Monitoring",
+      "analyticsCollection": "Analytics Collection",
+      "analyticsCollectionDescription": "Track usage statistics and performance",
+      "duplicateDetection": "Duplicate Detection",
+      "duplicateDetectionDescription": "Automatically scan for duplicate files"
+    },
+    "adminActions": {
+      "title": "Admin Actions",
+      "findDuplicateDescription": "Optimize storage by removing duplicates",
+      "viewAnalyticsDescription": "Comprehensive storage insights and trends",
+      "advancedSearchDescription": "Find files with comprehensive filters",
+      "cleanupDescription": "Permanently remove soft-deleted files"
+    },
+    "searchResults": "Search Results",
+    "filesWithVersions": "Files with Versions",
+    "versionModal": {
+      "title": "Review Organization Request",
+      "close": "Close",
+      "approve": "Approve",
+      "reject": "Reject",
+      "requestInfo": "Request More Info",
+      "processing": "Processing...",
+      "reviewNotes": "Review Notes",
+      "reviewNotesPlaceholder": "Enter review notes...",
+      "confirmApprove": "Are you sure you want to approve this request?",
+      "confirmReject": "Are you sure you want to reject this request?",
+      "confirmRequestInfo": "Are you sure you want to request more information?",
+      "reasonRequired": "Please enter rejection reason",
+      "infoRequired": "Please enter information to request",
+      "approveSuccess": "Request approved successfully",
+      "rejectSuccess": "Request rejected",
+      "requestInfoSuccess": "More information requested",
+      "error": "Error processing request"
+    }
+  },
+  "AdminRoles": {
+    "title": "Quản lý vai trò",
+    "description": "Giao diện quản lý vai trò và phân quyền toàn diện để quản lý quyền truy cập trong hệ thống.",
+    "loading": {
+      "authenticating": "Đang xác thực...",
+      "checkingAccess": "Đang kiểm tra quyền truy cập...",
+      "loadingRoles": "Đang tải danh sách vai trò..."
+    },
+    "access": {
+      "denied": "Truy cập bị từ chối",
+      "noPermission": "Bạn không có quyền truy cập trang quản lý vai trò.",
+      "requiredRole": "Cần có vai trò Quản trị viên cấp cao.",
+      "currentRoles": "Vai trò hiện tại:",
+      "noRoles": "Chưa có vai trò nào"
+    },
+    "overview": {
+      "totalRoles": "Tổng vai trò",
+      "systemRoles": "Vai trò hệ thống",
+      "customRoles": "Vai trò tùy chỉnh",
+      "activeRoles": "Vai trò hoạt động"
+    },
+    "actions": {
+      "backToDashboard": "Quay lại Dashboard",
+      "createRole": "Tạo vai trò mới",
+      "editRole": "Chỉnh sửa vai trò",
+      "deleteRole": "Xóa vai trò",
+      "viewPermissions": "Xem quyền",
+      "managePermissions": "Quản lý quyền",
+      "refreshData": "Làm mới dữ liệu"
+    },
+    "filters": {
+      "search": "Tìm kiếm",
+      "searchPlaceholder": "Tên vai trò hoặc mô tả...",
+      "level": "Cấp độ",
+      "type": "Loại vai trò",
+      "all": "Tất cả",
+      "high": "Cao",
+      "medium": "Trung bình",
+      "low": "Thấp",
+      "system": "Hệ thống",
+      "custom": "Tùy chỉnh"
+    },
+    "table": {
+      "role": "Vai trò",
+      "level": "Cấp độ",
+      "permissions": "Quyền",
+      "users": "Người dùng",
+      "type": "Loại",
+      "status": "Trạng thái",
+      "actions": "Thao tác"
+    },
+    "messages": {
+      "loadError": "Không thể tải danh sách vai trò",
+      "createSuccess": "Tạo vai trò thành công",
+      "updateSuccess": "Cập nhật vai trò thành công",
+      "deleteSuccess": "Xóa vai trò thành công",
+      "deleteConfirm": "Bạn có chắc chắn muốn xóa vai trò này? Hành động này không thể hoàn tác.",
+      "dataRefreshed": "Dữ liệu đã được làm mới",
+      "noRoles": "Không tìm thấy vai trò nào",
+      "showing": "Hiển thị",
+      "to": "đến",
+      "of": "trong",
+      "results": "kết quả"
+    },
+    "status": {
+      "active": "Hoạt động",
+      "inactive": "Không hoạt động",
+      "system": "Hệ thống",
+      "custom": "Tùy chỉnh"
+    },
+    "permissions": {
+      "title": "Quyền của vai trò này:",
+      "none": "Vai trò này chưa có quyền nào được gán.",
+      "categories": {
+        "user": "Quản lý người dùng",
+        "role": "Quản lý vai trò",
+        "system": "Hệ thống",
+        "content": "Nội dung"
+      }
+    }
+  },
+  "AdminOrganizations": {
+    "title": "Quản lý tổ chức",
+    "description": "Giao diện quản lý tổ chức toàn diện để tạo và quản lý các tổ chức trong hệ thống.",
+    "loading": {
+      "authenticating": "Đang xác thực...",
+      "checkingAccess": "Đang kiểm tra quyền truy cập...",
+      "loadingOrganizations": "Đang tải danh sách tổ chức..."
+    },
+    "access": {
+      "denied": "Truy cập bị từ chối",
+      "noPermission": "Bạn không có quyền truy cập trang quản lý tổ chức.",
+      "requiredRole": "Cần có vai trò Quản trị viên.",
+      "currentRoles": "Vai trò hiện tại:",
+      "noRoles": "Chưa có vai trò nào"
+    },
+    "actions": {
+      "backToDashboard": "Quay lại Dashboard",
+      "createOrganization": "Tạo tổ chức mới",
+      "editOrganization": "Chỉnh sửa tổ chức",
+      "deleteOrganization": "Xóa tổ chức",
+      "viewDetails": "Xem chi tiết",
+      "refreshData": "Làm mới dữ liệu"
+    },
+    "filters": {
+      "search": "Tìm kiếm tổ chức...",
+      "all": "Tất cả gói",
+      "free": "Free",
+      "basic": "Basic",
+      "premium": "Premium",
+      "enterprise": "Enterprise"
+    },
+    "table": {
+      "organization": "Tổ chức",
+      "subscription": "Gói",
+      "members": "Thành viên",
+      "status": "Trạng thái",
+      "createdAt": "Ngày tạo",
+      "actions": "Thao tác"
+    },
+    "messages": {
+      "loadError": "Không thể tải danh sách tổ chức",
+      "createSuccess": "Tạo tổ chức thành công",
+      "editSuccess": "Cập nhật tổ chức thành công",
+      "deleteSuccess": "Xóa tổ chức thành công",
+      "deleteConfirm": "Bạn có chắc chắn muốn xóa tổ chức này? Hành động này không thể hoàn tác.",
+      "dataRefreshed": "Dữ liệu đã được làm mới",
+      "noOrganizations": "Không tìm thấy tổ chức nào",
+      "showing": "Hiển thị",
+      "to": "đến",
+      "of": "trong",
+      "results": "kết quả",
+      "tryAgain": "Thử lại"
+    },
+    "status": {
+      "active": "Hoạt động",
+      "inactive": "Tạm dừng",
+      "free": "Free",
+      "basic": "Basic",
+      "premium": "Premium",
+      "enterprise": "Enterprise"
+    },
+    "pagination": {
+      "previous": "Trước",
+      "next": "Tiếp"
+    }
+  },
+
+  "AdminRounds": {
+    "card": {
+      "status": {
+        "upcoming": "Sắp diễn ra",
+        "active": "Đang diễn ra",
+        "evaluation": "Đang đánh giá",
+        "break": "Nghỉ giải lao",
+        "completed": "Hoàn thành"
+      },
+      "actions": {
+        "hide": "Ẩn",
+        "showDetails": "Chi tiết",
+        "edit": "Chỉnh sửa",
+        "activate": "Kích hoạt vòng",
+        "deactivate": "Vô hiệu hóa vòng",
+        "confirmDeactivate": "Bạn có chắc muốn vô hiệu hóa vòng thi này không?",
+        "startEvaluation": "Chuyển sang đánh giá",
+        "completeEvaluation": "Kết thúc đánh giá",
+        "confirmCompleteEvaluation": "Bạn có chắc muốn kết thúc quá trình đánh giá vòng thi này không?",
+        "delete": "Xóa vòng"
+      },
+      "timeline": {
+        "start": "Bắt đầu:",
+        "end": "Kết thúc:",
+        "deadline": "Hạn đánh giá:"
+      },
+      "stats": {
+        "participants": "thí sinh",
+        "evaluations": "đánh giá"
+      },
+      "sections": {
+        "judgingCriteria": "Tiêu chí đánh giá:",
+        "advancementRules": "Quy tắc vượt vòng:"
+      },
+      "roundNumber": "Vòng #{number}"
+    },
+    "form": {
+      "title": {
+        "create": "Tạo vòng thi mới",
+        "edit": "Chỉnh sửa vòng thi"
+      },
+      "fields": {
+        "roundNumber": "Số vòng thi *",
+        "title": "Tiêu đề vòng thi *",
+        "description": "Mô tả",
+        "startDate": "Ngày bắt đầu *",
+        "endDate": "Ngày kết thúc *",
+        "evaluationDeadline": "Hạn đánh giá *"
+      },
+      "placeholders": {
+        "roundNumber": "1",
+        "title": "VD: Vòng loại trực tiếp",
+        "description": "Mô tả chi tiết về vòng thi này...",
+        "fileTypes": "Chọn loại file được phép"
+      },
+      "validation": {
+        "titleRequired": "Tiêu đề vòng thi là bắt buộc",
+        "startDateRequired": "Ngày bắt đầu là bắt buộc",
+        "endDateRequired": "Ngày kết thúc là bắt buộc",
+        "evaluationDeadlineRequired": "Hạn đánh giá là bắt buộc",
+        "endAfterStart": "Ngày kết thúc phải sau ngày bắt đầu",
+        "evaluationAfterEnd": "Hạn đánh giá phải sau ngày kết thúc vòng thi",
+        "dateRange": "Ngày phải nằm trong khoảng thời gian nộp bài: {start} đến {end}",
+        "weightsTotal": "Tổng trọng số phải bằng 100% (hiện tại: {total}%)"
+      },
+      "sections": {
+        "basicInfo": "Thông tin cơ bản",
+        "timeline": "Thời gian",
+        "submissionPeriod": "Khoảng thời gian nộp bài",
+        "judgingCriteria": "Tiêu chí đánh giá",
+        "advancementRules": "Quy tắc vượt vòng",
+        "submissionRequirements": "Yêu cầu bài nộp"
+      },
+      "buttons": {
+        "cancel": "Hủy",
+        "save": "Lưu vòng thi",
+        "saving": "Đang lưu...",
+        "addCriteria": "+ Thêm tiêu chí"
+      },
+      "criteria": {
+        "name": "Tên tiêu chí",
+        "description": "Mô tả",
+        "weight": "Trọng số %",
+        "maxScore": "Điểm tối đa",
+        "remove": "×"
+      },
+      "advancement": {
+        "type": "Loại quy tắc",
+        "value": "Giá trị",
+        "minParticipants": "Số người tối thiểu",
+        "types": {
+          "percentage": "Theo phần trăm",
+          "topN": "Top N thí sinh",
+          "scoreThreshold": "Điểm tối thiểu"
+        },
+        "placeholders": {
+          "percentage": "50",
+          "topN": "10",
+          "score": "75",
+          "minParticipants": "1"
+        }
+      },
+      "requirements": {
+        "maxFileSize": "Kích thước tối đa (MB)",
+        "maxFiles": "Số file tối đa",
+        "allowedFileTypes": "Loại file cho phép",
+        "fileTypeOptions": {
+          "jpeg": "JPEG",
+          "png": "PNG",
+          "pdf": "PDF",
+          "mp4": "MP4",
+          "zip": "ZIP",
+          "txt": "TXT",
+          "doc": "DOC",
+          "docx": "DOCX"
+        }
+      },
+      "info": {
+        "submissionPeriod": "Khoảng thời gian nộp bài",
+        "periodDescription": "Vòng thi phải nằm trong khoảng thời gian nộp bài này.",
+        "weightsDescription": "Tổng trọng số phải bằng 100%"
+      }
+    },
+    "list": {
+      "title": "Quản lý vòng thi",
+      "description": "Tạo và quản lý các vòng thi cho challenge này",
+      "loading": "Đang tải danh sách vòng thi...",
+      "addRound": "+ Thêm vòng thi",
+      "empty": {
+        "title": "Chưa có vòng thi nào",
+        "description": "Hãy tạo vòng thi đầu tiên để bắt đầu cuộc thi và thu hút thí sinh tham gia",
+        "createFirst": "✨ Tạo vòng thi đầu tiên"
+      },
+      "stats": {
+        "totalRounds": "Tổng số vòng",
+        "active": "Đang diễn ra",
+        "upcoming": "Sắp diễn ra",
+        "completed": "Đã hoàn thành"
+      },
+      "timeline": {
+        "title": "Timeline vòng thi"
+      },
+      "errors": {
+        "loadFailed": "Không thể tải danh sách vòng thi",
+        "saveFailed": "Không thể lưu vòng thi",
+        "loadRoundFailed": "Không thể tải thông tin vòng thi",
+        "deleteFailed": "Không thể xóa vòng thi",
+        "statusUpdateFailed": "Không thể cập nhật trạng thái vòng thi"
+      },
+      "confirm": {
+        "delete": "Bạn có chắc chắn muốn xóa vòng thi này? Hành động này không thể hoàn tác."
+      }
+    }
+  },
+
+  "AdminParticipants": {
+    "editModal": {
+      "title": "Chỉnh sửa thông tin thí sinh",
+      "loading": "Đang tải thông tin thí sinh...",
+      "saving": "Đang lưu...",
+      "save": "Lưu thay đổi",
+      "cancel": "Hủy",
+      "retry": "Thử lại",
+      "fields": {
+        "status": "Trạng thái",
+        "currentRound": "Vòng hiện tại",
+        "totalScore": "Điểm tổng (0-100)",
+        "notes": "Ghi chú",
+        "payment": "Thanh toán",
+        "paymentRequired": "Yêu cầu thanh toán",
+        "entryFeePaid": "Đã thanh toán",
+        "elimination": "Đã bị loại khỏi cuộc thi"
+      },
+      "placeholders": {
+        "score": "Nhập điểm số",
+        "notes": "Thêm ghi chú về thí sinh..."
+      },
+      "sections": {
+        "participantInfo": "Thông tin thí sinh",
+        "eliminationWarning": "Cảnh báo loại bỏ"
+      },
+      "info": {
+        "id": "ID:",
+        "registrationDate": "Ngày đăng ký:",
+        "submissions": "bài nộp",
+        "results": "kết quả"
+      },
+      "validation": {
+        "required": "Trường này là bắt buộc",
+        "scoreRange": "Điểm số phải từ 0-100"
+      }
+    },
+    "list": {
+      "loading": "Đang tải danh sách thí sinh...",
+      "search": "Tìm kiếm thí sinh...",
+      "allStatuses": "Tất cả trạng thái",
+      "allPayments": "Tất cả thanh toán",
+      "exportCsv": "Export CSV",
+      "exportJson": "Export JSON",
+      "bulk": {
+        "selected": "Đã chọn {count} thí sinh",
+        "qualify": "Đánh dấu đủ điều kiện",
+        "eliminate": "Loại bỏ",
+        "clear": "Hủy chọn"
+      },
+      "stats": {
+        "totalParticipants": "Tổng thí sinh",
+        "paid": "Đã thanh toán",
+        "pending": "Chờ thanh toán",
+        "eliminated": "Bị loại"
+      },
+      "table": {
+        "participant": "Thí sinh",
+        "status": "Trạng thái",
+        "payment": "Thanh toán",
+        "currentRound": "Vòng hiện tại",
+        "score": "Điểm số",
+        "registrationDate": "Ngày đăng ký",
+        "actions": "Hành động",
+        "submissions": "bài nộp",
+        "edit": "Sửa",
+        "delete": "Xóa",
+        "paid": "Đã thanh toán",
+        "unpaid": "Chưa thanh toán",
+        "free": "Miễn phí",
+        "noScore": "Chưa có"
+      },
+      "status": {
+        "registered": "Đã đăng ký",
+        "paymentPending": "Chờ thanh toán",
+        "qualified": "Đã đủ điều kiện",
+        "submitted": "Đã nộp bài",
+        "eliminated": "Bị loại",
+        "winner": "Chiến thắng",
+        "disqualified": "Bị disqualified"
+      },
+      "payment": {
+        "paid": "Đã thanh toán",
+        "unpaid": "Chưa thanh toán",
+        "pending": "Chờ thanh toán"
+      },
+      "filters": {
+        "status": "Trạng thái",
+        "payment": "Thanh toán"
+      },
+      "empty": {
+        "title": "Chưa có thí sinh nào",
+        "description": "Challenge này chưa có thí sinh đăng ký. Chia sẻ link đăng ký để thu hút người tham gia!",
+        "filtered": "Không tìm thấy thí sinh nào phù hợp với bộ lọc. Hãy thử điều chỉnh các tiêu chí tìm kiếm.",
+        "clearFilters": "Xóa bộ lọc"
+      },
+      "pagination": {
+        "page": "Trang {current} / {total}",
+        "previous": "Trước",
+        "next": "Tiếp"
+      },
+      "confirm": {
+        "delete": "Bạn có chắc chắn muốn xóa thí sinh này?",
+        "bulkUpdate": "Đã cập nhật trạng thái cho {count} thí sinh",
+        "deleteSuccess": "Đã xóa thí sinh thành công",
+        "exportError": "Có lỗi xảy ra khi export"
+      },
+      "errors": {
+        "loadFailed": "Không thể tải danh sách thí sinh",
+        "updateFailed": "Không thể cập nhật thí sinh",
+        "deleteFailed": "Không thể xóa thí sinh",
+        "retry": "Thử lại"
+      }
+    }
+  },
+
+  "ImageUpload": {
+    "buttons": {
+      "change": "Thay đổi",
+      "remove": "Xóa",
+      "setUrl": "Đặt URL"
+    },
+    "upload": {
+      "clickToUpload": "Click để upload",
+      "dragAndDrop": "hoặc kéo thả",
+      "uploading": "Đang upload...",
+      "fileSize": "lên đến {size}MB",
+      "pngJpgGif": "PNG, JPG, GIF"
+    },
+    "validation": {
+      "invalidImage": "Vui lòng chọn file hình ảnh hợp lệ",
+      "fileSizeExceeded": "Kích thước file phải nhỏ hơn {size}MB"
+    },
+    "placeholders": {
+      "enterImageUrl": "Nhập URL hình ảnh hoặc upload file"
+    }
+  },
+
+  "SubmissionGallery": {
+    "title": "Bài nộp ({count})",
+    "description": "Các bài nộp đã được duyệt và công khai",
+    "loading": "Đang tải bài nộp...",
+    "stats": {
+      "likes": "{count} lượt thích",
+      "comments": "{count} bình luận",
+      "views": "{count} lượt xem"
+    },
+    "actions": {
+      "like": "Thích",
+      "comment": "Bình luận",
+      "viewDetails": "Xem chi tiết",
+      "share": "Chia sẻ"
+    },
+    "status": {
+      "approved": "Đã duyệt"
+    },
+    "sort": {
+      "newest": "Mới nhất",
+      "likes": "Nhiều like nhất",
+      "comments": "Nhiều comment nhất",
+      "score": "Điểm cao nhất"
+    },
+    "empty": {
+      "title": "Chưa có bài nộp nào",
+      "description": "Các bài nộp sẽ xuất hiện ở đây sau khi admin duyệt."
+    },
+    "pagination": {
+      "loadMore": "Xem thêm",
+      "loading": "Đang tải..."
+    },
+    "comments": {
+      "title": "Bình luận ({count})",
+      "writeComment": "Viết bình luận...",
+      "submit": "Đăng"
+    }
+  },
+
+  "JoinChallengeForm": {
+    "title": "Tham gia Challenge: {challengeTitle}",
+    "loading": "Đang tải thông tin người dùng...",
+    "info": {
+      "email": "Email",
+      "username": "Tên người dùng",
+      "registrationNotice": "Yêu cầu đăng ký của bạn sẽ được admin xem xét. Bạn sẽ nhận được email thông báo khi yêu cầu được duyệt."
+    },
+    "fields": {
+      "fullName": "Họ và tên",
+      "introduction": "Giới thiệu"
+    },
+    "placeholders": {
+      "fullName": "Nhập họ và tên của bạn",
+      "introduction": "Kể về bản thân bạn và lý do muốn tham gia challenge này..."
+    },
+    "validation": {
+      "fullNameRequired": "Họ và tên là bắt buộc",
+      "fullNameMinLength": "Họ và tên phải có ít nhất 2 ký tự",
+      "fullNameMaxLength": "Họ và tên không được vượt quá 100 ký tự",
+      "introductionRequired": "Giới thiệu là bắt buộc",
+      "introductionMinLength": "Giới thiệu phải có ít nhất 10 ký tự",
+      "introductionMaxLength": "Giới thiệu không được vượt quá 500 ký tự"
+    },
+    "buttons": {
+      "submit": "Gửi yêu cầu đăng ký",
+      "submitting": "Đang gửi...",
+      "cancel": "Hủy"
+    },
+    "success": {
+      "title": "Yêu cầu đăng ký đã được gửi thành công!",
+      "message": "Đang chờ admin duyệt."
+    }
+  },
+
+  "SubmissionForm": {
+    "title": "Nộp bài thi",
+    "description": "Chia sẻ ý tưởng và sáng tạo của bạn",
+    "fields": {
+      "round": "Chọn Round",
+      "title": "Tiêu đề",
+      "description": "Mô tả",
+      "content": "Nội dung bài nộp",
+      "files": "File đính kèm"
+    },
+    "placeholders": {
+      "round": "Chọn round để nộp bài...",
+      "title": "Nhập tiêu đề cho bài nộp của bạn...",
+      "description": "Mô tả chi tiết về ý tưởng và sáng tạo của bạn...",
+      "content": "Nhập nội dung chi tiết của bài nộp (có thể là link, mô tả, v.v.)...",
+      "introduction": "Kể về bản thân bạn và lý do muốn tham gia challenge này..."
+    },
+    "validation": {
+      "titleRequired": "Tiêu đề không được để trống",
+      "descriptionRequired": "Mô tả không được để trống",
+      "contentRequired": "Nội dung bài nộp không được để trống",
+      "roundRequired": "Vui lòng chọn round"
+    },
+    "upload": {
+      "dragDrop": "Kéo thả file vào đây hoặc click để chọn",
+      "fileTypes": "Loại file: {types}",
+      "fileSize": "Giới hạn: {size} mỗi file",
+      "maxFiles": "Tối đa: {count} file",
+      "selectFile": "Chọn file",
+      "selectedFiles": "File đã chọn ({count})",
+      "uploading": "Đang upload file...",
+      "uploadComplete": "Tất cả file đã được upload thành công"
+    },
+    "buttons": {
+      "submit": "Nộp bài",
+      "submitting": "Đang nộp bài...",
+      "uploading": "Đang upload... {progress}%",
+      "cancel": "Hủy"
+    },
+    "warnings": {
+      "notRegistered": "Chưa đăng ký challenge",
+      "notRegisteredDesc": "Bạn cần đăng ký và đủ điều kiện tham gia challenge trước khi nộp bài.",
+      "dataError": "Lỗi tải dữ liệu",
+      "dataErrorDesc": "Không thể tải thông tin tham gia. Vui lòng thử lại.",
+      "registerFirst": "Đăng ký trước",
+      "close": "Đóng"
+    },
+    "success": {
+      "title": "Nộp bài thành công!",
+      "message": "Bài nộp của bạn đã được gửi và đang chờ duyệt"
+    },
+    "errors": {
+      "submitFailed": "Lỗi nộp bài",
+      "uploadFailed": "Upload file thất bại",
+      "authRequired": "Yêu cầu đăng nhập",
+      "authMessage": "Bạn cần đăng nhập để nộp bài",
+      "qualificationRequired": "Cần đủ điều kiện",
+      "qualificationMessage": "Bạn cần đăng ký và đủ điều kiện tham gia challenge để nộp bài"
+    },
+    "info": {
+      "note": "Lưu ý: Bài nộp của bạn sẽ được gửi để admin duyệt trước khi công khai. Bạn có thể chỉnh sửa bài nộp cho đến khi admin duyệt."
+    }
+  },
+
+  "AdminSubmissions": {
+    "list": {
+      "title": "Quản lý Submissions",
+      "description": "Tổng cộng {total} submissions",
+      "loading": "Đang tải submissions...",
+      "refresh": "Làm mới",
+      "noSubmissions": "Chưa có submissions",
+      "noSubmissionsDesc": "Các thí sinh chưa nộp bài thi nào.",
+      "statusFilter": {
+        "all": "Tất cả trạng thái",
+        "submitted": "Đã nộp",
+        "underReview": "Đang xem xét",
+        "approved": "Đã duyệt",
+        "rejected": "Từ chối"
+      },
+      "status": {
+        "draft": "Nháp",
+        "submitted": "Đã nộp",
+        "underReview": "Đang xem xét",
+        "approved": "Đã duyệt",
+        "rejected": "Từ chối",
+        "public": "Công khai"
+      },
+      "pagination": {
+        "showing": "Hiển thị {start}-{end} của {total}",
+        "previous": "Trước",
+        "next": "Tiếp"
+      },
+      "submission": {
+        "participant": "Thí sinh:",
+        "round": "Round:",
+        "submittedAt": "Nộp lúc:",
+        "files": "Files:",
+        "filesCount": "{count} files ({size}MB)",
+        "score": "điểm",
+        "likes": "Likes",
+        "comments": "Comments",
+        "views": "Views"
+      },
+      "actions": {
+        "approve": "Duyệt",
+        "reject": "Reject",
+        "approveAgain": "Duyệt lại",
+        "delete": "Xóa Submission",
+        "deleteTitle": "Xóa submission",
+        "cancel": "Hủy"
+      },
+      "delete": {
+        "title": "Xóa Submission",
+        "description": "Hành động này không thể hoàn tác",
+        "confirm": "Bạn có chắc chắn muốn xóa submission \"{title}\"?",
+        "warning": "Tất cả files, comments và likes liên quan sẽ bị xóa vĩnh viễn."
+      }
+    },
+    "review": {
+      "title": {
+        "manage": "Quản lý Submission",
+        "reviewAgain": "Duyệt lại Submission",
+        "review": "Duyệt Submission"
+      },
+      "participant": "Thí sinh:",
+      "email": "Email:",
+      "round": "Round:",
+      "roundStatus": "Trạng thái Round:",
+      "submittedAt": "Nộp lúc:",
+      "files": "Files:",
+      "submissionData": "Nội dung submission:",
+      "notes": {
+        "label": "Ghi chú (tùy chọn)",
+        "placeholder": "Thêm ghi chú về việc duyệt submission này..."
+      },
+      "actions": {
+        "cancel": "Hủy",
+        "reject": "Từ chối Submission",
+        "approveAgain": "Duyệt lại Submission",
+        "approve": "Duyệt và Công khai",
+        "rejectShort": "Từ chối"
+      },
+      "warning": {
+        "approved": "Lưu ý: Việc từ chối submission đã duyệt sẽ thu hồi quyền công khai và ẩn submission khỏi người dùng khác.",
+        "rejected": "Lưu ý: Duyệt lại submission sẽ công khai nó và cho phép thí sinh khác like và comment trong thời gian round diễn ra.",
+        "submitted": "Lưu ý: Khi duyệt submission, nó sẽ được công khai và thí sinh khác có thể like và comment trong thời gian round diễn ra."
+      }
+    },
+    "preview": {
+      "title": "Xem Submission",
+      "loading": "Đang tải...",
+      "status": {
+        "draft": "Nháp",
+        "submitted": "Đã nộp",
+        "underReview": "Đang xem xét",
+        "approved": "Đã duyệt",
+        "rejected": "Từ chối",
+        "public": "Công khai"
+      },
+      "stats": {
+        "score": "Điểm",
+        "likes": "Likes",
+        "comments": "Comments",
+        "views": "Views"
+      },
+      "participant": {
+        "title": "Thông tin thí sinh",
+        "email": "Email",
+        "phone": "Điện thoại",
+        "location": "Địa chỉ: {location}",
+        "bio": "Tiểu sử",
+        "profileCompleteness": "Độ hoàn chỉnh hồ sơ",
+        "status": "Trạng thái",
+        "active": "Hoạt động",
+        "joined": "Tham gia: {date}",
+        "loading": "Đang tải thông tin thí sinh...",
+        "error": "Không thể tải thông tin thí sinh",
+        "username": "Username:",
+        "emailLabel": "Email:"
+      },
+      "round": {
+        "title": "Thông tin Round",
+        "roundNumber": "Round #{number}",
+        "active": "Đang diễn ra",
+        "upcoming": "Sắp diễn ra",
+        "completed": "Hoàn thành",
+        "startDate": "Bắt đầu:",
+        "endDate": "Kết thúc:",
+        "maxSubmissions": "Giới hạn submissions:",
+        "judgingCriteria": "Tiêu chí chấm điểm:",
+        "loading": "Đang tải thông tin round...",
+        "error": "Không thể tải thông tin round",
+        "name": "Tên:",
+        "status": "Trạng thái:",
+        "otherCriteria": "+{count} tiêu chí khác"
+      },
+      "submission": {
+        "content": "Nội dung submission",
+        "files": "Files đính kèm ({count})",
+        "fromStorage": "File từ Storage Service",
+        "view": "Xem"
+      },
+      "timeline": {
+        "title": "Timeline",
+        "submitted": "Đã nộp",
+        "created": "Tạo lúc",
+        "updated": "Cập nhật"
+      },
+      "close": "Đóng"
+    }
+  },
+
+  "Settings": {
+    "title": "Cài đặt",
+    "description": "Quản lý cài đặt tài khoản và tùy chọn của bạn",
+    "profile": "Hồ sơ",
+    "preferences": "Tùy chọn",
+    "account": "Tài khoản",
+    "theme": "Chủ đề",
+    "themeDescription": "Chọn chủ đề bạn muốn sử dụng",
+    "language": "Ngôn ngữ",
+    "languageDescription": "Chọn ngôn ngữ bạn muốn sử dụng",
+    "accountDescription": "Quản lý cài đặt tài khoản và bảo mật",
+    "changePassword": "Đổi mật khẩu",
+    "deleteAccount": "Xóa tài khoản"
+  },
+  "Blog": {
+    "blogs": "Bài viết",
+    "blog": "Bài viết",
+    "createBlog": "Tạo Bài viết",
+    "editBlog": "Chỉnh sửa Bài viết",
+    "deleteBlog": "Xóa Bài viết",
+    "saveDraft": "Lưu Nháp",
+    "publish": "Xuất bản",
+    "update": "Cập nhật",
+    "cancel": "Hủy",
+    "back": "Quay lại",
+    "loading": "Đang tải...",
+    "error": "Lỗi",
+    "success": "Thành công",
+
+    "blogDescription": "Đọc các bài viết và tin tức mới nhất từ chúng tôi",
+    "createBlogDescription": "Viết và xuất bản bài viết mới",
+    "editBlogDescription": "Chỉnh sửa bài viết của bạn",
+    "blogNotFound": "Không tìm thấy bài viết",
+
+    "title": "Tiêu đề",
+    "content": "Nội dung",
+    "excerpt": "Tóm tắt",
+    "category": "Danh mục",
+    "categories": "Danh mục",
+    "tags": "Thẻ",
+    "author": "Tác giả",
+    "status": "Trạng thái",
+    "visibility": "Quyền xem",
+    "featured": "Nổi bật",
+    "pinned": "Ghim",
+    "published": "Đã xuất bản",
+    "draft": "Nháp",
+    "pending": "Chờ duyệt",
+    "rejected": "Bị từ chối",
+    "scheduled": "Đã lên lịch",
+    "archived": "Đã lưu trữ",
+    "private": "Riêng tư",
+    "organization": "Tổ chức",
+    "public": "Công khai",
+
+    "basicInformation": "Thông tin Cơ bản",
+    "publishing": "Xuất bản",
+    "seo": "Cài đặt SEO",
+    "featuredImage": "Ảnh Đại diện",
+
+    "enterTitle": "Nhập tiêu đề bài viết...",
+    "enterExcerpt": "Mô tả ngắn gọn về bài viết...",
+    "writeContent": "Viết nội dung bài viết tại đây...",
+    "selectCategory": "Chọn Danh mục",
+    "createNewTag": "Tạo thẻ mới...",
+    "enterMetaTitle": "Tiêu đề SEO...",
+    "enterMetaDescription": "Mô tả SEO...",
+    "enterMetaKeywords": "từ khóa1, từ khóa2, từ khóa3",
+    "scheduleDate": "Ngày Lên lịch",
+
+    "generateExcerpt": "Tạo",
+
+    "metaTitle": "Tiêu đề Meta",
+    "metaDescription": "Mô tả Meta",
+    "metaKeywords": "Từ khóa Meta",
+
+    "add": "Thêm",
+    "like": "Thích",
+    "likes": "Lượt thích",
+    "comment": "Bình luận",
+    "comments": "Bình luận",
+    "share": "Chia sẻ",
+    "copyLink": "Sao chép Liên kết",
+    "views": "lượt xem",
+    "minRead": "phút đọc",
+
+    "addComment": "Thêm Bình luận",
+    "writeComment": "Viết bình luận của bạn...",
+    "postComment": "Đăng Bình luận",
+    "commentPosted": "Bình luận đã được đăng thành công",
+    "liked": "Đã thích!",
+    "unliked": "Bỏ thích",
+    "likedComment": "Đã thích bình luận",
+    "unlikedComment": "Bỏ thích bình luận",
+
+    "noBlogsFound": "Không tìm thấy bài viết tin tức nào",
+    "tryDifferentFilters": "Thử điều chỉnh bộ lọc hoặc tạo bài viết tin tức mới",
+    "noBlogsAvailable": "Hiện tại chưa có bài viết tin tức nào",
+    "createFirstBlog": "Tạo Bài Viết Tin Tức Đầu Tiên",
+    "noComments": "Chưa có bình luận nào",
+    "beFirstToComment": "Hãy là người đầu tiên bình luận!",
+
+    "confirmDelete": "Bạn có chắc chắn muốn xóa bài viết này?",
+    "blogDeleted": "Bài viết đã được xóa thành công",
+
+    "titleRequired": "Tiêu đề là bắt buộc",
+    "contentRequired": "Nội dung là bắt buộc",
+    "metaTitleTooLong": "Tiêu đề meta nên dưới 60 ký tự",
+    "metaDescriptionTooLong": "Mô tả meta nên dưới 160 ký tự",
+
+    "errorLoadingBlogs": "Không thể tải bài viết tin tức",
+    "errorLoadingCategories": "Không thể tải danh mục",
+    "errorLoadingTags": "Không thể tải thẻ",
+    "errorCreatingTag": "Không thể tạo thẻ",
+    "errorSavingBlog": "Không thể lưu bài viết tin tức",
+    "errorPostingComment": "Không thể đăng bình luận",
+    "errorLiking": "Không thể thích bài viết tin tức",
+    "errorLikingComment": "Không thể thích bình luận",
+    "errorUploadingImage": "Không thể tải lên hình ảnh",
+
+    "tagCreated": "Thẻ đã được tạo thành công",
+    "blogCreated": "Bài viết tin tức đã được tạo thành công",
+    "blogUpdated": "Bài viết tin tức đã được cập nhật thành công",
+
+    "searchBlogs": "Tìm kiếm bài viết tin tức...",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "allStatuses": "Tất cả Trạng thái",
+    "allVisibilities": "Tất cả Quyền xem",
+
+    "previous": "Trước",
+    "next": "Sau",
+
+    "totalBlogs": "bài viết tin tức được tìm thấy"
+  }
+}

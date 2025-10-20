@@ -1,0 +1,479 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Enums
+enum BlogStatus {
+  DRAFT
+  PENDING
+  PUBLISHED
+  SCHEDULED
+  ARCHIVED
+  REJECTED
+}
+
+enum BlogVisibility {
+  PRIVATE
+  ORGANIZATION
+  PUBLIC
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  AUDIO
+  DOCUMENT
+  EMBED
+}
+
+enum UsageType {
+  FEATURED
+  CONTENT
+  GALLERY
+  ATTACHMENT
+}
+
+enum CommentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SPAM
+  HIDDEN
+}
+
+enum ScheduleStatus {
+  PENDING
+  EXECUTED
+  FAILED
+  CANCELLED
+}
+
+// Main Blog Entity
+model Blog {
+  id             String        @id @default(cuid())
+  title          String        @db.VarChar(255)
+  slug           String        @unique @db.VarChar(255)
+  content        String        @db.Text
+  excerpt        String?       @db.Text
+  featuredImageId String?      @db.VarChar(255)
+  authorId       String        @db.VarChar(255)
+  organizationId String?       @db.VarChar(255)
+  categoryId     String?
+  status         BlogStatus    @default(DRAFT)
+  visibility     BlogVisibility @default(PRIVATE)
+  
+  // SEO Fields
+  metaTitle      String?       @db.VarChar(255)
+  metaDescription String?      @db.Text
+  metaKeywords   String[]
+  canonicalUrl   String?       @db.VarChar(500)
+  
+  // Engagement Metrics
+  readingTime    Int?
+  viewCount      Int           @default(0)
+  likeCount      Int           @default(0)
+  commentCount   Int           @default(0)
+  shareCount     Int           @default(0)
+  
+  // Publication Management
+  isFeatured     Boolean       @default(false)
+  isPinned       Boolean       @default(false)
+  publishedAt    DateTime?
+  scheduledAt    DateTime?
+  
+  // Audit Fields
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  deletedAt      DateTime?
+  
+  // Relations
+  category       Category?     @relation(fields: [categoryId], references: [id])
+  tags           BlogTag[]
+  media          BlogMedia[]
+  comments       BlogComment[]
+  likes          BlogLike[]
+  views          BlogView[]
+  versions       BlogVersion[]
+  schedules      BlogSchedule[]
+  analytics      BlogAnalytics[]
+  
+  // Indexes
+  @@index([authorId])
+  @@index([organizationId])
+  @@index([categoryId])
+  @@index([status])
+  @@index([visibility])
+  @@index([publishedAt])
+  @@index([slug])
+  @@index([isFeatured, publishedAt])
+  @@index([status, publishedAt])
+  @@map("blogs")
+}
+
+// Categories
+model Category {
+  id             String    @id @default(cuid())
+  name           String    @db.VarChar(100)
+  slug           String    @db.VarChar(100)
+  description    String?   @db.Text
+  
+  // Multi-tenant Support
+  organizationId String?   @db.VarChar(255)
+  
+  // Hierarchy Support
+  parentId       String?
+  level          Int       @default(0)
+  path           String?   @db.VarChar(500)
+  
+  // Visual Settings
+  color          String?   @db.VarChar(7)
+  icon           String?   @db.VarChar(50)
+  coverImageId   String?   @db.VarChar(255)
+  
+  // Management
+  isActive       Boolean   @default(true)
+  sortOrder      Int       @default(0)
+  blogCount      Int       @default(0)
+  
+  // SEO
+  metaTitle      String?   @db.VarChar(255)
+  metaDescription String?  @db.Text
+  
+  // Audit
+  createdBy      String    @db.VarChar(255)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  
+  // Relations
+  parent         Category? @relation("CategoryHierarchy", fields: [parentId], references: [id])
+  children       Category[] @relation("CategoryHierarchy")
+  blogs          Blog[]
+  
+  // Constraints
+  @@unique([slug, organizationId])
+  @@index([organizationId])
+  @@index([parentId])
+  @@index([isActive, sortOrder])
+  @@index([slug, organizationId])
+  @@map("categories")
+}
+
+// Tags
+model Tag {
+  id             String    @id @default(cuid())
+  name           String    @db.VarChar(50)
+  slug           String    @db.VarChar(50)
+  description    String?   @db.Text
+  
+  // Multi-tenant Support
+  organizationId String?   @db.VarChar(255)
+  
+  // Visual Settings
+  color          String?   @db.VarChar(7)
+  
+  // Statistics
+  usageCount     Int       @default(0)
+  
+  // Management
+  isTrending     Boolean   @default(false)
+  createdBy      String?   @db.VarChar(255)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  
+  // Relations
+  blogs          BlogTag[]
+  
+  // Constraints
+  @@unique([slug, organizationId])
+  @@index([organizationId])
+  @@index([usageCount])
+  @@index([isTrending, usageCount])
+  @@index([slug, organizationId])
+  @@map("tags")
+}
+
+// Blog-Tag Many-to-Many
+model BlogTag {
+  blogId    String   @db.VarChar(255)
+  tagId     String   @db.VarChar(255)
+  createdAt DateTime @default(now())
+  
+  // Relations
+  blog      Blog     @relation(fields: [blogId], references: [id], onDelete: Cascade)
+  tag       Tag      @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  
+  @@id([blogId, tagId])
+  @@index([blogId])
+  @@index([tagId])
+  @@map("blog_tags")
+}
+
+// Blog Media - Storage Service Integration
+model BlogMedia {
+  id            String    @id @default(cuid())
+  blogId        String    @db.VarChar(255)
+  storageFileId String    @db.VarChar(255)
+  
+  // Media Classification
+  mediaType     MediaType
+  usageType     UsageType @default(CONTENT)
+  
+  // Display Properties
+  position      Int       @default(0)
+  altText       String?   @db.VarChar(255)
+  caption       String?   @db.Text
+  title         String?   @db.VarChar(255)
+  description   String?   @db.Text
+  
+  // Responsive Settings
+  sizes         Json?
+  
+  // SEO
+  isFeatured    Boolean   @default(false)
+  isActive      Boolean   @default(true)
+  
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  // Relations
+  blog          Blog      @relation(fields: [blogId], references: [id], onDelete: Cascade)
+  
+  @@index([blogId, position])
+  @@index([storageFileId])
+  @@index([blogId, isFeatured])
+  @@map("blog_media")
+}
+
+// Blog Comments
+model BlogComment {
+  id               String        @id @default(cuid())
+  blogId           String        @db.VarChar(255)
+  authorId         String        @db.VarChar(255)
+  
+  // Comment Content
+  content          String        @db.Text
+  contentHtml      String?       @db.Text
+  
+  // Threading Support
+  parentId         String?
+  threadDepth      Int           @default(0)
+  
+  // Moderation
+  status           CommentStatus @default(PENDING)
+  moderatedBy      String?       @db.VarChar(255)
+  moderatedAt      DateTime?
+  moderationReason String?       @db.Text
+  
+  // Engagement
+  likeCount        Int           @default(0)
+  replyCount       Int           @default(0)
+  
+  // Security
+  ipAddress        String?       @db.Inet
+  userAgent        String?       @db.Text
+  
+  // Audit
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  deletedAt        DateTime?
+  
+  // Relations
+  blog             Blog          @relation(fields: [blogId], references: [id], onDelete: Cascade)
+  parent           BlogComment?  @relation("CommentReplies", fields: [parentId], references: [id])
+  replies          BlogComment[] @relation("CommentReplies")
+  likes            CommentLike[]
+  
+  @@index([blogId, status, createdAt])
+  @@index([authorId])
+  @@index([parentId])
+  @@index([status])
+  @@map("blog_comments")
+}
+
+// Comment Likes
+model CommentLike {
+  id        String   @id @default(cuid())
+  commentId String   @db.VarChar(255)
+  userId    String   @db.VarChar(255)
+  createdAt DateTime @default(now())
+  
+  // Relations
+  comment   BlogComment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  
+  @@unique([commentId, userId])
+  @@index([commentId])
+  @@index([userId])
+  @@map("comment_likes")
+}
+
+// Blog Likes
+model BlogLike {
+  id        String   @id @default(cuid())
+  blogId    String   @db.VarChar(255)
+  userId    String   @db.VarChar(255)
+  createdAt DateTime @default(now())
+  
+  // Relations
+  blog      Blog     @relation(fields: [blogId], references: [id], onDelete: Cascade)
+  
+  @@unique([blogId, userId])
+  @@index([blogId])
+  @@index([userId])
+  @@map("blog_likes")
+}
+
+// Blog Views - View Tracking
+model BlogView {
+  id           String    @id @default(cuid())
+  blogId       String    @db.VarChar(255)
+  
+  // Visitor Information
+  userId       String?   @db.VarChar(255)
+  sessionId    String?   @db.VarChar(255)
+  ipAddress    String?   @db.Inet
+  userAgent    String?   @db.Text
+  
+  // View Details
+  referrer     String?   @db.VarChar(500)
+  readingTime  Int?      // Time spent reading (seconds)
+  scrollDepth  Int?      // Percentage scrolled
+  
+  // Location (if available)
+  country      String?   @db.VarChar(2)
+  city         String?   @db.VarChar(100)
+  
+  viewedAt     DateTime  @default(now())
+  
+  // Relations
+  blog         Blog      @relation(fields: [blogId], references: [id], onDelete: Cascade)
+  
+  @@index([blogId, viewedAt])
+  @@index([userId])
+  @@index([sessionId])
+  @@index([viewedAt])
+  @@map("blog_views")
+}
+
+// Blog Analytics - Aggregated Analytics
+model BlogAnalytics {
+  id              String   @id @default(cuid())
+  blogId          String   @db.VarChar(255)
+  date            DateTime @db.Date
+  
+  // View Metrics
+  views           Int      @default(0)
+  uniqueViews     Int      @default(0)
+  anonymousViews  Int      @default(0)
+  
+  // Engagement Metrics
+  likes           Int      @default(0)
+  comments        Int      @default(0)
+  shares          Int      @default(0)
+  
+  // Reading Metrics
+  avgReadingTime  Int?     // Average seconds
+  avgScrollDepth  Int?     // Average percentage
+  bounceRate      Decimal? @db.Decimal(5, 2)
+  
+  // Traffic Sources
+  directTraffic   Int      @default(0)
+  socialTraffic   Int      @default(0)
+  searchTraffic   Int      @default(0)
+  referrerTraffic Int      @default(0)
+  
+  // Geographic Data
+  topCountries    Json?    // Top countries by views
+  
+  updatedAt       DateTime @updatedAt
+  
+  // Relations
+  blog            Blog     @relation(fields: [blogId], references: [id], onDelete: Cascade)
+  
+  @@unique([blogId, date])
+  @@index([blogId, date])
+  @@index([date])
+  @@map("blog_analytics")
+}
+
+// Blog Versions - Version History
+model BlogVersion {
+  id            String   @id @default(cuid())
+  blogId        String   @db.VarChar(255)
+  versionNumber Int
+  
+  // Snapshot Content
+  title         String   @db.VarChar(255)
+  content       String   @db.Text
+  excerpt       String?  @db.Text
+  
+  // Changes
+  changeSummary String?  @db.Text
+  createdBy     String   @db.VarChar(255)
+  createdAt     DateTime @default(now())
+  
+  // Relations
+  blog          Blog     @relation(fields: [blogId], references: [id], onDelete: Cascade)
+  
+  @@unique([blogId, versionNumber])
+  @@index([blogId, versionNumber])
+  @@map("blog_versions")
+}
+
+// Blog Schedules - Scheduled Publishing
+model BlogSchedule {
+  id           String         @id @default(cuid())
+  blogId       String         @db.VarChar(255)
+  
+  // Schedule Details
+  scheduledAt  DateTime
+  timezone     String         @default("UTC") @db.VarChar(50)
+  
+  // Execution Status
+  status       ScheduleStatus @default(PENDING)
+  executedAt   DateTime?
+  errorMessage String?        @db.Text
+  
+  createdBy    String         @db.VarChar(255)
+  createdAt    DateTime       @default(now())
+  
+  // Relations
+  blog         Blog           @relation(fields: [blogId], references: [id], onDelete: Cascade)
+  
+  @@index([scheduledAt])
+  @@map("blog_schedules")
+}
+
+// Blog Settings - System Configuration
+model BlogSettings {
+  id             String   @id @default(cuid())
+  organizationId String?  @db.VarChar(255)
+  
+  // Setting Configuration
+  settingKey     String   @db.VarChar(100)
+  settingValue   Json
+  settingType    String   @default("string") @db.VarChar(20)
+  
+  // Metadata
+  description    String?  @db.Text
+  isPublic       Boolean  @default(false)
+  
+  // Audit
+  createdBy      String   @db.VarChar(255)
+  updatedBy      String   @db.VarChar(255)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  
+  @@unique([settingKey, organizationId])
+  @@index([organizationId])
+  @@index([settingKey])
+  @@map("blog_settings")
+}

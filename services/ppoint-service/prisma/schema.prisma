@@ -1,0 +1,200 @@
+// P-Point Service Database Schema
+// This schema defines the database structure for the P-Point system
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User Points Balance and Streak Tracking
+model UserPoints {
+  id              String    @id @default(cuid())
+  userId          String    @map("user_id")
+  organizationId  String?   @map("organization_id")
+  totalPoints     BigInt    @default(0) @map("total_points")
+  availablePoints BigInt    @default(0) @map("available_points")
+  spentPoints     BigInt    @default(0) @map("spent_points")
+  pendingPoints   BigInt    @default(0) @map("pending_points")
+  dailyStreak     Int       @default(0) @map("daily_streak")
+  lastDailyPoints DateTime? @map("last_daily_points") @db.Date
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  // Indexes
+  @@unique([userId, organizationId], name: "user_org_unique")
+  @@index([userId], name: "idx_user_points_user_id")
+  @@index([organizationId], name: "idx_user_points_org_id")
+  @@index([totalPoints], name: "idx_user_points_total")
+  @@map("user_points")
+}
+
+// Task Definitions from Admins
+model Tasks {
+  id             String    @id @default(cuid())
+  title          String    @db.VarChar(255)
+  description    String?   @db.Text
+  organizationId String?   @map("organization_id")
+  createdBy      String    @map("created_by")
+  pointsReward   Int       @map("points_reward")
+  status         String    @default("pending") @db.VarChar(50) // 'draft', 'pending', 'in_progress', 'completed', 'cancelled'
+  dueDate        DateTime? @map("due_date") @db.Date
+  priority       String    @default("medium") @db.VarChar(20) // 'low', 'medium', 'high', 'critical'
+  categoryId     String?   @map("category_id")
+  assignedTo     String?   @map("assigned_to")
+  completedAt    DateTime? @map("completed_at")
+  completedBy    String?   @map("completed_by")
+  metadata       Json?
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  // Relations
+  userTasks UserTasks[]
+  category  TaskCategories? @relation(fields: [categoryId], references: [id])
+
+  // Indexes
+  @@index([organizationId], name: "idx_tasks_org_id")
+  @@index([createdBy], name: "idx_tasks_created_by")
+  @@index([assignedTo], name: "idx_tasks_assigned_to")
+  @@index([status], name: "idx_tasks_status")
+  @@index([dueDate], name: "idx_tasks_due_date")
+  @@index([priority], name: "idx_tasks_priority")
+  @@index([categoryId], name: "idx_tasks_category")
+  @@map("tasks")
+}
+
+// Task Assignments and Progress Tracking
+model UserTasks {
+  id              String    @id @default(cuid())
+  userId          String    @map("user_id")
+  taskId          String    @map("task_id")
+  status          String    @default("assigned") @db.VarChar(50) // 'assigned', 'in_progress', 'completed', 'approved', 'rejected'
+  progressData    Json?     @map("progress_data") // Task progress tracking
+  pointsEarned    Int       @default(0) @map("points_earned")
+  assignedAt      DateTime  @default(now()) @map("assigned_at")
+  startedAt       DateTime? @map("started_at")
+  completedAt     DateTime? @map("completed_at")
+  approvedAt      DateTime? @map("approved_at")
+  approvedBy      String?   @map("approved_by")
+  completionNotes String?   @map("completion_notes") @db.Text
+  feedback        String?   @db.Text // Admin feedback
+  attachments     Json?     // File attachments or proof of completion
+
+  // Relations
+  task Tasks @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  // Constraints
+  @@unique([userId, taskId], name: "user_task_unique")
+  @@index([userId], name: "idx_user_tasks_user_id")
+  @@index([taskId], name: "idx_user_tasks_task_id")
+  @@index([status], name: "idx_user_tasks_status")
+  @@index([assignedAt], name: "idx_user_tasks_assigned_at")
+  @@map("user_tasks")
+}
+
+// Detailed Point Transaction History
+model PointTransactions {
+  id              String   @id @default(cuid())
+  userId          String   @map("user_id")
+  transactionType String   @map("transaction_type") @db.VarChar(50) // 'earned', 'spent', 'bonus', 'penalty', 'daily'
+  amount          Int      // Positive for earned, negative for spent
+  sourceType      String   @map("source_type") @db.VarChar(50) // 'task', 'daily', 'bonus', 'admin', 'exchange'
+  sourceId        String?  @map("source_id") // Reference to task_id, daily_claim_id, etc.
+  description     String?  @db.Text
+  metadata        Json?    // Additional transaction data
+  balanceBefore   BigInt?  @map("balance_before")
+  balanceAfter    BigInt?  @map("balance_after")
+  organizationId  String?  @map("organization_id")
+  processedBy     String?  @map("processed_by") // Admin who processed manual adjustments
+  isReversible    Boolean  @default(true) @map("is_reversible")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  // Indexes
+  @@index([userId], name: "idx_transactions_user_id")
+  @@index([transactionType], name: "idx_transactions_type")
+  @@index([sourceType], name: "idx_transactions_source")
+  @@index([createdAt], name: "idx_transactions_created_at")
+  @@index([organizationId], name: "idx_transactions_org_id")
+  @@map("point_transactions")
+}
+
+// Daily Points Distribution History
+model DailyPointsHistory {
+  id             String   @id @default(cuid())
+  userId         String   @map("user_id")
+  organizationId String?  @map("organization_id")
+  basePoints     Int      @map("base_points")
+  streakBonus    Int      @default(0) @map("streak_bonus")
+  totalAwarded   Int      @map("total_awarded")
+  pointsDate     DateTime @map("points_date") @db.Date
+  streakCount    Int      @default(1) @map("streak_count")
+  claimedAt      DateTime @default(now()) @map("claimed_at")
+  isAutoClaimed  Boolean  @default(false) @map("is_auto_claimed")
+
+  // Constraints
+  @@unique([userId, pointsDate], name: "user_date_unique")
+  @@index([userId], name: "idx_daily_points_user_id")
+  @@index([pointsDate], name: "idx_daily_points_date")
+  @@index([organizationId], name: "idx_daily_points_org_id")
+  @@map("daily_points_history")
+}
+
+// System Configuration per Organization
+model PointConfigurations {
+  id             String   @id @default(cuid())
+  organizationId String?  @map("organization_id") // null for global config
+  configType     String   @map("config_type") @db.VarChar(50) // 'daily_points', 'streak_bonus', 'task_multiplier'
+  configValue    Json     @map("config_value") // JSON configuration data
+  isActive       Boolean  @default(true) @map("is_active")
+  createdBy      String?  @map("created_by")
+  validFrom      DateTime @default(now()) @map("valid_from")
+  validTo        DateTime? @map("valid_to")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  // Indexes
+  @@index([organizationId], name: "idx_point_config_org_id")
+  @@index([configType], name: "idx_point_config_type")
+  @@index([isActive], name: "idx_point_config_active")
+  @@map("point_configurations")
+}
+
+// Task Categories for Organization
+model TaskCategories {
+  id             String   @id @default(cuid())
+  name           String   @db.VarChar(100)
+  description    String?  @db.Text
+  organizationId String?  @map("organization_id") // null for global categories
+  colorCode      String?  @map("color_code") @db.VarChar(7) // Hex color for UI
+  icon           String?  @db.VarChar(50) // Icon identifier for UI
+  sortOrder      Int      @default(0) @map("sort_order")
+  isActive       Boolean  @default(true) @map("is_active")
+  createdBy      String?  @map("created_by")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  tasks Tasks[]
+
+  // Indexes
+  @@index([organizationId], name: "idx_task_categories_org_id")
+  @@index([isActive], name: "idx_task_categories_active")
+  @@index([sortOrder], name: "idx_task_categories_sort")
+  @@map("task_categories")
+}
+
+// Additional Performance Indexes
+// Composite indexes for common queries
+// These will be created via migration files for better performance
+
+// Performance Views (to be created in migrations)
+// CREATE INDEX CONCURRENTLY idx_user_points_lookup ON user_points(user_id, organization_id);
+// CREATE INDEX CONCURRENTLY idx_user_tasks_active ON user_tasks(user_id, status) WHERE status IN ('assigned', 'in_progress');
+// CREATE INDEX CONCURRENTLY idx_transactions_recent ON point_transactions(user_id, created_at DESC);
+// CREATE INDEX CONCURRENTLY idx_daily_points_streak ON daily_points_history(user_id, points_date DESC);
+// CREATE INDEX CONCURRENTLY idx_tasks_active ON tasks(organization_id, status) WHERE status = 'active';
+// CREATE INDEX CONCURRENTLY idx_configs_active ON point_configurations(organization_id, config_type) WHERE is_active = true;

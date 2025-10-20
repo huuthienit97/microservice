@@ -1,0 +1,2640 @@
+{
+  "Common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "update": "Update",
+    "submit": "Submit",
+    "close": "Close",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "search": "Search",
+    "filter": "Filter",
+    "clear": "Clear",
+    "export": "Export",
+    "import": "Import",
+    "download": "Download",
+    "upload": "Upload"
+  },
+  "Navigation": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "blogs": "News",
+    "profile": "Profile",
+    "settings": "Settings",
+    "logout": "Logout",
+    "login": "Login",
+    "register": "Register",
+    "admin": "Admin",
+    "users": "Users",
+    "organizations": "Organizations",
+    "roles": "Roles",
+    "storage": "Storage",
+    "personalProfile": "Personal Profile",
+    "adminDashboard": "Admin Dashboard",
+    "blogManagement": "Blog Management",
+    "userManagement": "User Management",
+    "storageManagement": "Storage Management",
+    "enterpriseSystem": "NEXTVISION AI",
+    "nftChallenge": "NextVision AI Challenge",
+    "challengeManagement": "Challenge Management",
+    "drive": "Drive"
+  },
+  "AdminChallenges": {
+    "title": "Challenge Management",
+    "subtitle": "Manage and monitor all challenges in the system",
+    "totalChallenges": "Total Challenges",
+    "published": "Published",
+    "draft": "Draft",
+    "active": "Active",
+    "quickCreate": "Quick Create",
+    "createNewChallenge": "Create New Challenge",
+    "registrationRequests": "Registration Requests",
+    "pendingRequests": "Pending Requests",
+    "detailsTab": "Challenge Details",
+    "roundsTab": "Round Management",
+    "participantsTab": "Participant Management",
+    "registrationRequestsTab": "Registration Requests",
+    "submissionsTab": "Submissions Management",
+    "editChallenge": "Edit Challenge",
+    "backToChallenges": "← Back to Challenges",
+    "confirmDelete": "Confirm Delete",
+    "deleteWarning": "Are you sure you want to delete &ldquo;{title}&rdquo;? This action cannot be undone.",
+    "delete": "Delete",
+    "loading": "Loading...",
+    "authenticating": "Authenticating...",
+    "checkingAccess": "Checking access...",
+    "pleaseLogin": "Please Login",
+    "loginRequired": "Login Required",
+    "denied": "Access Denied",
+    "noPermission": "You don't have permission to access this page",
+    "requiredRole": "Required role: Manager or Admin",
+    "currentRoles": "Current roles:",
+    "backToMain": "Back to Main",
+    "profile": "Profile"
+  },
+  "Auth": {
+    "signInWithGoogle": "Sign in with Google",
+    "signUpWithGoogle": "Sign up with Google",
+    "orContinueWith": "Or continue with",
+    "googleSignInError": "Google sign-in failed. Please try again.",
+    "signingIn": "Signing in...",
+    "processingGoogleSignIn": "Processing Google Sign-In...",
+    "pleaseWait": "Please wait while we complete your authentication.",
+    "authenticationFailed": "Authentication Failed",
+    "redirectingToLogin": "Redirecting to login page...",
+    "signUpSuccess": "Account created successfully!",
+    "signInSuccess": "Signed in successfully!",
+    "login": {
+      "title": "Sign In",
+      "subtitle": "Sign in to your account",
+      "email": "Email Address",
+      "password": "Password",
+      "emailPlaceholder": "Enter your email",
+      "passwordPlaceholder": "Enter your password",
+      "forgotPassword": "Forgot your password?",
+      "noAccount": "Don't have an account?",
+      "signUp": "Sign up",
+      "signingIn": "Signing in...",
+      "success": "Login successful! Redirecting...",
+      "invalidCredentials": "Invalid email or password",
+      "serverError": "Server error occurred"
+    },
+    "register": {
+      "title": "Create Account",
+      "subtitle": "Create a new account to get started",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email Address",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "firstNamePlaceholder": "Enter your first name",
+      "lastNamePlaceholder": "Enter your last name",
+      "emailPlaceholder": "Enter your email",
+      "passwordPlaceholder": "Enter your password",
+      "confirmPasswordPlaceholder": "Confirm your password",
+      "hasAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "noAccount": "Don't have an account?",
+      "signUpFree": "Sign up for free",
+      "creating": "Creating account...",
+      "success": "Registration successful! Please sign in.",
+      "passwordMismatch": "Passwords do not match",
+      "emailExists": "Email already exists"
+    },
+    "forgotPassword": {
+      "title": "Forgot Password?",
+      "subtitle": "Enter your email to receive reset instructions",
+      "email": "Email Address",
+      "emailPlaceholder": "Enter your email",
+      "sendInstructions": "Send Instructions",
+      "backToLogin": "Remember your password? Sign in now",
+      "success": "Reset instructions sent to your email"
+    },
+    "verifyEmail": {
+      "title": "Verify Email",
+      "subtitle": "Please check your email and click the verification link",
+      "resend": "Resend Email",
+      "backToLogin": "Back to Login"
+    }
+  },
+  "Dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome back!",
+    "overview": "Overview",
+    "recentActivity": "Recent Activity",
+    "quickActions": "Quick Actions",
+    "statistics": "Statistics",
+    "viewProfile": "View Profile",
+    "manageFiles": "Manage Files"
+  },
+  "Profile": {
+    "title": "Profile",
+    "personalInfo": "Personal Information",
+    "contactInfo": "Contact Information",
+    "securitySettings": "Security Settings",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email",
+    "phone": "Phone",
+    "bio": "Biography",
+    "location": "Location",
+    "website": "Website",
+    "timezone": "Timezone",
+    "language": "Language",
+    "notifications": "Notifications",
+    "privacy": "Privacy",
+    "updateProfile": "Update Profile",
+    "changePassword": "Change Password",
+    "profileUpdated": "Profile updated successfully",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmNewPassword": "Confirm New Password",
+    "passwordChanged": "Password changed successfully",
+    
+    "tabs": {
+      "profile": "Personal Information",
+      "organization": "Organization",
+      "password": "Change Password",
+      "security": "Security Settings"
+    },
+    
+    "sections": {
+      "basicInfo": "Basic Information",
+      "contactInfo": "Contact Information",
+      "addressInfo": "Address Information",
+      "preferences": "Personal Preferences"
+    },
+    
+    "fields": {
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "displayName": "Display Name",
+      "bio": "Biography",
+      "phone": "Phone Number",
+      "dateOfBirth": "Date of Birth",
+      "address": "Address",
+      "city": "City",
+      "country": "Country",
+      "timezone": "Timezone",
+      "language": "Language"
+    },
+    
+    "placeholders": {
+      "firstName": "Enter your first name",
+      "lastName": "Enter your last name",
+      "displayName": "Public display name (optional)",
+      "bio": "Write a few lines about yourself...",
+      "phone": "+1234567890",
+      "address": "Street address, district...",
+      "city": "New York, London, Tokyo...",
+      "selectCountry": "Select country",
+      "selectTimezone": "Select timezone"
+    },
+    
+    "status": {
+      "notUpdated": "Not updated",
+      "required": "Required",
+      "optional": "Optional"
+    },
+    
+    "actions": {
+      "edit": "Edit",
+      "save": "Save",
+      "saving": "Saving...",
+      "cancel": "Cancel",
+      "uploadAvatar": "Upload Avatar",
+      "changeAvatar": "Change Avatar"
+    },
+    
+    "messages": {
+      "profileLoading": "Loading profile information...",
+      "profileLoadFailed": "Unable to load profile information",
+      "profileAutoCreating": "Auto-creating profile...",
+      "profileAutoCreateFailed": "Unable to load profile information",
+      "profileSaving": "Updating information...",
+      "profileSaveSuccess": "Profile updated successfully!",
+      "profileSaveFailed": "Unable to update profile",
+      "accessDenied": "Access Denied",
+      "loginRequired": "You need to log in to access this page.",
+      "goToLogin": "Login"
+    },
+    
+    "headers": {
+      "accountSettings": "Account Settings",
+      "profileCompletion": "Profile Completion",
+      "lastUpdated": "Last Updated",
+      "profileDetails": "Profile Details"
+    },
+    
+    "verification": {
+      "emailVerified": "Email verified",
+      "emailNotVerified": "Email not verified"
+    },
+    
+    "business": {
+      "title": "Business Information",
+      "basicInfo": "Basic Information",
+      "contactInfo": "Contact",
+      "businessInfo": "Business Information",
+      "systemLimits": "System Limits",
+      "modificationRequest": "Information Modification Request",
+      "lastUpdated": "Last Updated",
+      "editInfo": "Edit Information",
+      "viewDetails": "View Details",
+      "manageOrganization": "Manage Organization",
+      
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive",
+        "pending": "Pending Review",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      
+      "fields": {
+        "industry": "Industry",
+        "employees": "Employees",
+        "annualRevenue": "Annual Revenue",
+        "maxUsers": "Max Users",
+        "maxTeams": "Max Teams",
+        "maxProjects": "Max Projects",
+        "adminNote": "Admin Note"
+      },
+      
+      "noOrganization": {
+        "title": "No organization yet",
+        "description": "You are not part of any organization or have no approved organization creation requests.",
+        "createRequest": "Create Organization Request"
+      },
+      
+      "loadingError": "Unable to load business information"
+    }
+  },
+  
+  "Organization": {
+    "title": "Organization Management",
+    "description": "Create and manage your organization requests.",
+    
+    "actions": {
+      "createRequest": "Create New Request",
+      "viewDetail": "Details",
+      "tryAgain": "Try Again",
+      "loginAgain": "Login Again"
+    },
+    
+    "empty": {
+      "title": "No organization requests yet",
+      "description": "Create your first request to establish your business organization."
+    },
+    
+    "list": {
+      "title": "Organization Requests List",
+      "businessType": "Business Type",
+      "createdAt": "Created at",
+      "adminNote": "Admin notes"
+    },
+    
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected", 
+      "more_info_required": "More Info Required"
+    },
+    
+    "messages": {
+      "loading": "Loading...",
+      "invalidData": "Invalid data from server",
+      "loadError": "Error occurred while loading data",
+      "sessionExpired": "Session expired. Please login again.",
+      "loadDataError": "Data loading error",
+      "loginRequired": "Login Required"
+    }
+  },
+  
+  "Password": {
+    "title": "Change Password",
+    "description": "Update your password to secure your account",
+    
+    "fields": {
+      "currentPassword": "Current Password",
+      "newPassword": "New Password", 
+      "confirmPassword": "Confirm New Password"
+    },
+    
+    "placeholders": {
+      "currentPassword": "Enter current password",
+      "newPassword": "Enter new password",
+      "confirmPassword": "Re-enter new password"
+    },
+    
+    "requirements": {
+      "title": "Password requirements:",
+      "length": "At least 8 characters",
+      "uppercase": "Uppercase letter",
+      "lowercase": "Lowercase letter",
+      "number": "Number",
+      "special": "Special character"
+    },
+    
+    "actions": {
+      "update": "Update Password", 
+      "updating": "Updating..."
+    },
+    
+    "messages": {
+      "fillAllFields": "Please fill in all fields",
+      "passwordMismatch": "Password confirmation does not match",
+      "requirementsFailed": "New password does not meet security requirements",
+      "updateSuccess": "Password changed successfully! Please login again.",
+      "updateFailed": "Failed to change password. Please check your current password."
+    }
+  },
+  
+  "Security": {
+    "overview": {
+      "title": "Security Overview",
+      "description": "Review and configure security features for your account"
+    },
+    
+    "email": {
+      "title": "Change Email",
+      "description": "Update your account email address", 
+      "currentEmail": "Current Email",
+      "newEmail": "New Email",
+      "changeEmail": "Change Email",
+      "verified": "Verified",
+      "notVerified": "Not Verified",
+      "sendVerification": "Send Verification Email",
+      "sending": "Sending...",
+      "currentPassword": "Current Password"
+    },
+    
+    "twoFactor": {
+      "title": "Two-Factor Authentication",
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "enable": "Enable",
+      "disable": "Disable", 
+      "processing": "Processing..."
+    },
+    
+    "sessions": {
+      "title": "Login Sessions",
+      "description": "Manage devices that are signed into your account",
+      "logoutAll": "Logout All",
+      "logout": "Logout", 
+      "current": "Current",
+      "lastActive": "Last active",
+      "justNow": "Just now",
+      "minutesAgo": "minutes ago",
+      "hoursAgo": "hours ago",
+      "daysAgo": "days ago"
+    },
+    
+    "recommendations": {
+      "title": "Security Recommendations",
+      "enable2FA": {
+        "title": "Enable Two-Factor Authentication",
+        "description": "Strengthen your account security by enabling two-factor authentication. This helps protect your account even if your password is compromised."
+      },
+      "checkSessions": {
+        "title": "Regularly Check Login Sessions",
+        "description": "Periodically review signed-in devices and logout devices you no longer use."
+      },
+      "strongPassword": {
+        "title": "Use Strong Passwords", 
+        "description": "Set complex passwords with at least 8 characters, including uppercase, lowercase, numbers and special characters."
+      }
+    },
+    
+    "actions": {
+      "cancel": "Cancel",
+      "update": "Update Email",
+      "updating": "Updating..."
+    },
+    
+    "messages": {
+      "fillAllFields": "Please fill in all fields",
+      "emailMustBeDifferent": "New email must be different from current email",
+      "emailChangeSuccess": "Email changed successfully!",
+      "emailChangeFailed": "Failed to change email. Please check your information.",
+      "verificationSent": "Verification email sent! Please check your inbox.",
+      "verificationFailed": "Unable to send verification email",
+      "2faEnabled": "Two-factor authentication enabled",
+      "2faDisabled": "Two-factor authentication disabled",
+      "2faToggleFailed": "Unable to change two-factor authentication settings",
+      "sessionTerminated": "Session logged out successfully", 
+      "sessionTerminateFailed": "Unable to logout session",
+      "allSessionsTerminated": "Logged out {count} other sessions",
+      "allSessionsTerminateFailed": "Unable to logout all other sessions",
+      "loadSessionsFailed": "Unable to load login sessions"
+    },
+    
+    "placeholders": {
+      "newEmail": "Enter new email",
+      "currentPassword": "Enter current password"
+    }
+  },
+  "Storage": {
+    "title": "Storage",
+    "myFiles": "My Files",
+    "upload": "Upload Files",
+    "createFolder": "Create Folder",
+    "folderName": "Folder Name",
+    "fileName": "File Name",
+    "fileSize": "File Size",
+    "dateModified": "Date Modified",
+    "actions": "Actions",
+    "download": "Download",
+    "share": "Share",
+    "rename": "Rename",
+    "move": "Move",
+    "delete": "Delete",
+    "preview": "Preview",
+    "dragDrop": "Drag and drop files here, or click to browse",
+    "uploading": "Uploading...",
+    "uploadSuccess": "Files uploaded successfully",
+    "uploadError": "Upload failed",
+    "deleteConfirm": "Are you sure you want to delete this item?",
+    "deleteFileConfirm": "Are you sure you want to delete this file?",
+    "deleteFilesConfirm": "Are you sure you want to delete {count} files?",
+    "folderCreated": "Folder created successfully",
+    "itemRenamed": "Item renamed successfully",
+    "itemDeleted": "Item deleted successfully",
+    "quotaUsed": "Storage used",
+    "quotaLimit": "Storage limit",
+    "gridView": "Grid view",
+    "listView": "List view",
+    "keyboardShortcuts": "Keyboard shortcuts",
+    "refresh": "Refresh",
+    "advancedSearch": "Advanced search",
+    "findDuplicates": "Find duplicate files",
+    "breadcrumb": "Breadcrumb",
+    "root": "Root",
+    "search": "Search files and folders...",
+    "ascending": "ascending",
+    "descending": "descending",
+    "name": "Name",
+    "date": "Date",
+    "size": "Size",
+    "sortBy": "Sort by:",
+    "noFiles": "No files yet",
+    "noFilesDesc": "Get started by uploading your first file",
+    "dragDropDesc": "Drag and drop files onto this page or use the upload zone above",
+    "noFilesFound": "No files or folders found",
+    "tryAdjusting": "Try adjusting your search terms",
+    "clear": "Clear",
+    "found": "Found",
+    "and": "and",
+    "folders": "folders",
+    "files": "files",
+    "matching": "matching",
+    "in": "in",
+    "clearAdvancedSearch": "Clear advanced search",
+    "clearSearch": "Clear search",
+    "storageInsights": "Storage Insights",
+    "popularFileTypes": "Popular File Types",
+    "thisWeek": "This Week",
+    "uploads": "Uploads",
+    "foldersCreated": "Folders",
+    "findDuplicatesTip": "Find duplicates to save space",
+    "recentFiles": "Recent Files",
+    "viewAllRecentFiles": "View all recent files",
+    "myStorageAnalytics": "My Storage Analytics",
+    "totalFiles": "Total Files",
+    "totalFolders": "Total Folders",
+    "storageUsed": "Storage Used",
+    "thisMonth": "This Month",
+    "fileTypesDistribution": "File Types Distribution",
+    "activitySummary": "Activity Summary",
+    "today": "Today",
+    "thisMonthActivity": "This Month",
+    "filesCreatedToday": "NFTs created today",
+    "activeChallenges": "Active challenges",
+    "lastUpdated": "Last updated:",
+    "refreshData": "Refresh Data",
+    "duplicateFilesManager": "Duplicate Files Manager",
+    "advancedSearchTitle": "Advanced Search",
+    "fileVersioning": "File Versioning"
+  },
+  "Admin": {
+    "title": "Admin Panel",
+    "userManagement": "User Management",
+    "organizationManagement": "Organization Management",
+    "roleManagement": "Role Management",
+    "systemSettings": "System Settings",
+    "users": {
+      "title": "Users",
+      "totalUsers": "Total Users",
+      "activeUsers": "Active Users",
+      "inactiveUsers": "Inactive Users",
+      "createUser": "Create User",
+      "editUser": "Edit User",
+      "deleteUser": "Delete User",
+      "userCreated": "User created successfully",
+      "userUpdated": "User updated successfully",
+      "userDeleted": "User deleted successfully"
+    },
+    "organizations": {
+      "title": "Organizations",
+      "createOrganization": "Create Organization",
+      "editOrganization": "Edit Organization",
+      "deleteOrganization": "Delete Organization",
+      "organizationName": "Organization Name",
+      "description": "Description",
+      "status": "Status",
+      "members": "Members",
+      "organizationCreated": "Organization created successfully",
+      "organizationUpdated": "Organization updated successfully",
+      "organizationDeleted": "Organization deleted successfully"
+    },
+    "roles": {
+      "title": "Roles",
+      "createRole": "Create Role",
+      "editRole": "Edit Role",
+      "deleteRole": "Delete Role",
+      "roleName": "Role Name",
+      "permissions": "Permissions",
+      "roleCreated": "Role created successfully",
+      "roleUpdated": "Role updated successfully",
+      "roleDeleted": "Role deleted successfully"
+    }
+  },
+  "HomePage": {
+    "checkingAuth": "Checking authentication...",
+    "redirectingToDashboard": "Redirecting to Dashboard...",
+    "redirectingToLogin": "Redirecting to Login...",
+    "locale": "Language"
+  },
+  "Errors": {
+    "notFound": "Page not found",
+    "serverError": "Internal server error",
+    "networkError": "Network connection error",
+    "unauthorized": "Unauthorized access",
+    "forbidden": "Access forbidden",
+    "tryAgain": "Try again",
+    "goHome": "Go to Home"
+  },
+  "Language": {
+    "switch": "Switch Language",
+    "english": "English",
+    "vietnamese": "Tiếng Việt"
+  },
+  "SEO": {
+    "site": {
+      "title": "NEXTVISION AI",
+      "tagline": "AI for Media, Music & Future",
+      "description": "Advanced AI platform for media and entertainment content production, providing comprehensive solutions from advertising videos to music and NFTs.",
+      "keywords": "AI, artificial intelligence, media, music, NFT, advertising videos, content production, entertainment, technology, future"
+    },
+    "auth": {
+      "login": {
+        "title": "Sign In - NEXTVISION AI",
+        "description": "Sign in to the advanced AI platform for media and entertainment content production. Access powerful AI tools for media, music, and NFTs."
+      },
+      "register": {
+        "title": "Sign Up - NEXTVISION AI",
+        "description": "Create a free account to access the AI platform for media and entertainment. Start producing content with advanced AI technology."
+      },
+      "forgotPassword": {
+        "title": "Forgot Password - NEXTVISION AI",
+        "description": "Reset your NEXTVISION AI account password. Restore access to AI tools for media and music production."
+      }
+    }
+  },
+  "NFT": {
+    "dashboard": {
+      "title": "NFT Dashboard",
+      "description": "Explore the NFT world and join the creative community",
+      "welcome": "Welcome back",
+      "stats": {
+        "totalNFTs": "Total NFTs",
+        "activeCreators": "Active Creators",
+        "totalVolume": "Total Volume",
+        "activeChallenges": "Active Challenges",
+        "community": "Community",
+        "trending": "Trending",
+        "dailyViews": "Daily Views",
+        "monthlyGrowth": "Monthly Growth"
+      }
+    },
+    "profile": {
+      "level": "Level",
+      "rank": "Rank",
+      "joined": "Joined",
+      "challenges": "challenges",
+      "collections": "Collections",
+      "won": "Won",
+      "nfts": "NFTs"
+    },
+    "challenges": {
+      "title": "NFT Challenges",
+      "description": "Join challenges to showcase your talent and earn rewards",
+      "ongoing": "Ongoing",
+      "upcoming": "Upcoming",
+      "completed": "Completed",
+      "joinChallenge": "Join Challenge",
+      "registerEarly": "Register Early",
+      "viewResults": "View Results",
+      "prizePool": "Prize Pool",
+      "featured": "Featured",
+      "difficulty": {
+        "easy": "Easy",
+        "medium": "Medium", 
+        "hard": "Hard"
+      },
+      "status": {
+        "ongoing": "Ongoing",
+        "upcoming": "Upcoming",
+        "completed": "Completed"
+      },
+      "search": "Search challenges...",
+      "filter": "Filter",
+      "left": "Left",
+      "noResults": "No challenges found",
+      "tryDifferentFilters": "Try changing your filters or search terms"
+    },
+    "feed": {
+      "title": "Community Feed",
+      "description": "Discover what's happening in the NFT community",
+      "following": "Following",
+      "trending": "Trending",
+      "latest": "Latest",
+      "comingSoon": "Community Feed - Coming Soon!",
+      "comingSoonDescription": "We're building an amazing community feed where you can connect and share with other NFT creators.",
+      "notifyWhenLaunched": "Notify me when launched",
+      "features": {
+        "socialInteractions": {
+          "title": "Social Interactions",
+          "description": "Like, comment and share your favorite artworks"
+        },
+        "followArtists": {
+          "title": "Follow Artists",
+          "description": "Follow your favorite NFT artists"
+        },
+        "realTimeTrends": {
+          "title": "Real-time Trends",
+          "description": "Stay updated with latest NFT trends"
+        }
+      }
+    },
+    "news": {
+      "title": "NFT News",
+      "description": "Stay updated with the latest news from the NFT world",
+      "viewAllNews": "View all news",
+      "comingSoon": "News Center - Coming Soon!",
+      "comingSoonDescription": "We're building a comprehensive news center to keep you updated with the latest NFT, blockchain, and crypto market news.",
+      "subscribeToUpdates": "Subscribe to Updates",
+      "learnMore": "Learn More",
+      "features": {
+        "trendingNews": {
+          "title": "Trending News",
+          "description": "Hottest news updated continuously"
+        },
+        "globalCoverage": {
+          "title": "Global Coverage",
+          "description": "News from around the world"
+        },
+        "realTimeUpdates": {
+          "title": "Real-time Updates",
+          "description": "Instant news updates"
+        },
+        "expertAnalysis": {
+          "title": "Expert Analysis",
+          "description": "In-depth analysis from experts"
+        }
+      }
+    },
+    "quickActions": {
+      "title": "Quick Actions",
+      "createNFT": "Create New NFT",
+      "joinChallenge": "Join Challenge",
+      "exploreCollections": "Explore Collections"
+    },
+    "sidebar": {
+      "dashboard": "Dashboard",
+      "explore": "Explore",
+      "myCollections": "My Collections",
+      "challenges": "Challenges",
+      "activity": "Activity"
+    },
+    "communityStats": {
+      "title": "Community Stats",
+      "onlineMembers": "Online members",
+      "nftsCreatedToday": "NFTs created today",
+      "activeChallenges": "Active challenges"
+    }
+  },
+  "NftChallenge": {
+    "title": "NextVision AI Challenge",
+    "description": "Join NextVision AI challenges to showcase your creativity and win prizes. Participate in exciting competitions, create amazing NFTs, and earn rewards from the community.",
+    "hero": {
+      "explore": "Discover exciting NextVision AI challenges",
+      "description": "Join NextVision AI challenges to showcase your creativity and win prizes. Participate in exciting competitions, create amazing NFTs, and earn rewards from the community."
+    },
+    "stats": {
+      "totalChallenges": "Total Challenges",
+      "registrationOpen": "Open for Registration",
+      "participants": "Participants"
+    },
+    "search": {
+      "placeholder": "Search challenges...",
+      "button": "Search"
+    },
+    "filters": {
+      "allDifficulty": "All Difficulty Levels",
+      "easy": "Easy",
+      "quiteEasy": "Quite Easy",
+      "medium": "Medium",
+      "hard": "Hard",
+      "veryHard": "Very Hard"
+    },
+    "sort": {
+      "newest": "Newest",
+      "upcoming": "Upcoming",
+      "mostParticipants": "Most Participants",
+      "highestPrize": "Highest Prize"
+    },
+    "status": {
+      "upcoming": "Upcoming",
+      "registrationOpen": "Registration Open",
+      "submissionOpen": "Accepting Submissions",
+      "ended": "Ended",
+      "unknown": "Unknown"
+    },
+    "challenge": {
+      "difficulty": "Difficulty",
+      "participants": "Participants",
+      "submissions": "Submissions",
+      "free": "Free",
+      "viewDetails": "View Details",
+      "join": "Join",
+      "submit": "Submit",
+      "comingSoon": "Coming Soon",
+      "closed": "Closed"
+    },
+    "error": {
+      "title": "Error Occurred",
+      "retry": "Try Again"
+    },
+    "empty": {
+      "title": "No Challenges Found",
+      "filterMessage": "Try adjusting your filters or search terms.",
+      "noChallenges": "No challenges are currently available.",
+      "clearFilters": "Clear Filters"
+    },
+    "pagination": {
+      "showing": "Showing page {current} / {total}",
+      "totalChallenges": "total challenges",
+      "first": "First",
+      "previous": "Previous",
+      "next": "Next",
+      "last": "Last"
+    }
+  },
+  "NftChallengeDetail": {
+    "title": "NextVision AI Challenge",
+    "description": "Join NextVision AI challenges to showcase your creativity and win prizes. Participate in exciting competitions, create amazing NFTs, and earn rewards from the community.",
+    "backToList": "Back to list",
+    "difficulty": {
+      "label": "Difficulty"
+    },
+    "entryFee": {
+      "label": "Entry Fee",
+      "free": "Free"
+    },
+    "participants": {
+      "label": "Participants"
+    },
+    "submissions": {
+      "label": "Submissions",
+      "title": "Submissions ({count})",
+      "refresh": "Refresh",
+      "noSubmissions": "No submissions yet",
+      "joinFirst": "Join the challenge to start submitting!",
+      "submitNow": "The submission period is open. Submit your work now!",
+      "notStarted": "The challenge hasn't started yet.",
+      "ended": "The submission period has ended."
+    },
+    "tabs": {
+      "overview": "Overview",
+      "rules": "Rules",
+      "timeline": "Timeline",
+      "submissions": "Submissions"
+    },
+    "overview": {
+      "description": "Challenge Description",
+      "stats": "Key Statistics",
+      "views": "Views",
+      "daysRemaining": "Days Remaining",
+      "maxParticipants": "Max Participants"
+    },
+    "rules": {
+      "title": "Rules & Guidelines",
+      "noRules": "No specific rules have been provided yet."
+    },
+    "timeline": {
+      "title": "Challenge Timeline",
+      "registration": "Registration Opens",
+      "registrationDesc": "Time to register for the challenge",
+      "submission": "Submission Period",
+      "submissionDesc": "Time to submit your work",
+      "submissionPeriod": "Submission Period",
+      "roundSubmissionDesc": "Round submission period",
+      "round": "Round",
+      "evaluation": "Evaluation Period",
+      "evaluationDesc": "Time for judges to evaluate submissions",
+      "announcement": "Results Announcement",
+      "announcementDesc": "Announcing the winners",
+      "until": "until",
+      "upcoming": "Upcoming",
+      "ongoing": "Ongoing",
+      "past": "Past",
+      "completed": "Completed",
+      "pending": "Pending"
+    },
+    "actions": {
+      "join": "Join Challenge",
+      "joining": "Joining...",
+      "submit": "Submit Work",
+      "registered": "Registered",
+      "comingSoon": "Coming Soon",
+      "ended": "Ended",
+      "unknown": "Unknown",
+      "registrationClosed": "Registration Closed",
+      "pendingApproval": "Pending Approval",
+      "favorite": "Favorite",
+      "share": "Share"
+    },
+    "status": {
+      "upcoming": "Upcoming",
+      "registrationOpen": "Registration Open",
+      "submissionOpen": "Accepting Submissions",
+      "ended": "Ended",
+      "unknown": "Unknown"
+    },
+    "error": {
+      "title": "Error Loading Challenge",
+      "retry": "Try Again"
+    }
+  },
+  "AdminDashboard": {
+    "title": "Admin Dashboard",
+    "description": "Comprehensive administrative control panel for managing users, system health, and system operations.",
+    "refreshStatus": "Refresh Status",
+    "loading": {
+      "authenticating": "Authenticating...",
+      "checkingAccess": "Checking access permissions...",
+      "loadingDashboard": "Loading dashboard..."
+    },
+    "access": {
+      "denied": "Access Denied",
+      "noPermission": "You don't have permission to access this page.",
+      "requiredRole": "Administrator role (Level 70+) required.",
+      "currentRoles": "Your current roles:",
+      "noRoles": "No roles assigned"
+    },
+    "overview": {
+      "adminLevel": "Admin Level",
+      "adminAccess": "Admin Access",
+      "userManagement": "User Management",
+      "ready": "Ready",
+      "active": "Active",
+      "services": "Services",
+      "online": "Online",
+      "activity": "Activity",
+      "recent": "Recent"
+    },
+    "sections": {
+      "overview": "Overview",
+      "systemHealth": "System Health",
+      "systemAlerts": "System Alerts",
+      "recentActivity": "Recent Activity",
+      "quickActions": "Quick Actions",
+      "systemOverview": "System Overview"
+    },
+    "services": {
+      "auth": "Auth Service",
+      "user": "User Service",
+      "database": "Database",
+      "redis": "Redis Cache"
+    },
+    "status": {
+      "online": "Online",
+      "offline": "Offline",
+      "connected": "Connected",
+      "disconnected": "Disconnected",
+      "active": "Active",
+      "inactive": "Inactive",
+      "success": "Success",
+      "failed": "Failed"
+    },
+    "alerts": {
+      "highLoad": {
+        "title": "High Load",
+        "message": "System is experiencing high load, performance monitoring recommended"
+      },
+      "update": {
+        "title": "System Update",
+        "message": "New update available"
+      },
+      "noAlerts": "No alerts"
+    },
+    "activity": {
+      "createUser": "Create User",
+      "updateRole": "Update Role",
+      "loginFailed": "Login Failed",
+      "noActivity": "No recent activity"
+    },
+    "actions": {
+      "backToMain": "Back to Main Dashboard",
+      "manageUsers": "Manage Users",
+      "createUser": "Create New User",
+      "personalProfile": "Personal Profile",
+      "checkSystem": "Check System",
+      "refreshData": "Refresh Data",
+      "refreshStatus": "Refresh Status",
+      "refreshing": "Refreshing...",
+      "access": "Access",
+      "login": "Login",
+      "profile": "Profile",
+      "logout": "Logout",
+      "createRequest": "Create Request",
+      "viewDetail": "View Detail",
+      "loginAgain": "Login Again",
+      "tryAgain": "Try Again",
+      "cancel": "Cancel",
+      "updating": "Updating...",
+      "update": "Update",
+      "edit": "Edit",
+      "saving": "Saving...",
+      "save": "Save",
+      "changeAvatar": "Change Avatar",
+      "publish": "Publish",
+      "unpublish": "Unpublish"
+    },
+    "navItems": {
+      "dashboard": "Dashboard",
+      "userManagement": "User Management",
+      "organizationManagement": "Organization Management",
+      "organizationRequests": "Organization Requests",
+      "registrationRequests": "Registration Requests",
+      "storageManagement": "Storage Management",
+      "blogManagement": "Blog Management",
+      "challengeManagement": "Challenge Management",
+      "createNewUser": "Create New User",
+      "rolesPermissions": "Roles & Permissions"
+    },
+    "navDescriptions": {
+      "dashboard": "System overview",
+      "userManagement": "User list and management",
+      "organizationManagement": "Create and manage organizations",
+      "organizationRequests": "Review and approve organization creation requests",
+      "registrationRequests": "Review and approve challenge registration requests",
+      "storageManagement": "Manage storage system and file storage",
+      "blogManagement": "Manage blog posts, categories and content",
+      "challengeManagement": "Create and manage NextVision AI Challenge competitions",
+      "createNewUser": "Add new user to the system",
+      "rolesPermissions": "Manage roles and permissions"
+    },
+    "roles": {
+      "superAdmin": "Super Admin",
+      "orgAdmin": "Org Admin",
+      "manager": "Manager",
+      "member": "Member"
+    },
+    "modules": {
+      "userManagement": {
+        "title": "User Management",
+        "description": "User & permission management"
+      },
+      "storage": {
+        "title": "Storage",
+        "stats": "Files: {files} • Size: {size}B"
+      },
+      "systemHealth": {
+        "title": "System Health",
+        "description": "Monitor service status",
+        "servicesOnline": "Services Online"
+      },
+      "organizations": {
+        "title": "Organizations",
+        "stats": "Total: {total} • Active: {active}"
+      },
+      "security": {
+        "title": "Security & Roles",
+        "description": "Access control & security",
+        "level": "Level: {level}"
+      }
+    },
+    "messages": {
+      "loadError": "Failed to load dashboard data",
+      "confirmSystemCheck": "Do you want to check system status?",
+      "dataRefreshed": "Data refreshed successfully",
+      "refreshError": "Failed to refresh status",
+      "confirmDelete": "Are you sure you want to delete this item?",
+      "deleteError": "Failed to delete item",
+      "statusUpdateError": "Failed to update status",
+      "noData": "No data available",
+      "showing": "Showing",
+      "to": "to",
+      "of": "of",
+      "results": "results",
+      "views": "views",
+      "comments": "comments",
+      "likes": "likes",
+      "minutes": "minutes"
+    },
+    "visibility": {
+      "private": "Private",
+      "organization": "Organization",
+      "public": "Public"
+    },
+    "welcome": "Welcome, {name}",
+    "access": {
+      "pleaseLogin": "Please Login",
+      "loginRequired": "You need to login to access the admin panel.",
+      "login": "Login"
+    },
+    "navigation": {
+      "title": "Admin Panel",
+      "subtitle": "System Administration",
+      "main": "Main Navigation",
+      "quickActions": "Quick Actions",
+      "system": "System Status",
+      "expand": "Expand",
+      "collapse": "Collapse"
+    },
+    "controls": {
+      "theme": "Theme",
+      "language": "Language"
+    },
+    "services": {
+      "auth": "Auth Service",
+      "user": "User Service",
+      "database": "Database",
+      "redis": "Redis Cache",
+      "storage": "Storage Service",
+      "blog": "Blog Service",
+      "challenge": "Challenge Service",
+      "payment": "Payment Service",
+      "nft": "NFT Service",
+      "wallet": "Wallet Service",
+      "ppoint": "PPoint Service"
+    },
+    "status": {
+      "online": "Online",
+      "offline": "Offline",
+      "connected": "Connected",
+      "disconnected": "Disconnected",
+      "active": "Active",
+      "inactive": "Inactive",
+      "success": "Success",
+      "failed": "Failed",
+      "published": "Published",
+      "draft": "Draft",
+      "pending": "Pending",
+      "scheduled": "Scheduled",
+      "archived": "Archived",
+      "rejected": "Rejected",
+      "status": "Status"
+    },
+    "overview": {
+      "adminLevel": "Admin Level",
+      "adminAccess": "Admin Access",
+      "userManagement": "User Management",
+      "ready": "Ready",
+      "active": "Active",
+      "services": "Services",
+      "online": "Online",
+      "offline": "Offline",
+      "activity": "Activity",
+      "recent": "Recent",
+      "visibility": "Visibility",
+      "createdAt": "Created At"
+    },
+    "sections": {
+      "overview": "Overview",
+      "systemHealth": "System Health",
+      "systemAlerts": "System Alerts",
+      "recentActivity": "Recent Activity",
+      "quickActions": "Quick Actions",
+      "systemOverview": "System Overview"
+    },
+    "alerts": {
+      "highLoad": {
+        "title": "High Load",
+        "message": "System is experiencing high load, performance monitoring recommended"
+      },
+      "update": {
+        "title": "System Update",
+        "message": "New update available"
+      },
+      "noAlerts": "No alerts"
+    },
+    "activity": {
+      "createUser": "Create User",
+      "updateRole": "Update Role",
+      "loginFailed": "Login Failed",
+      "noActivity": "No recent activity"
+    },
+    "modules": {
+      "userManagement": {
+        "title": "User Management",
+        "description": "User & permission management"
+      },
+      "blogManagement": {
+        "title": "Post Management",
+        "stats": "Posts: {total} • Published: {published} • Draft: {draft}",
+        "createNewBlog": "Create New Post",
+        "blogList": "Post Management",
+        "analytics": "Analytics"
+      },
+      "analytics": {
+        "timeRange": {
+          "7d": "7 days",
+          "30d": "30 days",
+          "90d": "3 months",
+          "1y": "1 year"
+        },
+        "metrics": {
+          "totalBlogs": "Total News",
+          "totalViews": "Total Views",
+          "totalLikes": "Total Likes",
+          "totalComments": "Total Comments"
+        },
+        "labels": {
+          "published": "published",
+          "blogs": "blogs",
+          "vsLastMonth": "vs last month"
+        },
+        "sections": {
+          "popularBlogs": "Most Popular News",
+          "recentActivity": "Recent Activity",
+          "categoryBreakdown": "Category Distribution",
+          "statusDistribution": "Status Distribution"
+        },
+        "messages": {
+          "noData": "No data available",
+          "noActivity": "No recent activity",
+          "noCategoryData": "No category data available"
+        }
+      },
+      "storage": {
+        "title": "Storage",
+        "stats": "Files: {files} • Size: {size}B"
+      },
+      "systemHealth": {
+        "title": "System Health",
+        "description": "Monitor service status",
+        "servicesOnline": "Services Online"
+      },
+      "organizations": {
+        "title": "Organizations",
+        "stats": "Total: {total} • Active: {active}"
+      },
+      "security": {
+        "title": "Security & Roles",
+        "description": "Access control & security",
+        "level": "Level: {level}"
+      }
+    }
+  },
+  "AdminRegistrationRequests": {
+    "title": "Registration Requests Management",
+    "description": "Comprehensive registration requests management interface for reviewing and approving challenge registration requests from users.",
+    "loading": {
+      "authenticating": "Authenticating...",
+      "checkingAccess": "Checking access permissions...",
+      "loadingRequests": "Loading requests..."
+    },
+    "access": {
+      "denied": "Access Denied",
+      "noPermission": "You don't have permission to access the registration requests management page.",
+      "requiredRole": "Administrator or Manager role required.",
+      "currentRoles": "Current roles:",
+      "noRoles": "No roles assigned"
+    },
+    "stats": {
+      "totalRequests": "Total Requests",
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "actions": {
+      "refreshData": "Refresh Data",
+      "tryAgain": "Try Again"
+    },
+    "messages": {
+      "loadError": "Failed to load requests list",
+      "refreshSuccess": "Data refreshed successfully",
+      "noRequests": "No pending registration requests at this time.",
+      "processingError": "Failed to process registration request. Please try again."
+    },
+    "fields": {
+      "fullName": "Full Name",
+      "email": "Email",
+      "entryFee": "Entry Fee",
+      "submitted": "Submitted",
+      "introduction": "Introduction"
+    },
+    "buttons": {
+      "refresh": "Refresh",
+      "refreshing": "Refreshing...",
+      "approve": "Approve",
+      "reject": "Reject",
+      "processing": "Processing..."
+    }
+  },
+  "AdminUsers": {
+    "title": "User Management",
+    "description": "Comprehensive user management interface for managing accounts, permissions and organizations.",
+    "loading": {
+      "authenticating": "Authenticating...",
+      "checkingAccess": "Checking access permissions...",
+      "loadingUsers": "Loading users..."
+    },
+    "access": {
+      "denied": "Access Denied",
+      "noPermission": "You don't have permission to access the user management page.",
+      "requiredRole": "Administrator or Manager role required.",
+      "currentRoles": "Current roles:",
+      "noRoles": "No roles assigned"
+    },
+    "overview": {
+      "totalUsers": "Total Users",
+      "activeUsers": "Active Users",
+      "organizations": "Organizations",
+      "suspendedUsers": "Suspended Users"
+    },
+    "actions": {
+      "backToDashboard": "Back to Dashboard",
+      "addUser": "Add User",
+      "editUser": "Edit",
+      "deleteUser": "Delete",
+      "viewDetails": "View Details",
+      "changeStatus": "Change Status",
+      "bulkActions": "Bulk Actions",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "suspend": "Suspend",
+      "bulkDelete": "Delete All",
+      "clearSelection": "Clear Selection",
+      "createUser": "Create New User",
+      "refreshData": "Refresh Data"
+    },
+    "filters": {
+      "search": "Search",
+      "searchPlaceholder": "Name or email...",
+      "status": "Status",
+      "role": "Role",
+      "organization": "Organization",
+      "all": "All",
+      "active": "Active",
+      "inactive": "Inactive",
+      "suspended": "Suspended"
+    },
+    "table": {
+      "user": "User",
+      "status": "Status",
+      "lastLogin": "Last Login",
+      "createdAt": "Created At",
+      "actions": "Actions"
+    },
+    "messages": {
+      "loadError": "Failed to load users list",
+      "statusUpdateSuccess": "Status updated successfully",
+      "statusUpdateError": "Failed to update status",
+      "deleteSuccess": "User deleted successfully",
+      "deleteError": "Failed to delete user",
+      "bulkStatusUpdateSuccess": "Status updated for {count} users successfully",
+      "bulkDeleteConfirm": "Are you sure you want to delete {count} users? This action cannot be undone.",
+      "bulkDeleteSuccess": "Successfully deleted {count} users",
+      "dataRefreshed": "Data refreshed successfully",
+      "noUsers": "No users found",
+      "showing": "Showing",
+      "to": "to",
+      "of": "of",
+      "results": "results",
+      "usersSelected": "{count} users selected"
+    },
+    "views": {
+      "list": "List View",
+      "organization": "Organization View"
+    },
+    "organization": {
+      "expand": "Expand",
+      "collapse": "Collapse",
+      "members": "members",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "suspended": "Suspended",
+      "pending": "Pending"
+    },
+    "roles": {
+      "admin": "Administrator",
+      "manager": "Manager",
+      "user": "User",
+      "superAdmin": "Super Admin",
+      "orgAdmin": "Organization Admin"
+    },
+    "errors": {
+      "loadDataFailed": "Failed to load data",
+      "updateStatusSuccess": "Status updated successfully",
+      "updateStatusFailed": "Failed to update status",
+      "deleteUserConfirm": "Are you sure you want to delete this user?",
+      "deleteUserSuccess": "User deleted successfully",
+      "deleteUserFailed": "Failed to delete user",
+      "selectUsersFirst": "Please select at least one user",
+      "bulkUpdateStatusFailed": "Failed to update status",
+      "bulkDeleteUsersFailed": "Failed to delete users"
+    },
+    "placeholders": {
+      "neverLoggedIn": "Never logged in",
+      "defaultOrganization": "Default Organization",
+      "defaultOrganizationDescription": "Users not assigned to any organization"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "showing": "Showing",
+      "to": "to",
+      "of": "of",
+      "results": "results",
+      "itemsPerPage": "items per page"
+    },
+    "confirmations": {
+      "deleteUser": "Are you sure you want to delete this user?",
+      "bulkDeleteUsers": "Are you sure you want to delete these {count} users? This action cannot be undone.",
+      "bulkUpdateStatus": "Are you sure you want to update the status for these {count} users?"
+    },
+    "messages": {
+      "loadError": "Failed to load organizations list",
+      "deleteConfirm": "Are you sure you want to delete this organization? This action cannot be undone.",
+      "deleteError": "Failed to delete organization",
+      "tryAgain": "Try Again",
+      "showing": "Showing",
+      "to": "to",
+      "of": "of",
+      "results": "results"
+    },
+    "table": {
+      "organization": "Organization",
+      "subscription": "Package",
+      "members": "Members",
+      "status": "Status",
+      "createdAt": "Created At",
+      "actions": "Actions"
+    },
+    "filters": {
+      "search": "Search organizations...",
+      "all": "All packages"
+    },
+    "actions": {
+      "createOrganization": "Create New Organization",
+      "viewDetails": "View Details",
+      "editOrganization": "Edit Organization",
+      "deleteOrganization": "Delete Organization"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Suspended",
+      "free": "Free",
+      "basic": "Basic",
+      "premium": "Premium",
+      "enterprise": "Enterprise"
+    }
+  },
+  "AdminOrganizationRequests": {
+    "title": "Organization Requests Management",
+    "description": "Comprehensive organization requests management interface for reviewing and approving organization creation requests from users.",
+    "loading": {
+      "authenticating": "Authenticating...",
+      "checkingAccess": "Checking access permissions...",
+      "loadingRequests": "Loading requests..."
+    },
+    "access": {
+      "denied": "Access Denied",
+      "noPermission": "You don't have permission to access the organization requests management page.",
+      "requiredRole": "Administrator role required.",
+      "currentRoles": "Current roles:",
+      "noRoles": "No roles assigned"
+    },
+    "stats": {
+      "totalRequests": "Total Requests",
+      "newRequests": "New Requests",
+      "modifyRequests": "Modify Requests",
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "needsInfo": "Needs Info"
+    },
+    "actions": {
+      "viewDetails": "View Details",
+      "refreshData": "Refresh Data",
+      "loginAgain": "Login Again",
+      "tryAgain": "Try Again"
+    },
+    "filters": {
+      "search": "Search",
+      "searchPlaceholder": "Organization name, industry, business type...",
+      "requestType": "Request Type",
+      "status": "Status",
+      "all": "All",
+      "new": "New",
+      "modify": "Modify",
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "moreInfoRequired": "More Info Required"
+    },
+    "messages": {
+      "loadError": "Failed to load requests list",
+      "invalidData": "Invalid data from server",
+      "expiredSession": "Session has expired. Please login again.",
+      "noPermission": "You don't have permission to access this feature.",
+      "refreshSuccess": "Data refreshed successfully",
+      "noRequests": "No organization requests found",
+      "noRequestsFiltered": "No requests found with status",
+      "noRequestsGeneral": "No organization creation requests in the system yet."
+    },
+    "requestTypes": {
+      "new": "New",
+      "modify": "Modify"
+    },
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "moreInfoRequired": "More Info Required"
+    },
+    "labels": {
+      "requestId": "Request ID",
+      "businessType": "Business Type",
+      "industry": "Industry",
+      "employeeCount": "Employees",
+      "expectedUsers": "Expected Users",
+      "createdAt": "Created At",
+      "requester": "Requester",
+      "reviewNotes": "Review Notes",
+      "reviewedAt": "Reviewed At"
+    },
+    "modal": {
+      "title": "Review Organization Request",
+      "close": "Close",
+      "approve": "Approve",
+      "reject": "Reject",
+      "requestInfo": "Request More Info",
+      "processing": "Processing...",
+      "reviewNotes": "Review Notes",
+      "reviewNotesPlaceholder": "Enter review notes...",
+      "confirmApprove": "Are you sure you want to approve this request?",
+      "confirmReject": "Are you sure you want to reject this request?",
+      "confirmRequestInfo": "Are you sure you want to request more information?",
+      "reasonRequired": "Please enter rejection reason",
+      "infoRequired": "Please enter information to request",
+      "approveSuccess": "Request approved successfully",
+      "rejectSuccess": "Request rejected",
+      "requestInfoSuccess": "More information requested",
+      "error": "Error processing request",
+      "organizationDetails": "Organization Details",
+      "businessInfo": "Business Information",
+      "documents": "Documents",
+      "justification": "Business Justification",
+      "reviewActions": "Review Actions"
+    }
+  },
+  "AdminStorage": {
+    "title": "Storage Management",
+    "description": "Comprehensive storage management interface with analytics, advanced search and file management.",
+    "loading": {
+      "authenticating": "Authenticating...",
+      "checkingAccess": "Checking access permissions...",
+      "loadingStorage": "Loading storage data...",
+      "refreshing": "Refreshing..."
+    },
+    "access": {
+      "denied": "Access Denied",
+      "noPermission": "You don't have permission to access the storage management page.",
+      "requiredRole": "Administrator role required.",
+      "currentRoles": "Current roles:",
+      "noRoles": "No roles assigned"
+    },
+    "tabs": {
+      "analytics": "Analytics Dashboard",
+      "search": "Advanced Search",
+      "duplicates": "Duplicate Manager",
+      "versions": "Version Control",
+      "files": "File Management",
+      "settings": "System Settings"
+    },
+    "tabsDescriptions": {
+      "analytics": "Comprehensive storage insights",
+      "search": "Search and filter files",
+      "duplicates": "Optimize storage space",
+      "versions": "File version management",
+      "files": "Browse and manage files",
+      "settings": "Configure storage settings"
+    },
+    "stats": {
+      "totalFiles": "Total Files",
+      "totalFolders": "Total Folders",
+      "totalStorage": "Total Storage",
+      "totalItems": "Total Items",
+      "fileTypeDistribution": "File Type Distribution"
+    },
+    "actions": {
+      "refreshAll": "Refresh All",
+      "refresh": "Refresh",
+      "viewVersions": "View Versions",
+      "findDuplicateFiles": "Find Duplicate Files",
+      "viewAnalyticsDashboard": "View Analytics Dashboard",
+      "advancedFileSearch": "Advanced File Search",
+      "cleanupDeletedFiles": "Cleanup Deleted Files",
+      "edit": "Edit",
+      "tryAgain": "Try Again"
+    },
+    "messages": {
+      "loadError": "Failed to load storage data",
+      "invalidData": "Invalid data from server",
+      "expiredSession": "Session has expired. Please login again.",
+      "noPermission": "You don't have permission to access this feature.",
+      "refreshSuccess": "Data refreshed successfully",
+      "noFiles": "No files found",
+      "noFilesGeneral": "No files have been uploaded yet.",
+      "noFilesFiltered": "No files found with current filters",
+      "storageOptimized": "Storage optimized! Freed up",
+      "selectFileForVersioning": "Select a file from the search results or file management to view its version history.",
+      "noFilesForVersionManagement": "No files found for version management",
+      "filesFound": "files found"
+    },
+    "settings": {
+      "globalSettings": "Global Settings",
+      "defaultUserQuota": "Default User Quota",
+      "defaultUserQuotaValue": "10 GB per user",
+      "maximumFileSize": "Maximum File Size",
+      "maximumFileSizeValue": "100 MB per file",
+      "retentionPolicy": "Retention Policy",
+      "retentionPolicyValue": "Deleted files kept for 30 days",
+      "versionRetention": "Version Retention",
+      "versionRetentionValue": "Keep last 5 versions per file",
+      "storageProvider": "Storage Provider",
+      "localStorage": "Local Storage",
+      "localStorageDescription": "Files stored on local filesystem",
+      "active": "Active",
+      "analyticsMonitoring": "Analytics & Monitoring",
+      "analyticsCollection": "Analytics Collection",
+      "analyticsCollectionDescription": "Track usage statistics and performance",
+      "duplicateDetection": "Duplicate Detection",
+      "duplicateDetectionDescription": "Automatically scan for duplicate files"
+    },
+    "adminActions": {
+      "title": "Admin Actions",
+      "findDuplicateDescription": "Optimize storage by removing duplicates",
+      "viewAnalyticsDescription": "Comprehensive storage insights and trends",
+      "advancedSearchDescription": "Find files with comprehensive filters",
+      "cleanupDescription": "Permanently remove soft-deleted files"
+    },
+    "searchResults": "Search Results",
+    "filesWithVersions": "Files with Versions",
+    "versionModal": {
+      "title": "Review Organization Request",
+      "close": "Close",
+      "approve": "Approve",
+      "reject": "Reject",
+      "requestInfo": "Request More Info",
+      "processing": "Processing...",
+      "reviewNotes": "Review Notes",
+      "reviewNotesPlaceholder": "Enter review notes...",
+      "confirmApprove": "Are you sure you want to approve this request?",
+      "confirmReject": "Are you sure you want to reject this request?",
+      "confirmRequestInfo": "Are you sure you want to request more information?",
+      "reasonRequired": "Please enter rejection reason",
+      "infoRequired": "Please enter information to request",
+      "approveSuccess": "Request approved successfully",
+      "rejectSuccess": "Request rejected",
+      "requestInfoSuccess": "More information requested",
+      "error": "Error processing request"
+    }
+  },
+  "AdminRoles": {
+    "title": "Role Management",
+    "description": "Comprehensive role and permission management interface for managing system access control.",
+    "loading": {
+      "authenticating": "Authenticating...",
+      "checkingAccess": "Checking access permissions...",
+      "loadingRoles": "Loading roles..."
+    },
+    "access": {
+      "denied": "Access Denied",
+      "noPermission": "You don't have permission to access the role management page.",
+      "requiredRole": "High-level administrator role required.",
+      "currentRoles": "Current roles:",
+      "noRoles": "No roles assigned"
+    },
+    "overview": {
+      "totalRoles": "Total Roles",
+      "systemRoles": "System Roles",
+      "customRoles": "Custom Roles",
+      "activeRoles": "Active Roles"
+    },
+    "actions": {
+      "backToDashboard": "Back to Dashboard",
+      "createRole": "Create New Role",
+      "editRole": "Edit Role",
+      "deleteRole": "Delete Role",
+      "viewPermissions": "View Permissions",
+      "managePermissions": "Manage Permissions",
+      "refreshData": "Refresh Data"
+    },
+    "filters": {
+      "search": "Search",
+      "searchPlaceholder": "Role name or description...",
+      "level": "Level",
+      "type": "Role Type",
+      "all": "All",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low",
+      "system": "System",
+      "custom": "Custom"
+    },
+    "table": {
+      "role": "Role",
+      "level": "Level",
+      "permissions": "Permissions",
+      "users": "Users",
+      "type": "Type",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "messages": {
+      "loadError": "Failed to load roles list",
+      "createSuccess": "Role created successfully",
+      "updateSuccess": "Role updated successfully",
+      "deleteSuccess": "Role deleted successfully",
+      "deleteConfirm": "Are you sure you want to delete this role? This action cannot be undone.",
+      "dataRefreshed": "Data refreshed successfully",
+      "noRoles": "No roles found",
+      "showing": "Showing",
+      "to": "to",
+      "of": "of",
+      "results": "results"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "system": "System",
+      "custom": "Custom"
+    },
+    "permissions": {
+      "title": "Permissions for this role:",
+      "none": "This role has no permissions assigned.",
+      "categories": {
+        "user": "User Management",
+        "role": "Role Management",
+        "system": "System",
+        "content": "Content"
+      }
+    }
+  },
+  "AdminOrganizations": {
+    "title": "Organization Management",
+    "description": "Comprehensive organization management interface for creating and managing organizations in the system.",
+    "loading": {
+      "authenticating": "Authenticating...",
+      "checkingAccess": "Checking access permissions...",
+      "loadingOrganizations": "Loading organizations..."
+    },
+    "access": {
+      "denied": "Access Denied",
+      "noPermission": "You don't have permission to access the organization management page.",
+      "requiredRole": "Administrator role required.",
+      "currentRoles": "Current roles:",
+      "noRoles": "No roles assigned"
+    },
+    "actions": {
+      "backToDashboard": "Back to Dashboard",
+      "createOrganization": "Create New Organization",
+      "editOrganization": "Edit Organization",
+      "deleteOrganization": "Delete Organization",
+      "viewDetails": "View Details",
+      "refreshData": "Refresh Data"
+    },
+    "filters": {
+      "search": "Search organizations...",
+      "all": "All packages",
+      "free": "Free",
+      "basic": "Basic",
+      "premium": "Premium",
+      "enterprise": "Enterprise"
+    },
+    "table": {
+      "organization": "Organization",
+      "subscription": "Package",
+      "members": "Members",
+      "status": "Status",
+      "createdAt": "Created At",
+      "actions": "Actions"
+    },
+    "messages": {
+      "loadError": "Failed to load organizations list",
+      "createSuccess": "Organization created successfully",
+      "editSuccess": "Organization updated successfully",
+      "deleteSuccess": "Organization deleted successfully",
+      "deleteConfirm": "Are you sure you want to delete this organization? This action cannot be undone.",
+      "dataRefreshed": "Data refreshed successfully",
+      "noOrganizations": "No organizations found",
+      "showing": "Showing",
+      "to": "to",
+      "of": "of",
+      "results": "results",
+      "tryAgain": "Try Again"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Suspended",
+      "free": "Free",
+      "basic": "Basic",
+      "premium": "Premium",
+      "enterprise": "Enterprise"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    }
+  },
+
+  "AdminParticipants": {
+    "editModal": {
+      "title": "Edit Participant Information",
+      "loading": "Loading participant information...",
+      "saving": "Saving...",
+      "save": "Save Changes",
+      "cancel": "Cancel",
+      "retry": "Try Again",
+      "fields": {
+        "status": "Status",
+        "currentRound": "Current Round",
+        "totalScore": "Total Score (0-100)",
+        "notes": "Notes",
+        "payment": "Payment",
+        "paymentRequired": "Payment Required",
+        "entryFeePaid": "Payment Received",
+        "elimination": "Eliminated from Competition"
+      },
+      "placeholders": {
+        "score": "Enter score",
+        "notes": "Add notes about participant..."
+      },
+      "sections": {
+        "participantInfo": "Participant Information",
+        "eliminationWarning": "Elimination Warning"
+      },
+      "info": {
+        "id": "ID:",
+        "registrationDate": "Registration Date:",
+        "submissions": "submissions",
+        "results": "results"
+      },
+      "validation": {
+        "required": "This field is required",
+        "scoreRange": "Score must be between 0-100"
+      }
+    },
+    "list": {
+      "loading": "Loading participants...",
+      "search": "Search participants...",
+      "allStatuses": "All statuses",
+      "allPayments": "All payments",
+      "exportCsv": "Export CSV",
+      "exportJson": "Export JSON",
+      "bulk": {
+        "selected": "Selected {count} participants",
+        "qualify": "Mark as Qualified",
+        "eliminate": "Eliminate",
+        "clear": "Clear Selection"
+      },
+      "stats": {
+        "totalParticipants": "Total Participants",
+        "paid": "Paid",
+        "pending": "Pending Payment",
+        "eliminated": "Eliminated"
+      },
+      "table": {
+        "participant": "Participant",
+        "status": "Status",
+        "payment": "Payment",
+        "currentRound": "Current Round",
+        "score": "Score",
+        "registrationDate": "Registration Date",
+        "actions": "Actions",
+        "submissions": "submissions",
+        "edit": "Edit",
+        "delete": "Delete",
+        "paid": "Paid",
+        "unpaid": "Unpaid",
+        "free": "Free",
+        "noScore": "No score"
+      },
+      "status": {
+        "registered": "Registered",
+        "paymentPending": "Payment Pending",
+        "qualified": "Qualified",
+        "submitted": "Submitted",
+        "eliminated": "Eliminated",
+        "winner": "Winner",
+        "disqualified": "Disqualified"
+      },
+      "payment": {
+        "paid": "Paid",
+        "unpaid": "Unpaid",
+        "pending": "Pending Payment"
+      },
+      "filters": {
+        "status": "Status",
+        "payment": "Payment"
+      },
+      "empty": {
+        "title": "No participants yet",
+        "description": "This challenge has no registered participants yet. Share the registration link to attract participants!",
+        "filtered": "No participants found matching your filters. Try adjusting your search criteria.",
+        "clearFilters": "Clear Filters"
+      },
+      "pagination": {
+        "page": "Page {current} / {total}",
+        "previous": "Previous",
+        "next": "Next"
+      },
+      "confirm": {
+        "delete": "Are you sure you want to delete this participant?",
+        "bulkUpdate": "Successfully updated status for {count} participants",
+        "deleteSuccess": "Participant deleted successfully",
+        "exportError": "Error exporting data"
+      },
+      "errors": {
+        "loadFailed": "Failed to load participants",
+        "updateFailed": "Failed to update participant",
+        "deleteFailed": "Failed to delete participant",
+        "retry": "Try Again"
+      }
+    }
+  },
+
+  "ImageUpload": {
+    "buttons": {
+      "change": "Change",
+      "remove": "Remove",
+      "setUrl": "Set URL"
+    },
+    "upload": {
+      "clickToUpload": "Click to upload",
+      "dragAndDrop": "or drag and drop",
+      "uploading": "Uploading...",
+      "fileSize": "up to {size}MB",
+      "pngJpgGif": "PNG, JPG, GIF"
+    },
+    "validation": {
+      "invalidImage": "Please select a valid image file",
+      "fileSizeExceeded": "File size must be less than {size}MB"
+    },
+    "placeholders": {
+      "enterImageUrl": "Enter image URL or upload file"
+    }
+  },
+
+  "SubmissionGallery": {
+    "title": "Submissions ({count})",
+    "description": "Approved and public submissions",
+    "loading": "Loading submissions...",
+    "stats": {
+      "likes": "{count} likes",
+      "comments": "{count} comments",
+      "views": "{count} views"
+    },
+    "actions": {
+      "like": "Like",
+      "comment": "Comment",
+      "viewDetails": "View Details",
+      "share": "Share"
+    },
+    "status": {
+      "approved": "Approved"
+    },
+    "sort": {
+      "newest": "Newest",
+      "likes": "Most Liked",
+      "comments": "Most Commented",
+      "score": "Highest Score"
+    },
+    "empty": {
+      "title": "No submissions yet",
+      "description": "Submissions will appear here after admin approval."
+    },
+    "pagination": {
+      "loadMore": "Load More",
+      "loading": "Loading..."
+    },
+    "comments": {
+      "title": "Comments ({count})",
+      "writeComment": "Write a comment...",
+      "submit": "Post"
+    }
+  },
+
+  "JoinChallengeForm": {
+    "title": "Join Challenge: {challengeTitle}",
+    "loading": "Loading user information...",
+    "info": {
+      "email": "Email",
+      "username": "Username",
+      "registrationNotice": "Your registration request will be reviewed by our administrators. You will receive an email notification once your request is approved."
+    },
+    "fields": {
+      "fullName": "Full Name",
+      "introduction": "Introduction"
+    },
+    "placeholders": {
+      "fullName": "Enter your full name",
+      "introduction": "Tell us about yourself and why you want to join this challenge..."
+    },
+    "validation": {
+      "fullNameRequired": "Full name is required",
+      "fullNameMinLength": "Full name must be at least 2 characters",
+      "fullNameMaxLength": "Full name cannot exceed 100 characters",
+      "introductionRequired": "Introduction is required",
+      "introductionMinLength": "Introduction must be at least 10 characters",
+      "introductionMaxLength": "Introduction cannot exceed 500 characters"
+    },
+    "buttons": {
+      "submit": "Submit Registration Request",
+      "submitting": "Submitting...",
+      "cancel": "Cancel"
+    },
+    "success": {
+      "title": "Registration request submitted successfully!",
+      "message": "Waiting for admin approval."
+    }
+  },
+
+  "SubmissionForm": {
+    "title": "Submit Entry",
+    "description": "Share your ideas and creativity",
+    "fields": {
+      "round": "Select Round",
+      "title": "Title",
+      "description": "Description",
+      "content": "Submission Content",
+      "files": "Attached Files"
+    },
+    "placeholders": {
+      "round": "Select a round to submit...",
+      "title": "Enter a title for your submission...",
+      "description": "Describe your idea and creativity in detail...",
+      "content": "Enter detailed content of your submission (can be links, descriptions, etc.)...",
+      "introduction": "Tell us about yourself and why you want to join this challenge..."
+    },
+    "validation": {
+      "titleRequired": "Title is required",
+      "descriptionRequired": "Description is required",
+      "contentRequired": "Submission content is required",
+      "roundRequired": "Please select a round"
+    },
+    "upload": {
+      "dragDrop": "Drag and drop files here or click to select",
+      "fileTypes": "File types: {types}",
+      "fileSize": "Limit: {size} per file",
+      "maxFiles": "Maximum: {count} files",
+      "selectFile": "Select File",
+      "selectedFiles": "Selected Files ({count})",
+      "uploading": "Uploading files...",
+      "uploadComplete": "All files uploaded successfully"
+    },
+    "buttons": {
+      "submit": "Submit Entry",
+      "submitting": "Submitting...",
+      "uploading": "Uploading... {progress}%",
+      "cancel": "Cancel"
+    },
+    "warnings": {
+      "notRegistered": "Not registered for challenge",
+      "notRegisteredDesc": "You need to register and qualify for the challenge before submitting.",
+      "dataError": "Error loading data",
+      "dataErrorDesc": "Unable to load participation information. Please try again.",
+      "registerFirst": "Register first",
+      "close": "Close"
+    },
+    "success": {
+      "title": "Submission successful!",
+      "message": "Your submission has been sent and is pending approval"
+    },
+    "errors": {
+      "submitFailed": "Submission failed",
+      "uploadFailed": "File upload failed",
+      "authRequired": "Login required",
+      "authMessage": "You need to login to submit",
+      "qualificationRequired": "Qualification required",
+      "qualificationMessage": "You need to register and qualify for the challenge to submit"
+    },
+    "info": {
+      "note": "Note: Your submission will be sent for admin approval before being published. You can edit your submission until admin approval."
+    }
+  },
+
+  "AdminRounds": {
+    "card": {
+      "status": {
+        "upcoming": "Upcoming",
+        "active": "Active",
+        "evaluation": "Evaluation",
+        "break": "Break",
+        "completed": "Completed"
+      },
+      "actions": {
+        "hide": "Hide",
+        "showDetails": "Details",
+        "edit": "Edit",
+        "activate": "Activate Round",
+        "deactivate": "Deactivate Round",
+        "confirmDeactivate": "Are you sure you want to deactivate this round?",
+        "startEvaluation": "Start Evaluation",
+        "completeEvaluation": "Complete Evaluation",
+        "confirmCompleteEvaluation": "Are you sure you want to complete the evaluation for this round?",
+        "delete": "Delete Round"
+      },
+      "timeline": {
+        "start": "Start:",
+        "end": "End:",
+        "deadline": "Evaluation Deadline:"
+      },
+      "stats": {
+        "participants": "participants",
+        "evaluations": "evaluations"
+      },
+      "sections": {
+        "judgingCriteria": "Judging Criteria:",
+        "advancementRules": "Advancement Rules:"
+      },
+      "roundNumber": "Round #{number}"
+    },
+    "form": {
+      "title": {
+        "create": "Create New Round",
+        "edit": "Edit Round"
+      },
+      "fields": {
+        "roundNumber": "Round Number *",
+        "title": "Round Title *",
+        "description": "Description",
+        "startDate": "Start Date *",
+        "endDate": "End Date *",
+        "evaluationDeadline": "Evaluation Deadline *"
+      },
+      "placeholders": {
+        "roundNumber": "1",
+        "title": "e.g., Preliminary Round",
+        "description": "Describe this round in detail...",
+        "fileTypes": "Select allowed file types"
+      },
+      "validation": {
+        "titleRequired": "Round title is required",
+        "startDateRequired": "Start date is required",
+        "endDateRequired": "End date is required",
+        "evaluationDeadlineRequired": "Evaluation deadline is required",
+        "endAfterStart": "End date must be after start date",
+        "evaluationAfterEnd": "Evaluation deadline must be after round end date",
+        "dateRange": "Dates must be within challenge submission period: {start} to {end}",
+        "weightsTotal": "Total weights must equal 100% (currently: {total}%)"
+      },
+      "sections": {
+        "basicInfo": "Basic Information",
+        "timeline": "Timeline",
+        "submissionPeriod": "Submission Period",
+        "judgingCriteria": "Judging Criteria",
+        "advancementRules": "Advancement Rules",
+        "submissionRequirements": "Submission Requirements"
+      },
+      "buttons": {
+        "cancel": "Cancel",
+        "save": "Save Round",
+        "saving": "Saving...",
+        "addCriteria": "+ Add Criteria"
+      },
+      "criteria": {
+        "name": "Name",
+        "description": "Description",
+        "weight": "Weight %",
+        "maxScore": "Max Score",
+        "remove": "Remove"
+      },
+      "advancement": {
+        "type": "Rule Type",
+        "value": "Value",
+        "minParticipants": "Min Participants",
+        "types": {
+          "percentage": "By Percentage",
+          "topN": "Top N Participants",
+          "scoreThreshold": "Minimum Score"
+        },
+        "placeholders": {
+          "percentage": "50",
+          "topN": "10",
+          "score": "75",
+          "minParticipants": "1"
+        }
+      },
+      "requirements": {
+        "maxFileSize": "Max File Size (MB)",
+        "maxFiles": "Max Files",
+        "allowedFileTypes": "Allowed File Types",
+        "fileTypeOptions": {
+          "jpeg": "JPEG",
+          "png": "PNG",
+          "pdf": "PDF",
+          "mp4": "MP4",
+          "zip": "ZIP",
+          "txt": "TXT",
+          "doc": "DOC",
+          "docx": "DOCX"
+        }
+      },
+      "info": {
+        "submissionPeriod": "Submission Period",
+        "periodDescription": "Rounds must fall within this submission period.",
+        "weightsDescription": "Total weights must equal 100%"
+      }
+    },
+    "list": {
+      "title": "Round Management",
+      "description": "Create and manage rounds for this challenge",
+      "loading": "Loading rounds...",
+      "addRound": "+ Add Round",
+      "empty": {
+        "title": "No rounds yet",
+        "description": "Create the first round to start the competition and attract participants",
+        "createFirst": "✨ Create First Round"
+      },
+      "stats": {
+        "totalRounds": "Total Rounds",
+        "active": "Active",
+        "upcoming": "Upcoming",
+        "completed": "Completed"
+      },
+      "timeline": {
+        "title": "Round Timeline"
+      },
+      "errors": {
+        "loadFailed": "Failed to load rounds list",
+        "saveFailed": "Failed to save round",
+        "loadRoundFailed": "Failed to load round details",
+        "deleteFailed": "Failed to delete round",
+        "statusUpdateFailed": "Failed to update round status"
+      },
+      "confirm": {
+        "delete": "Are you sure you want to delete this round? This action cannot be undone."
+      }
+    }
+  },
+
+  "AdminSubmissions": {
+    "list": {
+      "title": "Submissions Management",
+      "description": "Total {total} submissions",
+      "loading": "Loading submissions...",
+      "refresh": "Refresh",
+      "noSubmissions": "No submissions yet",
+      "noSubmissionsDesc": "Participants haven't submitted any entries yet.",
+      "statusFilter": {
+        "all": "All statuses",
+        "submitted": "Submitted",
+        "underReview": "Under Review",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "status": {
+        "draft": "Draft",
+        "submitted": "Submitted",
+        "underReview": "Under Review",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "public": "Public"
+      },
+      "pagination": {
+        "showing": "Showing {start}-{end} of {total}",
+        "previous": "Previous",
+        "next": "Next"
+      },
+      "submission": {
+        "participant": "Participant:",
+        "round": "Round:",
+        "submittedAt": "Submitted:",
+        "files": "Files:",
+        "filesCount": "{count} files ({size}MB)",
+        "score": "points",
+        "likes": "Likes",
+        "comments": "Comments",
+        "views": "Views"
+      },
+      "actions": {
+        "approve": "Approve",
+        "reject": "Reject",
+        "approveAgain": "Approve Again",
+        "delete": "Delete Submission",
+        "deleteTitle": "Delete submission",
+        "cancel": "Cancel"
+      },
+      "delete": {
+        "title": "Delete Submission",
+        "description": "This action cannot be undone",
+        "confirm": "Are you sure you want to delete submission \"{title}\"?",
+        "warning": "All files, comments and likes will be permanently deleted."
+      }
+    },
+    "review": {
+      "title": {
+        "manage": "Manage Submission",
+        "reviewAgain": "Review Submission Again",
+        "review": "Review Submission"
+      },
+      "participant": "Participant:",
+      "email": "Email:",
+      "round": "Round:",
+      "roundStatus": "Round Status:",
+      "submittedAt": "Submitted:",
+      "files": "Files:",
+      "submissionData": "Submission content:",
+      "notes": {
+        "label": "Notes (optional)",
+        "placeholder": "Add notes about this submission review..."
+      },
+      "actions": {
+        "cancel": "Cancel",
+        "reject": "Reject Submission",
+        "approveAgain": "Approve Again",
+        "approve": "Approve & Publish",
+        "rejectShort": "Reject"
+      },
+      "warning": {
+        "approved": "Note: Rejecting an approved submission will revoke its public access and hide it from other users.",
+        "rejected": "Note: Approving again will make it public and allow other participants to like and comment during the round.",
+        "submitted": "Note: When approving a submission, it will be made public and other participants can like and comment during the round."
+      }
+    },
+    "preview": {
+      "title": "View Submission",
+      "loading": "Loading...",
+      "status": {
+        "draft": "Draft",
+        "submitted": "Submitted",
+        "underReview": "Under Review",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "public": "Public"
+      },
+      "stats": {
+        "score": "Score",
+        "likes": "Likes",
+        "comments": "Comments",
+        "views": "Views"
+      },
+      "participant": {
+        "title": "Participant Information",
+        "email": "Email",
+        "phone": "Phone",
+        "location": "Location: {location}",
+        "bio": "Bio",
+        "profileCompleteness": "Profile Completeness",
+        "status": "Status",
+        "active": "Active",
+        "joined": "Joined: {date}",
+        "loading": "Loading participant info...",
+        "error": "Unable to load participant information",
+        "username": "Username:",
+        "emailLabel": "Email:"
+      },
+      "round": {
+        "title": "Round Information",
+        "roundNumber": "Round #{number}",
+        "active": "Active",
+        "upcoming": "Upcoming",
+        "completed": "Completed",
+        "startDate": "Start:",
+        "endDate": "End:",
+        "maxSubmissions": "Submission limit:",
+        "judgingCriteria": "Judging criteria:",
+        "loading": "Loading round info...",
+        "error": "Unable to load round information",
+        "name": "Name:",
+        "status": "Status:",
+        "otherCriteria": "+{count} other criteria"
+      },
+      "submission": {
+        "content": "Submission content",
+        "files": "Attached files ({count})",
+        "fromStorage": "File from Storage Service",
+        "view": "View"
+      },
+      "timeline": {
+        "title": "Timeline",
+        "submitted": "Submitted",
+        "created": "Created",
+        "updated": "Updated"
+      },
+      "close": "Close"
+    }
+  },
+
+  "Settings": {
+    "title": "Settings",
+    "description": "Manage your account settings and preferences",
+    "profile": "Profile",
+    "preferences": "Preferences",
+    "account": "Account",
+    "theme": "Theme",
+    "themeDescription": "Choose your preferred theme",
+    "language": "Language",
+    "languageDescription": "Select your preferred language",
+    "accountDescription": "Manage your account settings and security preferences",
+    "changePassword": "Change Password",
+    "deleteAccount": "Delete Account"
+  },
+  "Blog": {
+    "blogs": "Blogs",
+    "createBlog": "Create Blog",
+    "editBlog": "Edit Blog",
+    "deleteBlog": "Delete Blog",
+    "saveDraft": "Save Draft",
+    "publish": "Publish",
+    "update": "Update",
+    "cancel": "Cancel",
+    "back": "Back",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+
+    "blogDescription": "Read our latest blog posts and news",
+    "createBlogDescription": "Write and publish a new blog post",
+    "editBlogDescription": "Edit your blog post",
+    "blogNotFound": "Blog post not found",
+
+    "title": "Title",
+    "content": "Content",
+    "excerpt": "Excerpt",
+    "category": "Category",
+    "categories": "Categories",
+    "tags": "Tags",
+    "author": "Author",
+    "status": "Status",
+    "visibility": "Visibility",
+    "featured": "Featured",
+    "pinned": "Pinned",
+    "published": "Published",
+    "draft": "Draft",
+    "pending": "Pending",
+    "rejected": "Rejected",
+    "scheduled": "Scheduled",
+    "archived": "Archived",
+    "private": "Private",
+    "organization": "Organization",
+    "public": "Public",
+
+    "basicInformation": "Basic Information",
+    "publishing": "Publishing",
+    "seo": "SEO Settings",
+    "featuredImage": "Featured Image",
+
+    "enterTitle": "Enter blog title...",
+    "enterExcerpt": "Brief description of your blog post...",
+    "writeContent": "Write your blog content here...",
+    "selectCategory": "Select Category",
+    "createNewTag": "Create new tag...",
+    "enterMetaTitle": "SEO title...",
+    "enterMetaDescription": "SEO description...",
+    "enterMetaKeywords": "keyword1, keyword2, keyword3",
+    "scheduleDate": "Schedule Date",
+
+    "generateExcerpt": "Generate",
+
+    "metaTitle": "Meta Title",
+    "metaDescription": "Meta Description",
+    "metaKeywords": "Meta Keywords",
+
+    "add": "Add",
+    "like": "Like",
+    "likes": "Likes",
+    "comment": "Comment",
+    "comments": "Comments",
+    "share": "Share",
+    "copyLink": "Copy Link",
+    "views": "views",
+    "minRead": "min read",
+
+    "addComment": "Add a Comment",
+    "writeComment": "Write your comment...",
+    "postComment": "Post Comment",
+    "commentPosted": "Comment posted successfully",
+    "liked": "Liked!",
+    "unliked": "Unliked",
+    "likedComment": "Liked comment",
+    "unlikedComment": "Unliked comment",
+
+    "noBlogsFound": "No blog posts found",
+    "tryDifferentFilters": "Try adjusting your filters or create a new blog post",
+    "noBlogsAvailable": "No blog posts are currently available",
+    "createFirstBlog": "Create Your First Blog Post",
+    "noComments": "No comments yet",
+    "beFirstToComment": "Be the first to comment!",
+
+    "confirmDelete": "Are you sure you want to delete this blog post?",
+    "blogDeleted": "Blog post deleted successfully",
+
+    "titleRequired": "Title is required",
+    "contentRequired": "Content is required",
+    "metaTitleTooLong": "Meta title should be less than 60 characters",
+    "metaDescriptionTooLong": "Meta description should be less than 160 characters",
+
+    "errorLoadingBlogs": "Failed to load blog posts",
+    "errorLoadingCategories": "Failed to load categories",
+    "errorLoadingTags": "Failed to load tags",
+    "errorCreatingTag": "Failed to create tag",
+    "errorSavingBlog": "Failed to save blog post",
+    "errorPostingComment": "Failed to post comment",
+    "errorLiking": "Failed to like blog post",
+    "errorLikingComment": "Failed to like comment",
+    "errorUploadingImage": "Failed to upload image",
+
+    "tagCreated": "Tag created successfully",
+    "blogCreated": "Blog post created successfully",
+    "blogUpdated": "Blog post updated successfully",
+
+    "searchBlogs": "Search blog posts...",
+    "search": "Search",
+    "filter": "Filter",
+    "allStatuses": "All Statuses",
+    "allVisibilities": "All Visibilities",
+
+    "previous": "Previous",
+    "next": "Next",
+
+    "totalBlogs": "blog posts found"
+  },
+  "News": {
+    "news": "News",
+    "article": "Article",
+    "createNews": "Create News",
+    "editNews": "Edit News",
+    "deleteNews": "Delete News",
+    "saveDraft": "Save Draft",
+    "publish": "Publish",
+    "update": "Update",
+    "cancel": "Cancel",
+    "back": "Back",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+
+    "newsDescription": "Read our latest news articles",
+    "createNewsDescription": "Write and publish a new news article",
+    "editNewsDescription": "Edit your news article",
+    "newsNotFound": "News article not found",
+
+    "title": "Title",
+    "content": "Content",
+    "excerpt": "Excerpt",
+    "category": "Category",
+    "categories": "Categories",
+    "tags": "Tags",
+    "author": "Author",
+    "status": "Status",
+    "visibility": "Visibility",
+    "featured": "Featured",
+    "pinned": "Pinned",
+    "published": "Published",
+    "draft": "Draft",
+    "pending": "Pending",
+    "rejected": "Rejected",
+    "scheduled": "Scheduled",
+    "archived": "Archived",
+    "private": "Private",
+    "organization": "Organization",
+    "public": "Public",
+
+    "basicInformation": "Basic Information",
+    "publishing": "Publishing",
+    "seo": "SEO Settings",
+    "featuredImage": "Featured Image",
+
+    "enterTitle": "Enter blog title...",
+    "enterExcerpt": "Brief description of your blog post...",
+    "writeContent": "Write your blog content here...",
+    "selectCategory": "Select Category",
+    "createNewTag": "Create new tag...",
+    "enterMetaTitle": "SEO title...",
+    "enterMetaDescription": "SEO description...",
+    "enterMetaKeywords": "keyword1, keyword2, keyword3",
+    "scheduleDate": "Schedule Date",
+
+    "generateExcerpt": "Generate",
+
+    "metaTitle": "Meta Title",
+    "metaDescription": "Meta Description",
+    "metaKeywords": "Meta Keywords",
+
+    "add": "Add",
+    "like": "Like",
+    "likes": "Likes",
+    "comment": "Comment",
+    "comments": "Comments",
+    "share": "Share",
+    "copyLink": "Copy Link",
+    "views": "views",
+    "minRead": "min read",
+
+    "addComment": "Add a Comment",
+    "writeComment": "Write your comment...",
+    "postComment": "Post Comment",
+    "commentPosted": "Comment posted successfully",
+    "liked": "Liked!",
+    "unliked": "Unliked",
+    "likedComment": "Liked comment",
+    "unlikedComment": "Unliked comment",
+
+    "noBlogsFound": "No news articles found",
+    "tryDifferentFilters": "Try adjusting your filters or create a new article",
+    "noBlogsAvailable": "No news articles are currently available",
+    "createFirstBlog": "Create Your First Article",
+    "noComments": "No comments yet",
+    "beFirstToComment": "Be the first to comment!",
+
+    "confirmDelete": "Are you sure you want to delete this blog?",
+    "blogDeleted": "Blog deleted successfully",
+
+    "titleRequired": "Title is required",
+    "contentRequired": "Content is required",
+    "metaTitleTooLong": "Meta title should be less than 60 characters",
+    "metaDescriptionTooLong": "Meta description should be less than 160 characters",
+
+    "errorLoadingBlogs": "Failed to load news articles",
+    "errorLoadingCategories": "Failed to load categories",
+    "errorLoadingTags": "Failed to load tags",
+    "errorCreatingTag": "Failed to create tag",
+    "errorSavingBlog": "Failed to save article",
+    "errorPostingComment": "Failed to post comment",
+    "errorLiking": "Failed to like article",
+    "errorLikingComment": "Failed to like comment",
+    "errorUploadingImage": "Failed to upload image",
+
+    "tagCreated": "Tag created successfully",
+    "blogCreated": "Article created successfully",
+    "blogUpdated": "Article updated successfully",
+
+    "searchBlogs": "Search news articles...",
+    "search": "Search",
+    "filter": "Filter",
+    "allStatuses": "All Statuses",
+    "allVisibilities": "All Visibilities",
+
+    "previous": "Previous",
+    "next": "Next",
+
+    "totalBlogs": "articles found"
+  }
+}

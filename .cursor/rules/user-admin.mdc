@@ -1,0 +1,238 @@
+---
+description: Tài khoản admin để test - username: hongochai10@icloud.com, password: Hai@2025, luôn sử dụng JWT token
+alwaysApply: true
+---
+
+## 👑 Admin Test Account Rule
+
+### **Thông tin tài khoản Admin:**
+```
+Username: hongochai10@icloud.com
+Password: Hai@2025
+```
+
+### **Mục đích sử dụng:**
+Tài khoản admin này được sử dụng để test các tính năng protected và admin-only trong hệ thống microservice.
+
+### **Quyền và Roles:**
+
+#### **Super Admin Privileges:**
+- **Auth Service**: Full access tất cả auth endpoints
+- **User Service**: RBAC management, user CRUD, permissions
+- **Storage Service**: Unlimited quota, admin file operations
+- **Blog Service**: Content moderation, user management
+- **All Services**: System configuration, monitoring
+
+#### **JWT Token Requirements:**
+**Luôn sử dụng JWT token** từ tài khoản này khi test các API endpoints protected.
+
+### **Cách lấy JWT Token:**
+
+#### **1. Login API Call:**
+```bash
+curl -X POST http://localhost:7001/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "hongochai10@icloud.com",
+    "password": "Hai@2025"
+  }'
+```
+
+#### **2. Response chứa:**
+```json
+{
+  "success": true,
+  "data": {
+    "user": {
+      "id": "...",
+      "email": "hongochai10@icloud.com",
+      "roles": ["super_admin"],
+      "permissions": ["*"]
+    },
+    "token": "eyJhbGciOiJIUzI1NiIs...",
+    "refreshToken": "eyJhbGciOiJIUzI1NiIs..."
+  }
+}
+```
+
+#### **3. Sử dụng Token:**
+```bash
+# Trong API calls
+curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIs..." \
+     http://localhost:7002/api/protected-endpoint
+```
+
+### **Testing Scenarios:**
+
+#### **✅ Đúng cách:**
+```typescript
+// 1. Login để lấy token
+const loginResponse = await axios.post('http://localhost:7001/api/auth/login', {
+  email: 'hongochai10@icloud.com',
+  password: 'Hai@2025'
+});
+
+const token = loginResponse.data.data.token;
+
+// 2. Sử dụng token cho API calls
+const headers = {
+  Authorization: `Bearer ${token}`
+};
+
+// 3. Test admin endpoints
+await axios.get('http://localhost:7002/api/admin/users', { headers });
+await axios.post('http://localhost:7003/api/admin/files', data, { headers });
+```
+
+#### **❌ Sai cách:**
+```typescript
+// Không sử dụng hardcoded token
+const token = "eyJhbGciOiJIUzI1NiIs..."; // Hardcoded - NG
+
+// Không login để lấy fresh token
+// Missing login step - NG
+```
+
+### **Security Best Practices:**
+
+#### **🔒 Bảo mật:**
+- **Không commit token** vào code/git
+- **Không share credentials** với bên thứ 3
+- **Luôn refresh token** khi expired
+- **Logout sau khi test** (nếu cần)
+
+#### **🔄 Token Lifecycle:**
+```typescript
+// 1. Login để lấy token
+const { token, refreshToken } = await login(credentials);
+
+// 2. Sử dụng token cho requests
+const response = await apiCall({ headers: { Authorization: `Bearer ${token}` } });
+
+// 3. Refresh khi cần
+if (response.status === 401) {
+  const newTokens = await refreshToken(refreshToken);
+  // Update token và retry
+}
+
+// 4. Logout khi xong
+await logout(token);
+```
+
+### **Common Testing Patterns:**
+
+#### **User Management Testing:**
+```typescript
+// Test user CRUD operations
+const adminToken = await getAdminToken();
+
+await createUser(adminToken, userData);
+await updateUser(adminToken, userId, updateData);
+await deleteUser(adminToken, userId);
+```
+
+#### **File Operations Testing:**
+```typescript
+// Test admin file operations
+const adminToken = await getAdminToken();
+
+await uploadFile(adminToken, file);
+await listAllFiles(adminToken); // Admin can see all files
+await deleteAnyFile(adminToken, fileId);
+```
+
+#### **Organization Testing:**
+```typescript
+// Test organization workflow
+const adminToken = await getAdminToken();
+
+await createOrganization(adminToken, orgData);
+await assignUsersToOrg(adminToken, orgId, userIds);
+await manageOrgPermissions(adminToken, orgId, permissions);
+```
+
+### **Troubleshooting:**
+
+#### **Token Expired:**
+```bash
+# Sử dụng refresh token
+curl -X POST http://localhost:7001/api/auth/refresh \
+  -H "Content-Type: application/json" \
+  -d '{"refreshToken": "your_refresh_token"}'
+```
+
+#### **Invalid Token:**
+- Kiểm tra token format: `Bearer <token>`
+- Đảm bảo không có extra spaces
+- Verify token chưa expired
+
+#### **Permission Denied:**
+- Kiểm tra user có role super_admin
+- Verify token được tạo từ admin account
+- Check endpoint có require admin permissions
+
+### **Integration với Development Workflow:**
+
+#### **Automated Testing:**
+```javascript
+// Trong test scripts
+const getAdminToken = async () => {
+  const response = await axios.post('http://localhost:7001/api/auth/login', {
+    email: 'hongochai10@icloud.com',
+    password: 'Hai@2025'
+  });
+  return response.data.data.token;
+};
+
+// Usage in tests
+describe('Admin Operations', () => {
+  let adminToken;
+
+  beforeAll(async () => {
+    adminToken = await getAdminToken();
+  });
+
+  test('should create user', async () => {
+    const response = await axios.post('/api/users', userData, {
+      headers: { Authorization: `Bearer ${adminToken}` }
+    });
+    expect(response.status).toBe(201);
+  });
+});
+```
+
+#### **Debug Scripts:**
+```javascript
+// debug-admin-access.js
+const axios = require('axios');
+
+async function testAdminAccess() {
+  try {
+    // Login
+    const loginRes = await axios.post('http://localhost:7001/api/auth/login', {
+      email: 'hongochai10@icloud.com',
+      password: 'Hai@2025'
+    });
+
+    const token = loginRes.data.data.token;
+    console.log('✅ Admin login successful');
+
+    // Test protected endpoint
+    const testRes = await axios.get('http://localhost:7002/api/admin/users', {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+
+    console.log('✅ Admin endpoint access successful');
+  } catch (error) {
+    console.error('❌ Admin access failed:', error.response?.data);
+  }
+}
+
+testAdminAccess();
+```
+
+### **Important Notes:**
+- **Development Only**: Chỉ sử dụng trong development/testing
+- **Never Production**: Không sử dụng credentials này trong production
+- **Regular Rotation**: Thay đổi password định kỳ
+- **Monitor Usage**: Log admin actions để audit trail

@@ -1,0 +1,732 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ChallengeCategory {
+  id          String      @id @default(cuid())
+  name        String      @db.VarChar(100)
+  description String?
+  iconUrl     String?     @map("icon_url") @db.VarChar(500)
+  color       String?     @db.VarChar(20)
+  sortOrder   Int         @default(0) @map("sort_order")
+  isActive    Boolean     @default(true) @map("is_active")
+  createdAt   DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  challenges  Challenge[]
+
+  @@index([isActive, sortOrder])
+  @@map("challenge_categories")
+}
+
+model Challenge {
+  id                     String              @id @default(cuid())
+  title                  String              @db.VarChar(255)
+  description            String
+  shortDescription       String?             @map("short_description") @db.VarChar(500)
+  categoryId             String?             @map("category_id")
+  difficultyLevel        Int?                @map("difficulty_level") @db.SmallInt
+  maxParticipants        Int?                @map("max_participants")
+  minParticipants        Int                 @default(1) @map("min_participants")
+  entryFee               Decimal             @default(0.00) @map("entry_fee") @db.Decimal(10, 2)
+  isFreeContest          Boolean             @default(true) @map("is_free_contest")
+  registrationStartDate  DateTime            @map("registration_start_date") @db.Timestamptz(6)
+  registrationEndDate    DateTime            @map("registration_end_date") @db.Timestamptz(6)
+  submissionStartDate    DateTime            @map("submission_start_date") @db.Timestamptz(6)
+  submissionEndDate      DateTime            @map("submission_end_date") @db.Timestamptz(6)
+  evaluationEndDate      DateTime            @map("evaluation_end_date") @db.Timestamptz(6)
+  announcementDate       DateTime            @map("announcement_date") @db.Timestamptz(6)
+  submissionRequirements Json                @map("submission_requirements")
+  judgingCriteria        Json                @map("judging_criteria")
+  rulesAndGuidelines     String              @map("rules_and_guidelines")
+  totalPrizePool         Decimal             @default(0.00) @map("total_prize_pool") @db.Decimal(15, 2)
+  prizeDistribution      Json?               @map("prize_distribution")
+  nftRewards             Boolean             @default(false) @map("nft_rewards")
+  pointRewards           Int                 @default(0) @map("point_rewards")
+  status                 ChallengeStatus     @default(DRAFT)
+  visibility             ChallengeVisibility @default(PUBLIC)
+  bannerImageUrl         String?             @map("banner_image_url") @db.VarChar(500)
+  thumbnailUrl           String?             @map("thumbnail_url") @db.VarChar(500)
+  brandColors            Json?               @map("brand_colors")
+  createdBy              String              @map("created_by")
+  createdAt              DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
+  viewCount              Int                 @default(0) @map("view_count")
+  participantCount       Int                 @default(0) @map("participant_count")
+  submissionCount        Int                 @default(0) @map("submission_count")
+  searchTags             String[]            @map("search_tags")
+  featured               Boolean             @default(false)
+  trendingScore          Decimal             @default(0.00) @map("trending_score") @db.Decimal(5, 2)
+  category               ChallengeCategory?  @relation(fields: [categoryId], references: [id])
+  analytics              ContestAnalytic[]
+  judges                 Judge[]
+  notifications          Notification[]
+  participants           Participant[]
+  results                Result[]
+  rounds                 Round[]
+  submissions            Submission[]
+
+  @@index([status])
+  @@index([categoryId])
+  @@index([registrationStartDate, submissionEndDate])
+  @@index([featured, trendingScore])
+  @@map("challenges")
+}
+
+model Round {
+  id                         String       @id @default(cuid())
+  challengeId                String       @map("challenge_id")
+  name                       String       @db.VarChar(100)
+  description                String?
+  roundNumber                Int          @map("round_number")
+  isElimination              Boolean      @default(true) @map("is_elimination")
+  startDate                  DateTime     @map("start_date") @db.Timestamptz(6)
+  endDate                    DateTime     @map("end_date") @db.Timestamptz(6)
+  evaluationDeadline         DateTime     @map("evaluation_deadline") @db.Timestamptz(6)
+  breakStartDate             DateTime?    @map("break_start_date") @db.Timestamptz(6)
+  breakEndDate               DateTime?    @map("break_end_date") @db.Timestamptz(6)
+  breakDurationHours         Int          @default(48) @map("break_duration_hours")
+  maxParticipants            Int?         @map("max_participants")
+  minScoreRequired           Decimal?     @map("min_score_required") @db.Decimal(5, 2)
+  advancementCriteria        Json?        @map("advancement_criteria")
+  advancementPercentage      Decimal?     @map("advancement_percentage") @db.Decimal(5, 2)
+  breakActivities            Json?        @map("break_activities")
+  participantPreparationTime Boolean      @default(true) @map("participant_preparation_time")
+  judgeRestPeriod            Boolean      @default(true) @map("judge_rest_period")
+  status                     RoundStatus  @default(UPCOMING)
+  createdAt                  DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                  DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+  submissionRequirements     Json?        @map("submission_requirements")
+  evaluations                Evaluation[]
+  results                    Result[]
+  challenge                  Challenge    @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  submissions                Submission[]
+
+  @@unique([challengeId, roundNumber])
+  @@index([challengeId, roundNumber])
+  @@index([status, startDate])
+  @@index([breakStartDate, breakEndDate])
+  @@map("rounds")
+}
+
+model Participant {
+  id                   String            @id @default(cuid())
+  challengeId          String            @map("challenge_id")
+  userId               String            @map("user_id")
+  registrationDate     DateTime          @default(now()) @map("registration_date") @db.Timestamptz(6)
+  submissionStatus     ParticipantStatus @default(REGISTERED) @map("submission_status")
+  entryFeePaid         Boolean           @default(false) @map("entry_fee_paid")
+  paymentRequired      Boolean           @default(false) @map("payment_required")
+  paymentTransactionId String?           @map("payment_transaction_id") @db.VarChar(255)
+  paymentDueDate       DateTime?         @map("payment_due_date") @db.Timestamptz(6)
+  paymentMethod        String?           @map("payment_method") @db.VarChar(50)
+  totalScore           Decimal?          @map("total_score") @db.Decimal(5, 2)
+  currentRound         Int               @default(1) @map("current_round")
+  isEliminated         Boolean           @default(false) @map("is_eliminated")
+  eliminationRound     Int?              @map("elimination_round")
+  notificationPrefs    Json?             @map("notification_preferences")
+  lastNotificationSent DateTime?         @map("last_notification_sent") @db.Timestamptz(6)
+  notes                String?
+  createdAt            DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  notifications        Notification[]
+  challenge            Challenge         @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  results              Result[]
+  submissions          Submission[]
+
+  @@unique([challengeId, userId])
+  @@index([challengeId, submissionStatus])
+  @@index([userId])
+  @@index([paymentDueDate])
+  @@map("participants")
+}
+
+model Submission {
+  id               String               @id @default(cuid())
+  challengeId      String               @map("challenge_id")
+  participantId    String               @map("participant_id")
+  title            String               @db.VarChar(255)
+  description      String
+  submissionData   Json                 @map("submission_data")
+  hasFiles         Boolean              @default(false) @map("has_files")
+  fileCount        Int                  @default(0) @map("file_count")
+  totalFileSize    BigInt               @default(0) @map("total_file_size")
+  status           SubmissionStatus     @default(DRAFT)
+  isPublic         Boolean              @default(false) @map("is_public")
+  submittedAt      DateTime?            @map("submitted_at") @db.Timestamptz(6)
+  averageScore     Decimal?             @map("average_score") @db.Decimal(5, 2)
+  evaluationCount  Int                  @default(0) @map("evaluation_count")
+  evaluationStatus EvaluationStatus     @default(PENDING) @map("evaluation_status")
+  viewCount        Int                  @default(0) @map("view_count")
+  likeCount        Int                  @default(0) @map("like_count")
+  commentCount     Int                  @default(0) @map("comment_count")
+  flaggedContent   Boolean              @default(false) @map("flagged_content")
+  moderationNotes  String?              @map("moderation_notes")
+  reviewedBy       String?              @map("reviewed_by")
+  reviewedAt       DateTime?            @map("reviewed_at") @db.Timestamptz(6)
+  createdAt        DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+  roundId          String?              @map("round_id")
+  totalScore       Decimal              @default(0) @map("total_score") @db.Decimal(5, 2)
+  evaluations      Evaluation[]
+  results          Result[]
+  comments         SubmissionComment[]
+  files            SubmissionFile[]
+  reactions        SubmissionReaction[]
+  challenge        Challenge            @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  participant      Participant          @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  round            Round?               @relation(fields: [roundId], references: [id])
+
+  @@index([challengeId, status])
+  @@index([participantId])
+  @@index([roundId])
+  @@index([submittedAt])
+  @@index([evaluationStatus])
+  @@map("submissions")
+}
+
+model SubmissionFile {
+  id               String               @id @default(cuid())
+  submissionId     String               @map("submission_id")
+  originalName     String               @map("original_name") @db.VarChar(255)
+  storedName       String               @map("stored_name") @db.VarChar(255)
+  filePath         String               @map("file_path") @db.VarChar(500)
+  fileType         String               @map("file_type") @db.VarChar(100)
+  mimeType         String               @map("mime_type") @db.VarChar(100)
+  fileSize         BigInt               @map("file_size")
+  fileCategory     FileCategory         @map("file_category")
+  isMainFile       Boolean              @default(false) @map("is_main_file")
+  sortOrder        Int                  @default(0) @map("sort_order")
+  processingStatus FileProcessingStatus @default(UPLOADED) @map("processing_status")
+  thumbnailUrl     String?              @map("thumbnail_url") @db.VarChar(500)
+  previewUrl       String?              @map("preview_url") @db.VarChar(500)
+  uploadedAt       DateTime             @default(now()) @map("uploaded_at") @db.Timestamptz(6)
+  metadata         Json?
+  submission       Submission           @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([submissionId, sortOrder])
+  @@index([fileCategory])
+  @@map("submission_files")
+}
+
+model SubmissionReaction {
+  id           String       @id @default(cuid())
+  submissionId String       @map("submission_id")
+  userId       String       @map("user_id")
+  reactionType ReactionType @default(LIKE) @map("reaction_type")
+  createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  submission   Submission   @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@unique([submissionId, userId, reactionType])
+  @@index([submissionId, userId])
+  @@index([submissionId, reactionType])
+  @@map("submission_reactions")
+}
+
+model SubmissionComment {
+  id               String                  @id @default(cuid())
+  submissionId     String                  @map("submission_id")
+  userId           String                  @map("user_id")
+  parentCommentId  String?                 @map("parent_comment_id")
+  content          String
+  isEdited         Boolean                 @default(false) @map("is_edited")
+  editedAt         DateTime?               @map("edited_at") @db.Timestamptz(6)
+  likeCount        Int                     @default(0) @map("like_count")
+  isHidden         Boolean                 @default(false) @map("is_hidden")
+  moderationStatus CommentModerationStatus @default(APPROVED) @map("moderation_status")
+  moderatedBy      String?                 @map("moderated_by")
+  moderatedAt      DateTime?               @map("moderated_at") @db.Timestamptz(6)
+  createdAt        DateTime                @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime                @updatedAt @map("updated_at") @db.Timestamptz(6)
+  likes            CommentLike[]
+  parentComment    SubmissionComment?      @relation("CommentReplies", fields: [parentCommentId], references: [id])
+  replies          SubmissionComment[]     @relation("CommentReplies")
+  submission       Submission              @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([submissionId])
+  @@index([userId])
+  @@index([parentCommentId])
+  @@index([moderationStatus])
+  @@map("submission_comments")
+}
+
+model CommentLike {
+  id        String            @id @default(cuid())
+  commentId String            @map("comment_id")
+  userId    String            @map("user_id")
+  createdAt DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  comment   SubmissionComment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@unique([commentId, userId])
+  @@index([commentId, userId])
+  @@map("comment_likes")
+}
+
+model Judge {
+  id                   String        @id @default(cuid())
+  challengeId          String        @map("challenge_id")
+  userId               String        @map("user_id")
+  expertiseAreas       String[]      @map("expertise_areas")
+  experienceLevel      Int           @map("experience_level") @db.SmallInt
+  bio                  String?
+  status               JudgeStatus   @default(INVITED)
+  assignedAt           DateTime      @default(now()) @map("assigned_at") @db.Timestamptz(6)
+  acceptedAt           DateTime?     @map("accepted_at") @db.Timestamptz(6)
+  totalEvaluations     Int           @default(0) @map("total_evaluations")
+  completedEvaluations Int           @default(0) @map("completed_evaluations")
+  averageRating        Decimal?      @map("average_rating") @db.Decimal(3, 2)
+  compensation         Decimal?      @db.Decimal(10, 2)
+  paymentStatus        PaymentStatus @default(PENDING) @map("payment_status")
+  notes                String?
+  createdAt            DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+  evaluations          Evaluation[]
+  challenge            Challenge     @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+
+  @@unique([challengeId, userId])
+  @@index([challengeId, status])
+  @@index([userId])
+  @@map("judges")
+}
+
+model Evaluation {
+  id               String               @id @default(cuid())
+  challengeId      String               @map("challenge_id")
+  roundId          String?              @map("round_id")
+  submissionId     String               @map("submission_id")
+  judgeId          String               @map("judge_id")
+  totalScore       Decimal              @map("total_score") @db.Decimal(5, 2)
+  maxScore         Decimal              @map("max_score") @db.Decimal(5, 2)
+  scoreBreakdown   Json                 @map("score_breakdown")
+  feedback         String
+  strengths        String?
+  improvements     String?
+  status           EvaluationStatusType @default(DRAFT)
+  startedAt        DateTime?            @map("started_at") @db.Timestamptz(6)
+  submittedAt      DateTime?            @map("submitted_at") @db.Timestamptz(6)
+  timeSpentMinutes Int?                 @map("time_spent_minutes")
+  isDisputed       Boolean              @default(false) @map("is_disputed")
+  disputeReason    String?              @map("dispute_reason")
+  resolvedAt       DateTime?            @map("resolved_at") @db.Timestamptz(6)
+  evaluationData   Json?                @map("evaluation_data")
+  createdAt        DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+  judge            Judge                @relation(fields: [judgeId], references: [id], onDelete: Cascade)
+  round            Round?               @relation(fields: [roundId], references: [id])
+  submission       Submission           @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@unique([submissionId, judgeId, roundId])
+  @@index([challengeId, status])
+  @@index([judgeId])
+  @@index([submittedAt])
+  @@map("evaluations")
+}
+
+model JudgingCriterion {
+  id          String   @id @default(cuid())
+  challengeId String   @map("challenge_id")
+  name        String   @db.VarChar(100)
+  description String
+  weight      Decimal  @db.Decimal(5, 2)
+  maxScore    Decimal  @map("max_score") @db.Decimal(5, 2)
+  guidelines  String
+  examples    Json?
+  sortOrder   Int      @default(0) @map("sort_order")
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([challengeId, sortOrder])
+  @@index([isActive])
+  @@map("judging_criteria")
+}
+
+model Result {
+  id                        String           @id @default(cuid())
+  challengeId               String           @map("challenge_id")
+  roundId                   String?          @map("round_id")
+  submissionId              String           @map("submission_id")
+  participantId             String           @map("participant_id")
+  finalRank                 Int              @map("final_rank")
+  roundRank                 Int?             @map("round_rank")
+  totalScore                Decimal          @map("total_score") @db.Decimal(5, 2)
+  scoreBreakdown            Json?            @map("score_breakdown")
+  awardType                 String?          @map("award_type") @db.VarChar(50)
+  awardTitle                String?          @map("award_title") @db.VarChar(100)
+  awardDescription          String?          @map("award_description")
+  monetaryPrize             Decimal          @default(0.00) @map("monetary_prize") @db.Decimal(10, 2)
+  nftRewardId               String?          @map("nft_reward_id")
+  pointReward               Int              @default(0) @map("point_reward")
+  specialRewards            Json?            @map("special_rewards")
+  nftMintingStatus          NFTMintingStatus @default(NOT_ELIGIBLE) @map("nft_minting_status")
+  nftMintedAt               DateTime?        @map("nft_minted_at") @db.Timestamptz(6)
+  nftMetadata               Json?            @map("nft_metadata")
+  prizeStatus               PrizeStatus      @default(PENDING) @map("prize_status")
+  distributedAt             DateTime?        @map("distributed_at") @db.Timestamptz(6)
+  distributionTransactionId String?          @map("distribution_transaction_id") @db.VarChar(255)
+  isFeatured                Boolean          @default(false) @map("is_featured")
+  featureDurationDays       Int              @default(7) @map("feature_duration_days")
+  publicAnnouncement        String?          @map("public_announcement")
+  announcedAt               DateTime         @default(now()) @map("announced_at") @db.Timestamptz(6)
+  createdAt                 DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  challenge                 Challenge        @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  participant               Participant      @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  round                     Round?           @relation(fields: [roundId], references: [id])
+  submission                Submission       @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([challengeId, finalRank])
+  @@index([roundId, roundRank])
+  @@index([awardType, isFeatured])
+  @@map("results")
+}
+
+model Notification {
+  id            String               @id @default(cuid())
+  challengeId   String?              @map("challenge_id")
+  participantId String?              @map("participant_id")
+  userId        String               @map("user_id")
+  type          NotificationType
+  title         String               @db.VarChar(255)
+  message       String
+  actionUrl     String?              @map("action_url") @db.VarChar(500)
+  priority      NotificationPriority @default(MEDIUM)
+  channels      String[]
+  status        NotificationStatus   @default(PENDING)
+  sentAt        DateTime?            @map("sent_at") @db.Timestamptz(6)
+  readAt        DateTime?            @map("read_at") @db.Timestamptz(6)
+  clickedAt     DateTime?            @map("clicked_at") @db.Timestamptz(6)
+  retryCount    Int                  @default(0) @map("retry_count")
+  maxRetries    Int                  @default(3) @map("max_retries")
+  lastError     String?              @map("last_error")
+  metadata      Json?
+  createdAt     DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+  challenge     Challenge?           @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  participant   Participant?         @relation(fields: [participantId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+  @@index([challengeId, type])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+model ContestAnalytic {
+  id                 String    @id @default(cuid())
+  challengeId        String    @map("challenge_id")
+  metricDate         DateTime  @map("metric_date") @db.Date
+  metricHour         Int?      @map("metric_hour") @db.SmallInt
+  newRegistrations   Int       @default(0) @map("new_registrations")
+  totalParticipants  Int       @default(0) @map("total_participants")
+  activeParticipants Int       @default(0) @map("active_participants")
+  dropoutRate        Decimal   @default(0.00) @map("dropout_rate") @db.Decimal(5, 2)
+  newSubmissions     Int       @default(0) @map("new_submissions")
+  totalSubmissions   Int       @default(0) @map("total_submissions")
+  submissionRate     Decimal   @default(0.00) @map("submission_rate") @db.Decimal(5, 2)
+  pageViews          Int       @default(0) @map("page_views")
+  uniqueVisitors     Int       @default(0) @map("unique_visitors")
+  avgTimeOnPage      Int       @default(0) @map("avg_time_on_page")
+  socialShares       Int       @default(0) @map("social_shares")
+  avgSubmissionScore Decimal   @default(0.00) @map("avg_submission_score") @db.Decimal(5, 2)
+  evaluationProgress Decimal   @default(0.00) @map("evaluation_progress") @db.Decimal(5, 2)
+  judgeParticipation Decimal   @default(0.00) @map("judge_participation") @db.Decimal(5, 2)
+  revenueGenerated   Decimal   @default(0.00) @map("revenue_generated") @db.Decimal(10, 2)
+  entryFeesCollected Decimal   @default(0.00) @map("entry_fees_collected") @db.Decimal(10, 2)
+  createdAt          DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  challenge          Challenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+
+  @@unique([challengeId, metricDate, metricHour])
+  @@index([challengeId, metricDate])
+  @@map("contest_analytics")
+}
+
+model ChallengeTemplate {
+  id                String   @id @default(cuid())
+  name              String   @db.VarChar(255)
+  description       String?
+  categoryId        String?  @map("category_id")
+  templateData      Json     @map("template_data")
+  defaultCriteria   Json?    @map("default_criteria")
+  suggestedTimeline Json?    @map("suggested_timeline")
+  usageCount        Int      @default(0) @map("usage_count")
+  rating            Decimal  @default(0.00) @db.Decimal(3, 2)
+  isFeatured        Boolean  @default(false) @map("is_featured")
+  isPublic          Boolean  @default(true) @map("is_public")
+  createdBy         String   @map("created_by")
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([categoryId, isFeatured])
+  @@index([usageCount, rating])
+  @@map("challenge_templates")
+}
+
+model AdminAction {
+  id                 String              @id @default(cuid())
+  adminUserId        String              @map("admin_user_id")
+  adminRole          String              @map("admin_role") @db.VarChar(50)
+  actionType         String              @map("action_type") @db.VarChar(50)
+  actionCategory     String              @map("action_category") @db.VarChar(30)
+  targetType         String              @map("target_type") @db.VarChar(30)
+  targetId           String              @map("target_id")
+  actionReason       String?             @map("action_reason")
+  previousState      Json?               @map("previous_state")
+  newState           Json?               @map("new_state")
+  actionMetadata     Json?               @map("action_metadata")
+  severityLevel      AdminActionSeverity @default(MEDIUM) @map("severity_level")
+  affectedUsersCount Int                 @default(0) @map("affected_users_count")
+  financialImpact    Decimal             @default(0.00) @map("financial_impact") @db.Decimal(10, 2)
+  requiresApproval   Boolean             @default(false) @map("requires_approval")
+  approvedBy         String?             @map("approved_by")
+  approvedAt         DateTime?           @map("approved_at") @db.Timestamptz(6)
+  reviewStatus       AdminReviewStatus   @default(APPROVED) @map("review_status")
+  isReversible       Boolean             @default(true) @map("is_reversible")
+  reversedAt         DateTime?           @map("reversed_at") @db.Timestamptz(6)
+  reversedBy         String?             @map("reversed_by")
+  reversalReason     String?             @map("reversal_reason")
+  ipAddress          String?             @map("ip_address") @db.Inet
+  userAgent          String?             @map("user_agent")
+  sessionId          String?             @map("session_id") @db.VarChar(255)
+  createdAt          DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([adminUserId, createdAt])
+  @@index([targetType, targetId])
+  @@index([actionType, actionCategory])
+  @@index([severityLevel, createdAt])
+  @@map("admin_actions")
+}
+
+model SystemSetting {
+  id              String          @id @default(cuid())
+  key             String          @unique @db.VarChar(100)
+  value           String
+  dataType        SettingDataType @map("data_type")
+  category        String          @db.VarChar(50)
+  description     String?
+  isPublic        Boolean         @default(false) @map("is_public")
+  isEditable      Boolean         @default(true) @map("is_editable")
+  validationRules Json?           @map("validation_rules")
+  defaultValue    String?         @map("default_value")
+  requiredRole    String?         @map("required_role") @db.VarChar(50)
+  lastModifiedBy  String?         @map("last_modified_by")
+  createdAt       DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([category])
+  @@index([isPublic])
+  @@map("system_settings")
+}
+
+model AdminDashboardMetric {
+  id                        String   @id @default(cuid())
+  metricDate                DateTime @map("metric_date") @db.Date
+  metricHour                Int?     @map("metric_hour") @db.SmallInt
+  totalActiveChallenges     Int      @default(0) @map("total_active_challenges")
+  totalActiveParticipants   Int      @default(0) @map("total_active_participants")
+  totalPendingSubmissions   Int      @default(0) @map("total_pending_submissions")
+  totalPendingEvaluations   Int      @default(0) @map("total_pending_evaluations")
+  systemUptimePercentage    Decimal  @default(100.00) @map("system_uptime_percentage") @db.Decimal(5, 2)
+  newUserRegistrations      Int      @default(0) @map("new_user_registrations")
+  dailyActiveUsers          Int      @default(0) @map("daily_active_users")
+  userEngagementScore       Decimal  @default(0.00) @map("user_engagement_score") @db.Decimal(5, 2)
+  supportTicketsCreated     Int      @default(0) @map("support_tickets_created")
+  supportTicketsResolved    Int      @default(0) @map("support_tickets_resolved")
+  revenueGenerated          Decimal  @default(0.00) @map("revenue_generated") @db.Decimal(10, 2)
+  entryFeesCollected        Decimal  @default(0.00) @map("entry_fees_collected") @db.Decimal(10, 2)
+  nftMintingRevenue         Decimal  @default(0.00) @map("nft_minting_revenue") @db.Decimal(10, 2)
+  refundsProcessed          Decimal  @default(0.00) @map("refunds_processed") @db.Decimal(10, 2)
+  submissionsFlagged        Int      @default(0) @map("submissions_flagged")
+  submissionsApproved       Int      @default(0) @map("submissions_approved")
+  submissionsRejected       Int      @default(0) @map("submissions_rejected")
+  usersBanned               Int      @default(0) @map("users_banned")
+  appealsReceived           Int      @default(0) @map("appeals_received")
+  avgApiResponseTime        Int      @default(0) @map("avg_api_response_time")
+  avgFileUploadTime         Int      @default(0) @map("avg_file_upload_time")
+  errorRatePercentage       Decimal  @default(0.00) @map("error_rate_percentage") @db.Decimal(5, 2)
+  nftsMinted                Int      @default(0) @map("nfts_minted")
+  nftMintingSuccessRate     Decimal  @default(100.00) @map("nft_minting_success_rate") @db.Decimal(5, 2)
+  blockchainTransactionFees Decimal  @default(0.00) @map("blockchain_transaction_fees") @db.Decimal(10, 2)
+  createdAt                 DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@unique([metricDate, metricHour])
+  @@index([metricDate, metricHour])
+  @@index([avgApiResponseTime, errorRatePercentage])
+  @@map("admin_dashboard_metrics")
+}
+
+enum ChallengeStatus {
+  DRAFT               @map("draft")
+  PUBLISHED           @map("published")
+  REGISTRATION_OPEN   @map("registration_open")
+  REGISTRATION_CLOSED @map("registration_closed")
+  SUBMISSION_OPEN     @map("submission_open")
+  SUBMISSION_CLOSED   @map("submission_closed")
+  EVALUATION          @map("evaluation")
+  COMPLETED           @map("completed")
+  CANCELLED           @map("cancelled")
+}
+
+enum ChallengeVisibility {
+  PUBLIC      @map("public")
+  PRIVATE     @map("private")
+  INVITE_ONLY @map("invite_only")
+}
+
+enum RoundStatus {
+  UPCOMING   @map("upcoming")
+  ACTIVE     @map("active")
+  EVALUATION @map("evaluation")
+  BREAK      @map("break")
+  COMPLETED  @map("completed")
+}
+
+enum ParticipantStatus {
+  REGISTERED             @map("registered")
+  PAYMENT_PENDING        @map("payment_pending")
+  PENDING_ADMIN_APPROVAL @map("pending_admin_approval")
+  QUALIFIED              @map("qualified")
+  SUBMITTED              @map("submitted")
+  ELIMINATED             @map("eliminated")
+  WINNER                 @map("winner")
+  DISQUALIFIED           @map("disqualified")
+}
+
+enum SubmissionStatus {
+  DRAFT        @map("draft")
+  SUBMITTED    @map("submitted")
+  UNDER_REVIEW @map("under_review")
+  APPROVED     @map("approved")
+  REJECTED     @map("rejected")
+  DISQUALIFIED @map("disqualified")
+}
+
+enum EvaluationStatus {
+  PENDING     @map("pending")
+  IN_PROGRESS @map("in_progress")
+  COMPLETED   @map("completed")
+  DISPUTED    @map("disputed")
+}
+
+enum EvaluationStatusType {
+  DRAFT     @map("draft")
+  SUBMITTED @map("submitted")
+  REVIEWED  @map("reviewed")
+  DISPUTED  @map("disputed")
+  FINAL     @map("final")
+}
+
+enum FileCategory {
+  IMAGE    @map("image")
+  VIDEO    @map("video")
+  AUDIO    @map("audio")
+  DOCUMENT @map("document")
+  ARCHIVE  @map("archive")
+  OTHER    @map("other")
+}
+
+enum FileProcessingStatus {
+  UPLOADED   @map("uploaded")
+  PROCESSING @map("processing")
+  PROCESSED  @map("processed")
+  FAILED     @map("failed")
+}
+
+enum JudgeStatus {
+  INVITED   @map("invited")
+  ACCEPTED  @map("accepted")
+  DECLINED  @map("declined")
+  ACTIVE    @map("active")
+  COMPLETED @map("completed")
+  REMOVED   @map("removed")
+}
+
+enum PaymentStatus {
+  PENDING    @map("pending")
+  PROCESSING @map("processing")
+  PAID       @map("paid")
+  FAILED     @map("failed")
+}
+
+enum NFTMintingStatus {
+  NOT_ELIGIBLE @map("not_eligible")
+  PENDING_MINT @map("pending_mint")
+  MINTING      @map("minting")
+  MINTED       @map("minted")
+  FAILED       @map("failed")
+}
+
+enum PrizeStatus {
+  PENDING     @map("pending")
+  PROCESSING  @map("processing")
+  DISTRIBUTED @map("distributed")
+  FAILED      @map("failed")
+}
+
+enum NotificationType {
+  CHALLENGE_CREATED      @map("challenge_created")
+  REGISTRATION_CONFIRMED @map("registration_confirmed")
+  PAYMENT_REMINDER       @map("payment_reminder")
+  SUBMISSION_REMINDER    @map("submission_reminder")
+  ROUND_STARTED          @map("round_started")
+  ROUND_BREAK            @map("round_break")
+  EVALUATION_COMPLETE    @map("evaluation_complete")
+  RESULTS_ANNOUNCED      @map("results_announced")
+  NFT_MINTED             @map("nft_minted")
+  PRIZE_DISTRIBUTED      @map("prize_distributed")
+}
+
+enum NotificationPriority {
+  LOW    @map("low")
+  MEDIUM @map("medium")
+  HIGH   @map("high")
+  URGENT @map("urgent")
+}
+
+enum NotificationStatus {
+  PENDING   @map("pending")
+  SENT      @map("sent")
+  DELIVERED @map("delivered")
+  READ      @map("read")
+  FAILED    @map("failed")
+}
+
+enum AdminActionSeverity {
+  LOW      @map("low")
+  MEDIUM   @map("medium")
+  HIGH     @map("high")
+  CRITICAL @map("critical")
+}
+
+enum AdminReviewStatus {
+  PENDING   @map("pending")
+  APPROVED  @map("approved")
+  REJECTED  @map("rejected")
+  ESCALATED @map("escalated")
+}
+
+enum SettingDataType {
+  STRING  @map("string")
+  INTEGER @map("integer")
+  DECIMAL @map("decimal")
+  BOOLEAN @map("boolean")
+  JSON    @map("json")
+  URL     @map("url")
+  EMAIL   @map("email")
+}
+
+enum ReactionType {
+  LIKE  @map("like")
+  LOVE  @map("love")
+  WOW   @map("wow")
+  LAUGH @map("laugh")
+  ANGRY @map("angry")
+}
+
+enum CommentModerationStatus {
+  PENDING  @map("pending")
+  APPROVED @map("approved")
+  REJECTED @map("rejected")
+  HIDDEN   @map("hidden")
+}

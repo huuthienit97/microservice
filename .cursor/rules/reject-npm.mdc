@@ -1,0 +1,70 @@
+---
+description: Không sử dụng npm run dev, npm run build, npm run start khi chạy agent - các services đang được quản lý thủ công
+alwaysApply: true
+---
+
+## 🚫 NPM Scripts Restriction Rule
+
+### **Nguyên tắc cấm sử dụng:**
+**KHÔNG BAO GIỜ** sử dụng các lệnh npm sau khi chạy AI Agent:
+- `npm run dev`
+- `npm run build`
+- `npm run start`
+
+### **Lý do:**
+1. **Service Management Thủ công**: Tất cả microservices đang được khởi động và quản lý thủ công bởi developer
+2. **Port Conflicts**: Các services đã chạy trên các port định sẵn (7001-7010)
+3. **Resource Management**: Tránh duplicate processes và conflict resources
+4. **Development Workflow**: Developer tự control lifecycle của từng service
+
+### **Các Services đang chạy:**
+```
+Auth Service    - Port 7001 (auth-services DB)
+User Service    - Port 7002 (usersdb DB)
+Storage Service - Port 7003 (storagedb DB)
+Blog Service    - Port 7004 (blogdb DB)
+NextJS Client   - Port 3001 (localhost:3001)
+```
+
+### **Cách đúng để test/debug:**
+
+#### ✅ **Đối với AI Agent:**
+```typescript
+// ❌ SAI - Không được dùng
+npm run dev    // Conflict với services đang chạy
+npm run build  // Không cần thiết khi test
+npm run start  // Services đã chạy rồi
+
+// ✅ ĐÚNG - Sử dụng MCP tools
+mcp_browser-tools_getConsoleLogs()      // Debug frontend
+mcp_browser-tools_getNetworkErrors()    // Check network issues
+mcp_neon_run_sql()                     // Test database queries
+```
+
+#### ✅ **Đối với Developer:**
+```bash
+# Khởi động services thủ công
+npm run dev:auth     # Auth Service (Port 7001)
+npm run dev:user     # User Service (Port 7002)
+npm run dev:storage  # Storage Service (Port 7003)
+npm run dev:client   # NextJS Client (Port 3001)
+```
+
+### **Exceptions:**
+**Chỉ được phép dùng npm scripts khi:**
+- Developer explicitly yêu cầu trong conversation
+- Cần khởi động service mới chưa có trong hệ thống
+- Troubleshooting khi tất cả services đều stop
+- Development setup từ đầu (fresh clone)
+
+### **Consequences khi vi phạm:**
+- Port conflicts gây service crashes
+- Resource waste (duplicate processes)
+- Development environment instability
+- Thời gian debug lãng phí
+
+### **Best Practices:**
+1. **Luôn check status services** trước khi request AI action
+2. **Sử dụng MCP tools** để test và debug
+3. **Communicate clearly** khi cần khởi động services mới
+4. **Document exceptions** trong conversation khi cần thiết

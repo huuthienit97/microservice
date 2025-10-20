@@ -1,0 +1,244 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/client"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Organization {
+  id              String         @id @default(cuid())
+  name            String
+  slug            String         @unique
+  description     String?
+  logo            String?
+  settings        Json           @default("{}")
+  subscription    String         @default("free")
+  isActive        Boolean        @default(true)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  deletedAt       DateTime?
+  address         String?
+  annualRevenue   Decimal?
+  businessHours   Json           @default("{}")
+  businessType    String?
+  city            String?
+  country         String?
+  customFields    Json           @default("{}")
+  email           String?
+  employeeCount   Int?
+  establishedYear Int?
+  industry        String?
+  maxProjects     Int            @default(50)
+  maxTeams        Int            @default(10)
+  maxUsers        Int            @default(100)
+  parentOrgId     String?
+  phoneNumber     String?
+  postalCode      String?
+  sizeCategory    String?
+  state           String?
+  subsidiaries    String[]
+  taxId           String?
+  timezone        String?        @default("UTC")
+  website         String?
+  parentOrg       Organization?  @relation("OrganizationHierarchy", fields: [parentOrgId], references: [id])
+  childOrgs       Organization[] @relation("OrganizationHierarchy")
+  roles           Role[]
+  teams           Team[]
+  userProfiles    UserProfile[]
+  userRoles       UserRole[]
+  requests        OrganizationRequest[] // Modification requests for this organization
+
+  @@map("organizations")
+}
+
+model Team {
+  id             String       @id @default(cuid())
+  name           String
+  description    String?
+  organizationId String
+  parentTeamId   String?
+  level          Int          @default(0)
+  isActive       Boolean      @default(true)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  deletedAt      DateTime?
+  teamMembers    TeamMember[]
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  parentTeam     Team?        @relation("TeamHierarchy", fields: [parentTeamId], references: [id])
+  childTeams     Team[]       @relation("TeamHierarchy")
+  userRoles      UserRole[]
+
+  @@unique([name, organizationId])
+  @@map("teams")
+}
+
+model TeamMember {
+  id          String      @id @default(cuid())
+  teamId      String
+  userId      String
+  role        String      @default("member")
+  joinedAt    DateTime    @default(now())
+  leftAt      DateTime?
+  isActive    Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  team        Team        @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  userProfile UserProfile @relation(fields: [userId], references: [userId])
+
+  @@unique([teamId, userId])
+  @@map("team_members")
+}
+
+model UserProfile {
+  id                String                @id @default(cuid())
+  userId            String                @unique
+  firstName         String?
+  lastName          String?
+  displayName       String?
+  bio               String?
+  phone             String?
+  address           String?
+  city              String?
+  country           String?
+  timezone          String?
+  language          String                @default("en")
+  preferences       Json                  @default("{}")
+  organizationId    String?
+  avatarUrl         String?
+  metadata          Json                  @default("{}")
+  createdAt         DateTime              @default(now())
+  updatedAt         DateTime              @updatedAt
+  deletedAt         DateTime?
+  dateOfBirth       DateTime?
+  submittedRequests OrganizationRequest[] @relation("RequestSubmitter")
+  reviewedRequests  OrganizationRequest[] @relation("RequestReviewer")
+  teamMembers       TeamMember[]
+  permissionCache   UserPermissionCache[]
+  organization      Organization?         @relation(fields: [organizationId], references: [id])
+  assignedRoles     UserRole[]            @relation("AssignedBy")
+  userRoles         UserRole[]
+
+  @@index([userId])
+  @@index([organizationId])
+  @@map("user_profiles")
+}
+
+model Role {
+  id              String           @id @default(cuid())
+  name            String
+  description     String?
+  level           Int
+  organizationId  String?
+  isSystem        Boolean          @default(false)
+  isCustom        Boolean          @default(false)
+  isActive        Boolean          @default(true)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  deletedAt       DateTime?
+  rolePermissions RolePermission[]
+  organization    Organization?    @relation(fields: [organizationId], references: [id])
+  userRoles       UserRole[]
+
+  @@unique([name, organizationId])
+  @@index([organizationId])
+  @@index([level])
+  @@index([isSystem])
+  @@map("roles")
+}
+
+model Permission {
+  id              String           @id @default(cuid())
+  name            String           @unique
+  resource        String
+  action          String
+  conditions      Json?            @default("[]")
+  category        String
+  description     String?
+  isActive        Boolean          @default(true)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  rolePermissions RolePermission[]
+
+  @@unique([resource, action])
+  @@map("permissions")
+}
+
+model RolePermission {
+  id           String     @id @default(cuid())
+  roleId       String
+  permissionId String
+  conditions   Json?      @default("{}")
+  isActive     Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model UserRole {
+  id             String        @id @default(cuid())
+  userId         String
+  roleId         String
+  organizationId String?
+  teamId         String?
+  assignedBy     String?
+  expiresAt      DateTime?
+  isActive       Boolean       @default(true)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  assignedByUser UserProfile?  @relation("AssignedBy", fields: [assignedBy], references: [userId])
+  organization   Organization? @relation(fields: [organizationId], references: [id])
+  role           Role          @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  team           Team?         @relation(fields: [teamId], references: [id])
+  userProfile    UserProfile   @relation(fields: [userId], references: [userId], onDelete: Cascade)
+
+  @@unique([userId, roleId, organizationId, teamId])
+  @@unique([userId, roleId, organizationId])
+  @@map("user_roles")
+}
+
+model UserPermissionCache {
+  id             String      @id @default(cuid())
+  userId         String
+  organizationId String?
+  teamId         String?
+  permissions    Json
+  roleLevel      Int
+  lastUpdated    DateTime    @default(now())
+  expiresAt      DateTime
+  userProfile    UserProfile @relation(fields: [userId], references: [userId], onDelete: Cascade)
+
+  @@unique([userId, organizationId, teamId])
+  @@map("user_permission_cache")
+}
+
+model OrganizationRequest {
+  id                    String        @id @default(cuid())
+  requesterId           String
+  organizationId        String?       // For modification requests
+  organizationData      Json
+  businessType          String
+  requestType           String        @default("new") // "new" | "modify"
+  status                String        @default("pending")
+  reviewerId            String?
+  reviewNotes           String?
+  reviewedAt            DateTime?
+  documents             String[]
+  verificationData      Json          @default("{}")
+  businessJustification String
+  expectedUsers         Int
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+  requester             UserProfile   @relation("RequestSubmitter", fields: [requesterId], references: [userId])
+  reviewer              UserProfile?  @relation("RequestReviewer", fields: [reviewerId], references: [userId])
+  organization          Organization? @relation(fields: [organizationId], references: [id])
+
+  @@map("organization_requests")
+}

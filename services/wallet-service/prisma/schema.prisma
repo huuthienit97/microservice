@@ -1,0 +1,282 @@
+// Wallet Service Database Schema
+// Port: 7015 | Database: walletdb
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/client"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// Core wallet management
+model Wallet {
+  id               String   @id @default(cuid())
+  userId           String   @map("user_id")
+  organizationId   String?  @map("organization_id")
+  walletType       String   @map("wallet_type") @db.VarChar(20) // 'personal', 'organization', 'system'
+  currency         String   @default("USD") @db.VarChar(10)
+  balance          Decimal  @default(0.0000) @db.Decimal(15, 4)
+  availableBalance Decimal  @default(0.0000) @map("available_balance") @db.Decimal(15, 4)
+  pendingBalance   Decimal  @default(0.0000) @map("pending_balance") @db.Decimal(15, 4)
+  isActive         Boolean  @default(true) @map("is_active")
+  isDefault        Boolean  @default(false) @map("is_default")
+  metadata         Json     @default("{}")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  transactions        WalletTransaction[] @relation("WalletTransactions")
+  relatedTransactions WalletTransaction[] @relation("RelatedWalletTransactions")
+  addresses           WalletAddress[]
+  ppointConversions   PPointConversion[]
+  nftTransactions     NFTTransaction[]
+  reservations        TransactionReservation[]
+
+  // Indexes
+  @@index([userId], map: "idx_wallets_user_id")
+  @@index([organizationId], map: "idx_wallets_org_id")
+  @@index([currency], map: "idx_wallets_currency")
+  @@index([isActive], map: "idx_wallets_active")
+  @@unique([userId, currency, isDefault], map: "uk_user_currency_default")
+  @@map("wallets")
+}
+
+// Comprehensive transaction logging
+model WalletTransaction {
+  id              String    @id @default(cuid())
+  walletId        String    @map("wallet_id")
+  relatedWalletId String?   @map("related_wallet_id")
+  transactionType String    @map("transaction_type") @db.VarChar(20)
+  amount          Decimal   @db.Decimal(15, 4)
+  balanceBefore   Decimal   @map("balance_before") @db.Decimal(15, 4)
+  balanceAfter    Decimal   @map("balance_after") @db.Decimal(15, 4)
+  currency        String    @db.VarChar(10)
+  status          String    @default("pending") @db.VarChar(20)
+  sourceType      String    @map("source_type") @db.VarChar(30)
+  sourceId        String?   @map("source_id") @db.VarChar(50)
+  description     String?   @db.Text
+  metadata        Json?     @default("{}")
+  processedBy     String?   @map("processed_by")
+  processedAt     DateTime? @map("processed_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  // Relations
+  wallet        Wallet  @relation("WalletTransactions", fields: [walletId], references: [id], onDelete: Cascade)
+  relatedWallet Wallet? @relation("RelatedWalletTransactions", fields: [relatedWalletId], references: [id])
+
+  // Relations to other tables
+  ppointConversions PPointConversion[]
+  nftTransactions   NFTTransaction[]
+
+  // Indexes
+  @@index([walletId], map: "idx_transactions_wallet")
+  @@index([transactionType], map: "idx_transactions_type")
+  @@index([status], map: "idx_transactions_status")
+  @@index([createdAt], map: "idx_transactions_date")
+  @@index([sourceType, sourceId], map: "idx_transactions_source")
+  @@map("wallet_transactions")
+}
+
+// Encrypted payment method storage
+model PaymentMethod {
+  id            String    @id @default(cuid())
+  userId        String    @map("user_id")
+  methodType    String    @map("method_type") @db.VarChar(20)
+  provider      String    @db.VarChar(30)
+  encryptedData Json      @map("encrypted_data") // AES-256 encrypted payment details
+  isActive      Boolean   @default(true) @map("is_active")
+  isDefault     Boolean   @default(false) @map("is_default")
+  expiresAt     DateTime? @map("expires_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  // Indexes
+  @@index([userId], map: "idx_payment_methods_user")
+  @@index([methodType], map: "idx_payment_methods_type")
+  @@index([provider], map: "idx_payment_methods_provider")
+  @@unique([userId, methodType, isDefault], map: "uk_user_default_type")
+  @@map("payment_methods")
+}
+
+// Currency conversion rates
+model ExchangeRate {
+  id            String    @id @default(cuid())
+  fromCurrency  String    @map("from_currency") @db.VarChar(10)
+  toCurrency    String    @map("to_currency") @db.VarChar(10)
+  rate          Decimal   @db.Decimal(12, 6)
+  provider      String    @default("SYSTEM") @db.VarChar(30)
+  effectiveFrom DateTime  @map("effective_from")
+  effectiveTo   DateTime? @map("effective_to")
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  // Indexes
+  @@index([fromCurrency, toCurrency], map: "idx_rates_currencies")
+  @@index([effectiveFrom, effectiveTo], map: "idx_rates_effective")
+  @@unique([fromCurrency, toCurrency, effectiveFrom], map: "uk_rate_period")
+  @@map("exchange_rates")
+}
+
+// User transaction limits
+model TransactionLimit {
+  id                  String    @id @default(cuid())
+  userId              String    @map("user_id")
+  limitType           String    @map("limit_type") @db.VarChar(20)
+  dailyLimit          Decimal   @default(1000.0000) @map("daily_limit") @db.Decimal(15, 4)
+  monthlyLimit        Decimal   @default(30000.0000) @map("monthly_limit") @db.Decimal(15, 4)
+  perTransactionLimit Decimal   @default(5000.0000) @map("per_transaction_limit") @db.Decimal(15, 4)
+  currency            String    @default("USD") @db.VarChar(10)
+  effectiveFrom       DateTime  @default(now()) @map("effective_from")
+  effectiveTo         DateTime? @map("effective_to")
+  createdAt           DateTime  @default(now()) @map("created_at")
+
+  // Indexes
+  @@index([userId], map: "idx_limits_user")
+  @@index([limitType], map: "idx_limits_type")
+  @@index([effectiveFrom, effectiveTo], map: "idx_limits_effective")
+  @@unique([userId, limitType, effectiveFrom], map: "uk_user_limit_type")
+  @@map("transaction_limits")
+}
+
+// Cryptocurrency wallet addresses
+model WalletAddress {
+  id          String   @id @default(cuid())
+  walletId    String   @map("wallet_id")
+  addressType String   @map("address_type") @db.VarChar(20)
+  address     String   @db.VarChar(100)
+  network     String   @db.VarChar(20)
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  // Relations
+  wallet Wallet @relation(fields: [walletId], references: [id], onDelete: Cascade)
+
+  // Indexes
+  @@index([walletId], map: "idx_addresses_wallet")
+  @@index([addressType], map: "idx_addresses_type")
+  @@unique([address, network], map: "uk_address_network")
+  @@map("wallet_addresses")
+}
+
+// Security audit trail
+model WalletAuditLog {
+  id           String   @id @default(cuid())
+  userId       String   @map("user_id")
+  action       String   @db.VarChar(50)
+  resourceType String   @map("resource_type") @db.VarChar(30)
+  resourceId   String   @map("resource_id")
+  oldValues    Json?    @map("old_values")
+  newValues    Json?    @map("new_values")
+  ipAddress    String?  @map("ip_address") @db.Inet
+  userAgent    String?  @map("user_agent") @db.Text
+  performedBy  String?  @map("performed_by")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  // Indexes
+  @@index([userId], map: "idx_audit_user")
+  @@index([action], map: "idx_audit_action")
+  @@index([resourceType, resourceId], map: "idx_audit_resource")
+  @@index([createdAt], map: "idx_audit_date")
+  @@map("wallet_audit_logs")
+}
+
+// Fraud detection
+model FraudDetectionLog {
+  id            String    @id @default(cuid())
+  userId        String    @map("user_id")
+  transactionId String?   @map("transaction_id")
+  riskScore     Decimal   @map("risk_score") @db.Decimal(5, 2)
+  riskFactors   Json      @map("risk_factors")
+  actionTaken   String    @map("action_taken") @db.VarChar(20)
+  status        String    @default("pending") @db.VarChar(20)
+  reviewedBy    String?   @map("reviewed_by")
+  reviewedAt    DateTime? @map("reviewed_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  // Indexes
+  @@index([userId], map: "idx_fraud_user")
+  @@index([riskScore], map: "idx_fraud_score")
+  @@index([status], map: "idx_fraud_status")
+  @@index([transactionId], map: "idx_fraud_transaction")
+  @@map("fraud_detection_logs")
+}
+
+// PPoint Service integration
+model PPointConversion {
+  id            String          @id @default(cuid())
+  userId        String          @map("user_id")
+  walletId      String          @map("wallet_id")
+  transactionId String          @map("transaction_id")
+  pointsAmount  BigInt          @map("points_amount")
+  walletAmount  Decimal         @map("wallet_amount") @db.Decimal(15, 4)
+  exchangeRate  Decimal         @map("exchange_rate") @db.Decimal(8, 4)
+  conversionType String         @map("conversion_type") @db.VarChar(20)
+  status        String          @default("pending") @db.VarChar(20)
+  processedAt   DateTime?       @map("processed_at")
+  createdAt     DateTime        @default(now()) @map("created_at")
+
+  // Relations
+  wallet      Wallet            @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  transaction WalletTransaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+
+  // Indexes
+  @@index([userId], map: "idx_conversions_user")
+  @@index([walletId], map: "idx_conversions_wallet")
+  @@index([transactionId], map: "idx_conversions_transaction")
+  @@map("ppoint_conversions")
+}
+
+// NFT Service integration
+model NFTTransaction {
+  id                  String            @id @default(cuid())
+  userId              String            @map("user_id")
+  walletId            String            @map("wallet_id")
+  transactionId       String            @map("transaction_id")
+  nftId               String            @map("nft_id")
+  nftContractAddress  String?           @map("nft_contract_address") @db.VarChar(42)
+  nftTokenId          BigInt?           @map("nft_token_id")
+  purchasePrice       Decimal           @map("purchase_price") @db.Decimal(15, 4)
+  currency            String            @db.VarChar(10)
+  sellerId            String?           @map("seller_id")
+  marketplaceFee      Decimal           @default(0.0000) @map("marketplace_fee") @db.Decimal(15, 4)
+  creatorRoyalty      Decimal           @default(0.0000) @map("creator_royalty") @db.Decimal(15, 4)
+  status              String            @default("pending") @db.VarChar(20)
+  blockchainTxHash    String?           @map("blockchain_tx_hash") @db.VarChar(66)
+  createdAt           DateTime          @default(now()) @map("created_at")
+
+  // Relations
+  wallet      Wallet            @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  transaction WalletTransaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+
+  // Indexes
+  @@index([userId], map: "idx_nft_tx_user")
+  @@index([walletId], map: "idx_nft_tx_wallet")
+  @@index([nftId], map: "idx_nft_tx_nft")
+  @@index([status], map: "idx_nft_tx_status")
+  @@map("nft_transactions")
+}
+
+// Transaction reservation system (for escrow)
+model TransactionReservation {
+  id        String    @id @default(cuid())
+  walletId  String    @map("wallet_id")
+  amount    Decimal   @db.Decimal(15, 4)
+  currency  String    @db.VarChar(10)
+  reason    String    @db.Text
+  status    String    @default("active") @db.VarChar(20)
+  expiresAt DateTime  @map("expires_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  releasedAt DateTime? @map("released_at")
+
+  // Relations
+  wallet Wallet @relation(fields: [walletId], references: [id], onDelete: Cascade)
+
+  // Indexes
+  @@index([walletId], map: "idx_reservations_wallet")
+  @@index([status], map: "idx_reservations_status")
+  @@index([expiresAt], map: "idx_reservations_expires")
+  @@map("transaction_reservations")
+}

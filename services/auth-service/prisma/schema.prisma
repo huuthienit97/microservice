@@ -1,0 +1,158 @@
+generator client {
+  provider      = "prisma-client-js"
+  output        = "./generated/client"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ============================================================================
+// AUTH SERVICE MODELS - Core Authentication & Session Management
+// ============================================================================
+
+// Organization Master Data (Replicated from User Service)
+model Organization {
+  id           String     @id @default(cuid())
+  name         String
+  slug         String     @unique
+  description  String?
+  logo         String?
+  settings     Json       @default("{}")
+  subscription String     @default("free")
+  isActive     Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  deletedAt    DateTime?
+  
+  // Auth Service Relations
+  users        User[]
+  userSessions UserSession[]
+  auditLogs    AuditLog[]
+
+  @@map("organizations")
+}
+
+model User {
+  id                 String              @id @default(cuid())
+  email              String              @unique
+  username           String              @unique
+  firstName          String
+  lastName           String
+  password           String?             // Optional for OAuth users
+  avatar             String?
+  isActive           Boolean             @default(true)
+  isVerified         Boolean             @default(false)
+  emailVerifiedAt    DateTime?
+  lastLoginAt        DateTime?
+  organizationId     String?
+  // OAuth fields
+  googleId           String?             @unique
+  authProvider       String              @default("local") // local, google, facebook, etc.
+  isOAuthUser        Boolean             @default(false)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  deletedAt          DateTime?
+  
+  // Auth Service Relations
+  organization       Organization?       @relation(fields: [organizationId], references: [id])
+  auditLogs          AuditLog[]
+  emailVerifications EmailVerification[]
+  passwordResets     PasswordReset[]
+  refreshTokens      RefreshToken[]
+  userSessions       UserSession[]
+
+  @@index([email])
+  @@index([username])
+  @@index([organizationId])
+  @@index([isActive])
+  @@index([googleId])
+  @@index([authProvider])
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  expiresAt DateTime
+  isRevoked Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("refresh_tokens")
+}
+
+model PasswordReset {
+  id        String   @id @default(cuid())
+  email     String
+  token     String   @unique
+  expiresAt DateTime
+  isUsed    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [email], references: [email], onDelete: Cascade)
+
+  @@map("password_resets")
+}
+
+model EmailVerification {
+  id        String   @id @default(cuid())
+  email     String
+  token     String   @unique
+  expiresAt DateTime
+  isUsed    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [email], references: [email], onDelete: Cascade)
+
+  @@map("email_verifications")
+}
+
+model UserSession {
+  id             String   @id @default(cuid())
+  sessionId      String   @unique
+  userId         String
+  organizationId String?
+  data           Json
+  expiresAt      DateTime
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization   Organization? @relation(fields: [organizationId], references: [id])
+
+  @@map("user_sessions")
+}
+
+model AuditLog {
+  id             String   @id @default(cuid())
+  userId         String?
+  action         String
+  resource       String
+  resourceId     String?
+  organizationId String?
+  details        Json?
+  ipAddress      String?
+  userAgent      String?
+  createdAt      DateTime @default(now())
+  user           User?         @relation(fields: [userId], references: [id])
+  organization   Organization? @relation(fields: [organizationId], references: [id])
+
+  @@map("audit_logs")
+}
+
+model SystemLog {
+  id            String   @id @default(cuid())
+  level         String
+  message       String
+  service       String   @default("auth-service")
+  correlationId String?
+  metadata      Json?
+  createdAt     DateTime @default(now())
+
+  @@map("system_logs")
+}

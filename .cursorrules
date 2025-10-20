@@ -1,0 +1,22 @@
+# Cursor Rules for MCP Project
+
+# Allow AI to read environment files for this project
+# These files contain configuration, not sensitive production data
+allow_patterns:
+  - "**/.env"
+  - "**/.env.*"
+  - "**/config/**"
+
+# Project-specific rules
+project_context: |
+  This is a development project where .env files contain:
+  - Database connection strings (development/staging)
+  - Port configurations
+  - Feature flags
+  - Non-sensitive configuration values
+  
+  AI assistance is needed for:
+  - Environment configuration
+  - Database setup
+  - Development workflow
+  - Troubleshooting configuration issues 

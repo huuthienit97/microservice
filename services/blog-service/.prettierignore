@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# Database
+prisma/generated/
+prisma/migrations/
+
+# Logs
+*.log
+
+# Cache
+.cache/
+
+# Uploads
+uploads/
+storage/
+
+# Environment files
+.env
+.env.*
+
+# Lock files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# IDE
+.vscode/
+.idea/

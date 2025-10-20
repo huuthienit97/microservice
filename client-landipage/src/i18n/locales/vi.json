@@ -1,0 +1,438 @@
+{
+  "common": {
+    "loading": "Đang tải...",
+    "error": "Lỗi",
+    "success": "Thành công",
+    "cancel": "Hủy",
+    "save": "Lưu",
+    "delete": "Xóa",
+    "edit": "Chỉnh sửa",
+    "view": "Xem",
+    "back": "Quay lại",
+    "next": "Tiếp theo",
+    "previous": "Trước đó",
+    "close": "Đóng",
+    "open": "Mở",
+    "yes": "Có",
+    "no": "Không",
+    "ok": "OK",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "sort": "Sắp xếp",
+    "export": "Xuất",
+    "import": "Nhập",
+    "download": "Tải xuống",
+    "upload": "Tải lên",
+    "share": "Chia sẻ",
+    "copy": "Sao chép",
+    "paste": "Dán",
+    "select": "Chọn",
+    "all": "Tất cả",
+    "none": "Không có",
+    "more": "Thêm",
+    "less": "Ít hơn"
+  },
+  "navigation": {
+    "home": "Trang chủ",
+    "services": "Dịch vụ",
+    "technology": "Công nghệ",
+    "portfolio": "Portfolio",
+    "about": "Về chúng tôi",
+    "partners": "Đối tác",
+    "contact": "Liên hệ",
+    "login": "Đăng nhập",
+    "signUp": "Đăng ký",
+    "getStarted": "Bắt đầu ngay",
+    "exploreAIStudio": "Khám phá AI Studio",
+    "watchDemoNFT": "Xem demo NFT",
+    "scheduleConsultation": "Đặt lịch tư vấn"
+  },
+  "hero": {
+    "badge": "Nền Tảng AI Đột Phá cho Truyền Thông & NFT",
+    "title": {
+      "line1": "Khơi nguồn",
+      "line2": "sáng tạo",
+      "line3": "với AI & Blockchain"
+    },
+    "subtitle": {
+      "line1": "Nâng tầm trải nghiệm – Dẫn lối chuyển đổi số",
+      "line2": "Ứng dụng AI và Blockchain cung cấp giải pháp toàn diện cho sản xuất nội dung truyền thông số, NFT và bảo vệ bản quyền"
+    },
+    "stats": {
+      "costSavings": "70% Tiết kiệm chi phí",
+      "services": "5+ Dịch vụ AI",
+      "copyright": "100% Bảo vệ bản quyền"
+    },
+    "socialProof": "Được tin tưởng bởi nghệ sĩ, doanh nghiệp và nhà sáng tạo toàn cầu",
+    "cta": {
+      "primary": "Khám phá AI Studio",
+      "secondary": "Xem demo NFT"
+    }
+  },
+  "features": {
+    "badge": "Hệ Sinh Thái Dịch Vụ Toàn Diện",
+    "title": {
+      "line1": "Dịch vụ",
+      "line2": "cốt lõi"
+    },
+    "subtitle": "Khám phá hệ sinh thái AI và Blockchain toàn diện cho sản xuất nội dung truyền thông, giải trí và NFT với công nghệ tiên tiến nhất",
+    "categories": [
+      "AI Production",
+      "Blockchain NFT",
+      "Content Creation",
+      "Media Platform"
+    ],
+    "services": [
+      {
+        "title": "Sản Xuất Video Quảng Cáo AI",
+        "description": "Tự động hóa quy trình sản xuất, tiết kiệm 70% chi phí và thời gian. Giải pháp tối ưu cho doanh nghiệp SME muốn tăng tốc chiến dịch quảng bá hiệu quả."
+      },
+      {
+        "title": "Podcast Thương Hiệu",
+        "description": "Sử dụng AI để sản xuất và tối ưu nội dung podcast, giúp doanh nghiệp truyền tải thông điệp chuyên nghiệp và kết nối sâu sắc với khách hàng."
+      },
+      {
+        "title": "Nội Dung Thiếu Nhi",
+        "description": "Tạo phim và âm nhạc thiếu nhi an toàn, hấp dẫn, phù hợp với YouTube Kids và OTT, đáp ứng nhu cầu phát triển nội dung cho thế hệ tương lai."
+      },
+      {
+        "title": "MV & Đào Tạo Nghệ Sĩ",
+        "description": "Hỗ trợ sản xuất MV chuyên nghiệp và đào tạo nghệ sĩ mới với công nghệ AI hiện đại, thúc đẩy sự phát triển tài năng âm nhạc độc đáo."
+      },
+      {
+        "title": "Nội Dung NFT",
+        "description": "Tạo và phân phối sản phẩm kỹ thuật số dạng NFT (video, nhạc, hình ảnh nghệ sĩ), ứng dụng blockchain để bảo vệ quyền sở hữu và đảm bảo minh bạch."
+      },
+      {
+        "title": "NFT Studio & Marketplace",
+        "description": "Phát triển công cụ sáng tạo và nền tảng giao dịch NFT tích hợp blockchain, giúp nghệ sĩ dễ dàng tạo, quản lý và thương mại hóa tài sản kỹ thuật số."
+      },
+      {
+        "title": "Bảo Vệ Bản Quyền Blockchain",
+        "description": "Ứng dụng blockchain để ghi nhận và xác thực quyền sở hữu trí tuệ, ngăn chặn sao chép trái phép, tạo môi trường minh bạch cho sáng tạo nội dung số."
+      },
+      {
+        "title": "Tự Động Hóa Sản Xuất AI",
+        "description": "Tích hợp machine learning và NLP để tự động hóa toàn bộ quy trình từ ý tưởng đến sản phẩm hoàn chỉnh, đảm bảo chất lượng cao với chi phí tối ưu."
+      },
+      {
+        "title": "Hỗ Trợ Đa Nền Tảng",
+        "description": "Phát hành nội dung trên YouTube, TikTok, OTT và nhiều nền tảng kỹ thuật số khác, giúp mở rộng phạm vi tiếp cận và nâng cao trải nghiệm người dùng."
+      },
+      {
+        "title": "Cộng Đồng Nghệ Sĩ",
+        "description": "Xây dựng mạng lưới sáng tạo và kinh doanh nội dung đa dạng, kết nối nghệ sĩ, doanh nghiệp và nhà đầu tư trong hệ sinh thái giải trí số."
+      },
+      {
+        "title": "Analytics & Insights",
+        "description": "Phân tích hiệu suất nội dung, tracking xu hướng thị trường NFT và báo cáo doanh thu chi tiết giúp tối ưu hóa chiến lược sáng tạo và kinh doanh."
+      },
+      {
+        "title": "Bảo Mật Enterprise",
+        "description": "Hệ thống bảo mật nhiều lớp với mã hóa blockchain, xác thực đa yếu tố và tuân thủ các tiêu chuẩn bảo mật dữ liệu quốc tế."
+      }
+    ],
+    "statistics": {
+      "services": "12+ Dịch vụ AI",
+      "costSavings": "70% Tiết kiệm chi phí",
+      "support": "24/7 Hỗ trợ kỹ thuật",
+      "security": "100% Bảo mật"
+    },
+    "cta": {
+      "title": "Sẵn sàng chuyển đổi quy trình sản xuất của bạn?",
+      "subtitle": "Tham gia cùng hàng nghìn doanh nghiệp và nghệ sĩ đang sử dụng NEXTVISION AI",
+      "primary": "Khám phá AI Studio ngay",
+      "secondary": "Đặt lịch tư vấn"
+    },
+    "mobileHint": "Vuốt để xem thêm dịch vụ"
+  },
+  "footer": {
+    "brand": {
+      "name": "NEXTVISION AI",
+      "description": "Nền tảng AI và Blockchain tiên tiến cho truyền thông, giải trí và NFT. Khơi nguồn sáng tạo – Nâng tầm trải nghiệm – Dẫn lối chuyển đổi số."
+    },
+    "contact": {
+      "email": "contact@nextvisions.ai",
+      "phone": "+1 678-480-6666",
+      "address": "1550 Beaver Ruin Rd #300, Norcross, GA 30093, USA"
+    },
+    "sections": {
+      "product": {
+        "title": "Sản phẩm",
+        "links": [
+          "Dịch vụ AI",
+          "Công nghệ",
+          "Portfolio",
+          "API Documentation"
+        ]
+      },
+      "company": {
+        "title": "Công ty",
+        "links": [
+          "Về NEXTVISION AI",
+          "Đối tác",
+          "Tuyển dụng",
+          "Blog"
+        ]
+      },
+      "support": {
+        "title": "Hỗ trợ",
+        "links": [
+          "Trung tâm hỗ trợ",
+          "Liên hệ",
+          "Cộng đồng nghệ sĩ",
+          "Hướng dẫn"
+        ]
+      },
+      "legal": {
+        "title": "Pháp lý",
+        "links": [
+          "Chính sách bảo mật",
+          "Điều khoản sử dụng",
+          "Bản quyền NFT",
+          "GDPR Compliance"
+        ]
+      }
+    },
+    "social": {
+      "facebook": "Facebook",
+      "twitter": "Twitter",
+      "linkedin": "LinkedIn",
+      "github": "GitHub"
+    },
+    "copyright": "© {{year}} NEXTVISION AI. Tất cả quyền được bảo lưu."
+  },
+  "language": {
+    "switcher": "Ngôn ngữ",
+    "english": "English",
+    "vietnamese": "Tiếng Việt",
+    "current": "Ngôn ngữ hiện tại"
+  },
+  "technology": {
+    "badge": "Công nghệ đột phá",
+    "title": {
+      "line1": "Công nghệ",
+      "line2": "đột phá"
+    },
+    "subtitle": "Ứng dụng trí tuệ nhân tạo và blockchain tiên tiến để cách mạng hóa sản xuất nội dung số và bảo vệ bản quyền",
+    "stats": {
+      "aiContentMarket": "$247.41B Thị trường nội dung AI 2029",
+      "aiContentMarketSublabel": "CAGR 41.90%",
+      "nftMarket": "$820.6B Thị trường NFT 2035",
+      "nftMarketSublabel": "CAGR 32.32%",
+      "gamingNfts": "38% Thị phần Gaming NFTs",
+      "gamingNftsSublabel": "Tăng trưởng nhanh nhất",
+      "costReduction": "70% Tiết kiệm chi phí",
+      "costReductionSublabel": "so với phương thức truyền thống"
+    },
+    "services": [
+      {
+        "title": "NFT Studio & Marketplace",
+        "description": "Nền tảng sáng tạo và giao dịch NFT tích hợp blockchain với công cụ thiết kế AI tiên tiến",
+        "features": [
+          "Tạo NFT tự động bằng AI",
+          "Marketplace tích hợp",
+          "Smart contracts an toàn",
+          "Quản lý royalty"
+        ]
+      },
+      {
+        "title": "Bảo Vệ Bản Quyền Blockchain",
+        "description": "Hệ thống xác thực và bảo vệ quyền sở hữu trí tuệ bằng công nghệ blockchain",
+        "features": [
+          "Digital fingerprinting",
+          "Copyright registry",
+          "Anti-piracy detection",
+          "Tuân thủ pháp lý"
+        ]
+      },
+      {
+        "title": "Machine Learning Engine",
+        "description": "AI Engine mạnh mẽ tích hợp deep learning cho sản xuất nội dung tự động",
+        "features": [
+          "Computer vision",
+          "Natural language processing",
+          "Audio synthesis",
+          "Content optimization"
+        ]
+      },
+      {
+        "title": "Computer Vision AI",
+        "description": "Công nghệ thị giác máy tính cho phân tích, chỉnh sửa và tối ưu hóa nội dung visual",
+        "features": [
+          "Video analytics",
+          "Auto-editing",
+          "Quality enhancement",
+          "Content moderation"
+        ]
+      },
+      {
+        "title": "Natural Language Processing",
+        "description": "Xử lý ngôn ngữ tự nhiên cho sản xuất script, lời bài hát và nội dung văn bản chuyên nghiệp",
+        "features": [
+          "Script generation",
+          "Language translation",
+          "Sentiment analysis",
+          "Content personalization"
+        ]
+      },
+      {
+        "title": "Advanced Audio Synthesis",
+        "description": "Tổng hợp giọng nói và âm nhạc AI cho podcast, music video và voice-over chuyên nghiệp",
+        "features": [
+          "Voice cloning",
+          "Music composition",
+          "Audio enhancement",
+          "Multi-language support"
+        ]
+      }
+    ],
+    "mobileHint": "Vuốt để xem công nghệ"
+  },
+  "portfolio": {
+    "badge": "Dự Án Portfolio Tiêu Biểu",
+    "title": {
+      "line1": "Dự án",
+      "line2": "Portfolio"
+    },
+    "subtitle": "Khám phá các dự án đột phá của NEXTVISION AI đang tạo nên cuộc cách mạng trong NFT, streaming và sản xuất nội dung số",
+    "projects": [
+      {
+        "title": "EggyMon",
+        "subtitle": "Cuộc thi NFT toàn cầu",
+        "description": "Sân chơi NFT gaming với giải thưởng khủng 300.000$ thu hút hàng nghìn nghệ sĩ và collector từ khắp thế giới tham gia.",
+        "features": [
+          "Giải thưởng $300,000",
+          "Hàng nghìn tác phẩm NFT",
+          "Community toàn cầu",
+          "Gaming ecosystem"
+        ],
+        "stats": { "value": "$300K", "label": "Giải thưởng" },
+        "status": "Đang diễn ra",
+        "category": "NFT Competition"
+      },
+      {
+        "title": "3D NFT Manufacturing",
+        "subtitle": "Sản xuất in 3D sản phẩm NFT",
+        "description": "Công nghệ in 3D tiên tiến biến các tác phẩm NFT digital thành sản phẩm vật lý chất lượng cao, tạo cầu nối giữa thế giới ảo và thực.",
+        "features": [
+          "In 3D chất lượng cao",
+          "Vật liệu cao cấp",
+          "Định hình theo NFT",
+          "Collectible vật lý"
+        ],
+        "stats": { "value": "10K+", "label": "Sản phẩm" },
+        "status": "Production",
+        "category": "Manufacturing"
+      },
+      {
+        "title": "OTT AI Platform",
+        "subtitle": "Nền tảng streaming thông minh",
+        "description": "Nền tảng OTT được tích hợp AI để cá nhân hóa nội dung, tối ưu trải nghiệm người dùng và tự động hóa quy trình sản xuất video.",
+        "features": [
+          "AI content curation",
+          "Personalized streaming",
+          "Auto video generation",
+          "Multi-platform support"
+        ],
+        "stats": { "value": "1M+", "label": "Người dùng" },
+        "status": "Beta Testing",
+        "category": "Streaming Platform"
+      },
+      {
+        "title": "NFT Studio & Marketplace",
+        "subtitle": "Hệ sinh thái NFT hoàn chỉnh",
+        "description": "Nền tảng tạo, quản lý và giao dịch NFT với công cụ AI Studio tích hợp, giúp nghệ sĩ dễ dàng sáng tạo và thương mại hóa tác phẩm.",
+        "features": [
+          "AI-powered creation tools",
+          "Marketplace tích hợp",
+          "Smart contract automation",
+          "Royalty management"
+        ],
+        "stats": { "value": "50K+", "label": "NFTs" },
+        "status": "Live",
+        "category": "NFT Platform"
+      }
+    ],
+    "stats": {
+      "majorProjects": "4+ Dự án lớn",
+      "prizes": "$300K+ Giải thưởng",
+      "users": "1M+ Người dùng",
+      "nftsCreated": "50K+ NFTs Created"
+    },
+    "mobileHint": "Vuốt để xem dự án"
+  },
+  "about": {
+    "title": {
+      "line1": "Về",
+      "line2": "NEXTVISION AI"
+    },
+    "subtitle": "Đội ngũ chuyên gia hàng đầu trong lĩnh vực AI, Blockchain và truyền thông số",
+    "badge": "Dẫn đầu thị trường",
+    "heading": "Tiên phong trong công nghệ AI và Blockchain cho truyền thông",
+    "description": "NEXTVISION AI tự hào là đơn vị tiên phong ứng dụng AI và Blockchain trong ngành truyền thông và giải trí. Chúng tôi cam kết mang đến các giải pháp sáng tạo, hiệu quả với chi phí hợp lý, giúp khách hàng tối ưu hóa quy trình sản xuất và mở rộng giá trị nội dung số trong kỷ nguyên số hóa.",
+    "achievements": [
+      "Đối tác chiến lược với YouTube, TikTok, và các OTT platforms",
+      "Công nghệ AI và Blockchain được chứng nhận quốc tế",
+      "Đội ngũ lãnh đạo với kinh nghiệm quốc tế sâu rộng",
+      "Hỗ trợ đa nền tảng và đa ngôn ngữ toàn cầu",
+      "Tiết kiệm 70% chi phí sản xuất so với phương thức truyền thống",
+      "Hệ sinh thái NFT và bảo vệ bản quyền hoàn chỉnh"
+    ],
+    "cta": {
+      "primary": "Tìm hiểu thêm",
+      "secondary": "Liên hệ tư vấn"
+    },
+    "stats": {
+      "artists": "1000+ Nghệ sĩ & Doanh nghiệp",
+      "countries": "2+ Quốc gia phục vụ",
+      "savings": "70% Tiết kiệm chi phí",
+      "protection": "100% Bảo vệ bản quyền"
+    },
+    "team": {
+      "title": "Đội Ngũ Lãnh Đạo",
+      "subtitle": "Những chuyên gia hàng đầu với kinh nghiệm quốc tế trong AI, Blockchain và truyền thông",
+      "members": [
+        {
+          "name": "Anthony Long Huynh",
+          "role": "CEO & Founder",
+          "description": "Nhà sáng lập với kinh nghiệm quốc tế sâu sắc trong AI và truyền thông. Chuyên gia về chiến lược phát triển sản phẩm và mở rộng thị trường toàn cầu."
+        },
+        {
+          "name": "Ho Ngoc Hai (Velik)",
+          "role": "CTO",
+          "description": "Chuyên gia Blockchain & AI với hơn 6 năm kinh nghiệm phát triển hệ thống và an ninh mạng. Architect của nền tảng công nghệ NEXTVISION AI."
+        },
+        {
+          "name": "Nguyễn Thanh Tùng (Mark)",
+          "role": "Co-Founder",
+          "description": "Chuyên gia đầu tư tài chính với hơn 10 năm kinh nghiệm chiến lược và phát triển kinh doanh trong lĩnh vực công nghệ và truyền thông."
+        }
+      ]
+    },
+    "mission": {
+      "title": "Sứ mệnh",
+      "description": "Democratize AI và Blockchain technology, làm cho công nghệ tiên tiến trở nên dễ tiếp cận cho nghệ sĩ, doanh nghiệp và nhà sáng tạo, thúc đẩy đổi mới sáng tạo trong kỷ nguyên số."
+    },
+    "vision": {
+      "title": "Tầm nhìn",
+      "description": "Trở thành nền tảng AI và NFT hàng đầu Đông Nam Á, tạo ra hệ sinh thái truyền thông số hoàn chỉnh giúp chuyển đổi ngành giải trí và bảo vệ quyền sở hữu trí tuệ."
+    }
+  },
+  "partners": {
+    "title": {
+      "line1": "Đối tác",
+      "line2": "chiến lược"
+    },
+    "subtitle": "Hợp tác với các nền tảng công nghệ hàng đầu thế giới để mang đến giải pháp toàn diện cho khách hàng",
+    "additionalText": "Và nhiều đối tác khác...",
+    "technologies": [
+      "AWS",
+      "Google Cloud",
+      "Azure",
+      "OpenAI",
+      "Ethereum",
+      "Polygon"
+    ]
+  }
+}

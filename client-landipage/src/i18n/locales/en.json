@@ -1,0 +1,438 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "close": "Close",
+    "open": "Open",
+    "yes": "Yes",
+    "no": "No",
+    "ok": "OK",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "export": "Export",
+    "import": "Import",
+    "download": "Download",
+    "upload": "Upload",
+    "share": "Share",
+    "copy": "Copy",
+    "paste": "Paste",
+    "select": "Select",
+    "all": "All",
+    "none": "None",
+    "more": "More",
+    "less": "Less"
+  },
+  "navigation": {
+    "home": "Home",
+    "services": "Services",
+    "technology": "Technology",
+    "portfolio": "Portfolio",
+    "about": "About Us",
+    "partners": "Partners",
+    "contact": "Contact",
+    "login": "Login",
+    "signUp": "Sign Up",
+    "getStarted": "Get Started",
+    "exploreAIStudio": "Explore AI Studio",
+    "watchDemoNFT": "Watch NFT Demo",
+    "scheduleConsultation": "Schedule Consultation"
+  },
+  "hero": {
+    "badge": "Revolutionary AI Platform for Media & NFT",
+    "title": {
+      "line1": "Ignite",
+      "line2": "creativity",
+      "line3": "with AI & Blockchain"
+    },
+    "subtitle": {
+      "line1": "Elevate experiences - Lead digital transformation",
+      "line2": "AI and Blockchain applications provide comprehensive solutions for digital media content production, NFT and copyright protection"
+    },
+    "stats": {
+      "costSavings": "70% Cost Savings",
+      "services": "5+ AI Services",
+      "copyright": "100% Copyright Protection"
+    },
+    "socialProof": "Trusted by artists, businesses and global creators",
+    "cta": {
+      "primary": "Explore AI Studio",
+      "secondary": "Watch NFT Demo"
+    }
+  },
+  "features": {
+    "badge": "Comprehensive Service Ecosystem",
+    "title": {
+      "line1": "Core",
+      "line2": "services"
+    },
+    "subtitle": "Explore comprehensive AI and Blockchain ecosystem for media production, entertainment and NFT with the most advanced technology",
+    "categories": [
+      "AI Production",
+      "Blockchain NFT",
+      "Content Creation",
+      "Media Platform"
+    ],
+    "services": [
+      {
+        "title": "AI Advertising Video Production",
+        "description": "Automate production processes, save 70% cost and time. Optimal solution for SME businesses wanting to accelerate advertising campaigns effectively."
+      },
+      {
+        "title": "Brand Podcast",
+        "description": "Use AI to produce and optimize podcast content, helping businesses convey professional messages and connect deeply with customers."
+      },
+      {
+        "title": "Children's Content",
+        "description": "Create safe and attractive children's films and music, suitable for YouTube Kids and OTT, meeting the content development needs for future generations."
+      },
+      {
+        "title": "MV & Artist Training",
+        "description": "Support professional MV production and training of new artists with modern AI technology, promoting the development of unique musical talents."
+      },
+      {
+        "title": "NFT Content",
+        "description": "Create and distribute digital products in NFT format (video, music, images, artists), apply blockchain to protect ownership and ensure transparency."
+      },
+      {
+        "title": "NFT Studio & Marketplace",
+        "description": "Develop integrated blockchain creation tools and NFT trading platforms, helping artists easily create, manage and commercialize digital assets."
+      },
+      {
+        "title": "Blockchain Copyright Protection",
+        "description": "Apply blockchain to record and verify intellectual property rights, prevent unauthorized copying, create a transparent environment for digital content creation."
+      },
+      {
+        "title": "AI Production Automation",
+        "description": "Integrate machine learning and NLP to automate the entire process from idea to finished product, ensuring high quality with optimal cost."
+      },
+      {
+        "title": "Multi-Platform Support",
+        "description": "Publish content on YouTube, TikTok, OTT and many other digital platforms, helping to expand reach and enhance user experience."
+      },
+      {
+        "title": "Artist Community",
+        "description": "Build diverse creative and content business networks, connecting artists, businesses and investors in the digital entertainment ecosystem."
+      },
+      {
+        "title": "Analytics & Insights",
+        "description": "Analyze content performance, track NFT market trends and detailed revenue reports to optimize creative and business strategies."
+      },
+      {
+        "title": "Enterprise Security",
+        "description": "Multi-layer security system with blockchain encryption, multi-factor authentication and compliance with international data security standards."
+      }
+    ],
+    "statistics": {
+      "services": "12+ AI Services",
+      "costSavings": "70% Cost Savings",
+      "support": "24/7 Technical Support",
+      "security": "100% Security"
+    },
+    "cta": {
+      "title": "Ready to transform your production process?",
+      "subtitle": "Join thousands of businesses and artists using NEXTVISION AI",
+      "primary": "Explore AI Studio Now",
+      "secondary": "Schedule Consultation"
+    },
+    "mobileHint": "Swipe to see more services"
+  },
+  "footer": {
+    "brand": {
+      "name": "NEXTVISION AI",
+      "description": "Advanced AI and Blockchain platform for media, entertainment and NFT. Ignite creativity - Elevate experiences - Lead digital transformation."
+    },
+    "contact": {
+      "email": "contact@nextvisions.ai",
+      "phone": "+1 678-480-6666",
+      "address": "1550 Beaver Ruin Rd #300, Norcross, GA 30093, USA"
+    },
+    "sections": {
+      "product": {
+        "title": "Product",
+        "links": [
+          "AI Services",
+          "Technology",
+          "Portfolio",
+          "API Documentation"
+        ]
+      },
+      "company": {
+        "title": "Company",
+        "links": [
+          "About NEXTVISION AI",
+          "Partners",
+          "Careers",
+          "Blog"
+        ]
+      },
+      "support": {
+        "title": "Support",
+        "links": [
+          "Support Center",
+          "Contact",
+          "Artist Community",
+          "Tutorials"
+        ]
+      },
+      "legal": {
+        "title": "Legal",
+        "links": [
+          "Privacy Policy",
+          "Terms of Service",
+          "NFT Rights",
+          "GDPR Compliance"
+        ]
+      }
+    },
+    "social": {
+      "facebook": "Facebook",
+      "twitter": "Twitter",
+      "linkedin": "LinkedIn",
+      "github": "GitHub"
+    },
+    "copyright": "© {{year}} NEXTVISION AI. All rights reserved."
+  },
+  "language": {
+    "switcher": "Language",
+    "english": "English",
+    "vietnamese": "Tiếng Việt",
+    "current": "Current Language"
+  },
+  "technology": {
+    "badge": "Breakthrough Technology",
+    "title": {
+      "line1": "Breakthrough",
+      "line2": "technology"
+    },
+    "subtitle": "Applying advanced AI and blockchain to revolutionize digital content production and copyright protection",
+    "stats": {
+      "aiContentMarket": "$247.41B AI Content Market 2029",
+      "aiContentMarketSublabel": "CAGR 41.90%",
+      "nftMarket": "$820.6B NFT Market 2035",
+      "nftMarketSublabel": "CAGR 32.32%",
+      "gamingNfts": "38% Gaming NFTs Share",
+      "gamingNftsSublabel": "Fastest growing",
+      "costReduction": "70% Cost Reduction",
+      "costReductionSublabel": "vs Traditional"
+    },
+    "services": [
+      {
+        "title": "NFT Studio & Marketplace",
+        "description": "Integrated blockchain NFT creation and trading platform with advanced AI design tools",
+        "features": [
+          "AI-powered NFT creation",
+          "Integrated marketplace",
+          "Secure smart contracts",
+          "Royalty management"
+        ]
+      },
+      {
+        "title": "Blockchain Copyright Protection",
+        "description": "Intellectual property rights registration and verification system using blockchain technology",
+        "features": [
+          "Digital fingerprinting",
+          "Copyright registry",
+          "Anti-piracy detection",
+          "Legal compliance"
+        ]
+      },
+      {
+        "title": "Machine Learning Engine",
+        "description": "Powerful AI engine integrating deep learning for automated content production",
+        "features": [
+          "Computer vision",
+          "Natural language processing",
+          "Audio synthesis",
+          "Content optimization"
+        ]
+      },
+      {
+        "title": "Computer Vision AI",
+        "description": "Computer vision technology for content analysis, editing and visual content optimization",
+        "features": [
+          "Video analytics",
+          "Auto-editing",
+          "Quality enhancement",
+          "Content moderation"
+        ]
+      },
+      {
+        "title": "Natural Language Processing",
+        "description": "Natural language processing for script production, lyrics and professional text content",
+        "features": [
+          "Script generation",
+          "Language translation",
+          "Sentiment analysis",
+          "Content personalization"
+        ]
+      },
+      {
+        "title": "Advanced Audio Synthesis",
+        "description": "AI voice and music synthesis for podcasts, music videos and professional voice-overs",
+        "features": [
+          "Voice cloning",
+          "Music composition",
+          "Audio enhancement",
+          "Multi-language support"
+        ]
+      }
+    ],
+    "mobileHint": "Swipe to view technology"
+  },
+  "portfolio": {
+    "badge": "Featured Portfolio Projects",
+    "title": {
+      "line1": "Portfolio",
+      "line2": "projects"
+    },
+    "subtitle": "Explore NEXTVISION AI's breakthrough projects that are revolutionizing NFT, streaming and digital content production",
+    "projects": [
+      {
+        "title": "EggyMon",
+        "subtitle": "Global NFT competition",
+        "description": "NFT gaming playground with massive $300,000 prize attracting thousands of artists and collectors from around the world.",
+        "features": [
+          "$300,000 Prize",
+          "Thousands of NFT artworks",
+          "Global community",
+          "Gaming ecosystem"
+        ],
+        "stats": { "value": "$300K", "label": "Prize" },
+        "status": "Ongoing",
+        "category": "NFT Competition"
+      },
+      {
+        "title": "3D NFT Manufacturing",
+        "subtitle": "NFT 3D printing production",
+        "description": "Advanced 3D printing technology that transforms digital NFT artworks into high-quality physical products, creating a bridge between virtual and real worlds.",
+        "features": [
+          "High-quality 3D printing",
+          "Premium materials",
+          "NFT shape definition",
+          "Physical collectibles"
+        ],
+        "stats": { "value": "10K+", "label": "Products" },
+        "status": "Production",
+        "category": "Manufacturing"
+      },
+      {
+        "title": "OTT AI Platform",
+        "subtitle": "Smart streaming platform",
+        "description": "OTT platform integrated with AI for content personalization, user experience optimization and automated video production processes.",
+        "features": [
+          "AI content curation",
+          "Personalized streaming",
+          "Auto video generation",
+          "Multi-platform support"
+        ],
+        "stats": { "value": "1M+", "label": "Users" },
+        "status": "Beta Testing",
+        "category": "Streaming Platform"
+      },
+      {
+        "title": "NFT Studio & Marketplace",
+        "subtitle": "Complete NFT ecosystem",
+        "description": "NFT platform with integrated AI Studio tools, helping artists easily create, manage and commercialize their works.",
+        "features": [
+          "AI-powered creation tools",
+          "Integrated marketplace",
+          "Smart contract automation",
+          "Royalty management"
+        ],
+        "stats": { "value": "50K+", "label": "NFTs" },
+        "status": "Live",
+        "category": "NFT Platform"
+      }
+    ],
+    "stats": {
+      "majorProjects": "4+ Major Projects",
+      "prizes": "$300K+ Prizes",
+      "users": "1M+ Users",
+      "nftsCreated": "50K+ NFTs Created"
+    },
+    "mobileHint": "Swipe to view projects"
+  },
+  "about": {
+    "title": {
+      "line1": "About",
+      "line2": "NEXTVISION AI"
+    },
+    "subtitle": "Leading experts in AI, Blockchain and digital media",
+    "badge": "Market Leader",
+    "heading": "Pioneering AI and Blockchain technology for media",
+    "description": "NEXTVISION AI proudly leads in applying AI and Blockchain in the media and entertainment industry. We are committed to delivering innovative, efficient solutions with reasonable costs, helping customers optimize production processes and expand the value of digital content in the digital age.",
+    "achievements": [
+      "Strategic partnerships with YouTube, TikTok, and OTT platforms",
+      "Internationally certified AI and Blockchain technology",
+      "Leadership team with extensive international experience",
+      "Global multi-platform and multi-language support",
+      "70% cost savings compared to traditional methods",
+      "Complete NFT ecosystem and copyright protection"
+    ],
+    "cta": {
+      "primary": "Learn More",
+      "secondary": "Contact Consulting"
+    },
+    "stats": {
+      "artists": "1000+ Artists & Businesses",
+      "countries": "2+ Countries Served",
+      "savings": "70% Cost Savings",
+      "protection": "100% Copyright Protection"
+    },
+    "team": {
+      "title": "Leadership Team",
+      "subtitle": "Top experts with international experience in AI, Blockchain and media",
+      "members": [
+        {
+          "name": "Anthony Long Huynh",
+          "role": "CEO & Founder",
+          "description": "Founder with extensive international experience in AI and media. Expert in product development strategy and global market expansion."
+        },
+        {
+          "name": "Ho Ngoc Hai (Velik)",
+          "role": "CTO",
+          "description": "Blockchain & AI expert with over 6 years of experience in system development and cybersecurity. Architect of NEXTVISION AI technology platform."
+        },
+        {
+          "name": "Nguyễn Thanh Tùng (Mark)",
+          "role": "Co-Founder",
+          "description": "Financial investment expert with over 10 years of experience in strategy and business development in technology and media."
+        }
+      ]
+    },
+    "mission": {
+      "title": "Mission",
+      "description": "Democratize AI and Blockchain technology, making advanced technology accessible to artists, businesses and creators, driving innovation in the digital age."
+    },
+    "vision": {
+      "title": "Vision",
+      "description": "Become Southeast Asia's leading AI and NFT platform, creating a complete digital media ecosystem that transforms the entertainment industry and protects intellectual property rights."
+    }
+  },
+  "partners": {
+    "title": {
+      "line1": "Strategic",
+      "line2": "partners"
+    },
+    "subtitle": "Collaborating with world-leading technology platforms to deliver comprehensive solutions to customers",
+    "additionalText": "And many other partners...",
+    "technologies": [
+      "AWS",
+      "Google Cloud",
+      "Azure",
+      "OpenAI",
+      "Ethereum",
+      "Polygon"
+    ]
+  }
+}

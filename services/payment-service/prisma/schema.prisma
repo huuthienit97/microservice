@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model PaymentIntent {
+  id            String         @id @default(cuid())
+  userId        String?
+  status        PaymentStatus  @default(CREATED)
+  amountFiat    Decimal        @db.Decimal(18, 2)
+  currencyFiat  String
+  tokenSymbol   String
+  chainId       Int
+  amountToken   String         // store as human string to avoid rounding diff in matching
+  fromAddress   String?
+  toAddress     String
+  quoteRate     Decimal        @db.Decimal(30, 10)
+  expiresAt     DateTime
+  txHash        String?        @unique
+  confirmations Int?           @default(0)
+  // ✅ Enhanced onchain data storage
+  blockNumber   BigInt?        // Block where transaction was mined
+  blockHash     String?        // Block hash for additional verification
+  gasUsed       BigInt?        // Gas used for the transaction
+  gasPrice      BigInt?        // Gas price in wei
+  logIndex      Int?           // Log index within the transaction
+  transactionIndex Int?        // Transaction index within the block
+  actualAmountReceived String? // Actual amount received from blockchain
+  onchainMetadata      Json?    // Additional onchain data (receipts, etc.)
+  processedAt   DateTime?      // When watcher processed this payment
+  metadata      Json?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  events        PaymentEvent[]
+  // ✅ Indexes for efficient queries
+  @@index([txHash, status])
+  @@index([chainId, blockNumber])
+  @@index([status, expiresAt])
+}
+
+model PaymentEvent {
+  id         String   @id @default(cuid())
+  paymentId  String
+  type       String
+  payload    Json?
+  createdAt  DateTime @default(now())
+  payment    PaymentIntent @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+}
+
+model WatcherState {
+  key                String  @id
+  lastProcessedBlock Int
+  updatedAt          DateTime @updatedAt
+}
+
+// ✅ NEW: Transaction deduplication tracking
+model ProcessedTransaction {
+  id              String   @id @default(cuid())
+  txHash          String   @unique
+  blockNumber     BigInt
+  blockHash       String
+  chainId         Int
+  logIndex        Int
+  tokenAddress    String   // Contract address (USDT/USDC)
+  fromAddress     String
+  toAddress       String
+  amount          String   // Raw amount from blockchain
+  paymentIntentId String?  // Associated payment intent (if matched)
+  processedAt     DateTime @default(now())
+  metadata        Json?    // Additional processing metadata
+  
+  // ✅ Unique constraint prevents duplicate processing
+  @@unique([txHash, logIndex, chainId])
+  @@index([blockNumber, chainId])
+  @@index([txHash, chainId])
+}
+
+enum PaymentStatus {
+  CREATED
+  PENDING
+  CONFIRMED
+  FAILED
+  EXPIRED
+  REFUNDED
+}
+
+

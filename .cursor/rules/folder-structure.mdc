@@ -1,0 +1,307 @@
+---
+description: Cấu trúc thư mục chuẩn cho microservice project - đảm bảo organization và consistency
+alwaysApply: true
+---
+
+## 📁 Folder Structure Rule
+
+### **Mục đích:**
+Định nghĩa cấu trúc thư mục chuẩn cho project microservice, đảm bảo organization, consistency và dễ maintain.
+
+### **Cấu trúc tổng thể:**
+
+```
+mircoservice-project/
+├── .cursor/                    # Cursor IDE configuration
+│   ├── rules/                  # Project rules & guidelines
+│   └── ignore                  # Cursor ignore patterns
+├── client/                     # NextJS frontend application
+│   ├── public/                 # Static assets
+│   ├── src/
+│   │   ├── app/                # Next.js 13+ app router
+│   │   ├── components/         # Reusable UI components
+│   │   ├── contexts/           # React contexts
+│   │   ├── hooks/              # Custom hooks
+│   │   ├── i18n/               # Internationalization
+│   │   ├── lib/                # Utility libraries
+│   │   ├── messages/           # Translation files
+│   │   └── types/              # TypeScript definitions
+│   ├── tailwind.config.js
+│   └── package.json
+├── services/                   # Microservices backend
+│   ├── auth-service/           # Authentication service (Port 7001)
+│   ├── user-service/           # User management & RBAC (Port 7002)
+│   ├── storage-service/        # File storage service (Port 7003)
+│   ├── blog-service/           # Blog/CMS service (Port 7004)
+│   ├── ppoint-service/         # Points/Rewards service (Port 7009)
+│   ├── nft-service/            # NFT marketplace (Port 7010)
+│   ├── wallet-service/         # Wallet management (Port 7011)
+│   ├── eggymon-challenge-service/ # Challenge system (Port 7011)
+│   └── news-feed-service/      # News feed service (Port 7012)
+├── packages/                   # Shared packages
+│   └── shared/                 # Common utilities & types
+├── docs/                       # Documentation
+│   ├── 01-architecture/        # System architecture docs
+│   ├── 02-services/           # Service-specific docs
+│   ├── 03-rbac/               # RBAC system docs
+│   ├── 04-implementation/      # Implementation guides
+│   ├── 05-deployment/         # Deployment guides
+│   └── README.md               # Main documentation index
+├── scripts/                    # Utility scripts
+├── test/                       # Test files & utilities
+└── README.md                   # Project README
+```
+
+### **Chi tiết từng thư mục:**
+
+#### **🔧 .cursor/ - IDE Configuration**
+```
+.cursor/
+├── rules/                      # Project rules (MDC files)
+│   ├── reject-npm.mdc          # NPM scripts restrictions
+│   ├── user-admin.mdc          # Admin test account
+│   ├── folder-structure.mdc    # This file
+│   └── *.mdc                   # Other project rules
+└── ignore                      # Cursor ignore patterns
+```
+
+#### **🌐 client/ - NextJS Frontend**
+```
+client/
+├── public/                     # Static assets
+│   ├── images/                 # Images, icons, logos
+│   ├── fonts/                  # Custom fonts
+│   └── favicon.ico
+├── src/
+│   ├── app/                    # Next.js 13+ app router
+│   │   ├── (auth)/             # Route groups
+│   │   ├── api/                # API routes
+│   │   ├── globals.css         # Global styles
+│   │   └── layout.tsx          # Root layout
+│   ├── components/             # Reusable UI components
+│   │   ├── ui/                 # Base UI components
+│   │   ├── forms/              # Form components
+│   │   ├── layouts/            # Layout components
+│   │   └── features/           # Feature-specific components
+│   ├── contexts/               # React contexts
+│   │   ├── AuthContext.tsx     # Authentication context
+│   │   └── ThemeContext.tsx    # Theme context
+│   ├── hooks/                  # Custom hooks
+│   │   ├── useAuth.ts          # Authentication hooks
+│   │   ├── useApi.ts           # API hooks
+│   │   └── useLocalStorage.ts  # Storage hooks
+│   ├── i18n/                   # Internationalization
+│   │   ├── config.ts           # i18n configuration
+│   │   └── middleware.ts       # i18n middleware
+│   ├── lib/                    # Utility libraries
+│   │   ├── axios.ts            # HTTP client config
+│   │   ├── utils.ts            # General utilities
+│   │   └── validations.ts      # Validation schemas
+│   ├── messages/               # Translation files
+│   │   ├── en.json             # English translations
+│   │   └── vi.json             # Vietnamese translations
+│   └── types/                  # TypeScript definitions
+│       ├── api.types.ts        # API response types
+│       ├── component.types.ts  # Component props types
+│       └── index.ts            # Type exports
+├── middleware.ts               # Next.js middleware
+├── tailwind.config.js
+├── next.config.js
+├── package.json
+└── tsconfig.json
+```
+
+#### **⚙️ services/ - Backend Microservices**
+```
+services/
+├── [service-name]/
+│   ├── src/
+│   │   ├── config/             # Configuration files
+│   │   │   ├── database.config.ts
+│   │   │   ├── jwt.config.ts
+│   │   │   └── swagger.config.ts
+│   │   ├── types/              # TypeScript types
+│   │   │   ├── request.types.ts
+│   │   │   ├── response.types.ts
+│   │   │   └── service.types.ts
+│   │   ├── utils/              # Utility functions
+│   │   │   ├── database.utils.ts
+│   │   │   ├── validation.utils.ts
+│   │   │   └── response.utils.ts
+│   │   ├── middleware/         # Express middleware
+│   │   │   ├── auth.middleware.ts
+│   │   │   ├── validation.middleware.ts
+│   │   │   └── error.middleware.ts
+│   │   ├── repositories/       # Data access layer
+│   │   │   ├── base.repository.ts
+│   │   │   └── [entity].repository.ts
+│   │   ├── services/           # Business logic layer
+│   │   │   ├── [feature].service.ts
+│   │   │   └── base.service.ts
+│   │   ├── controllers/        # HTTP handlers
+│   │   │   └── [feature].controller.ts
+│   │   ├── routes/             # Route definitions
+│   │   │   ├── [feature].routes.ts
+│   │   │   ├── docs/           # Swagger documentation
+│   │   │   └── index.routes.ts
+│   │   ├── validators/         # Input validation
+│   │   │   └── [feature].validators.ts
+│   │   └── index.ts            # Application entry point
+│   ├── tests/                  # Test files
+│   │   ├── unit/
+│   │   ├── integration/
+│   │   └── e2e/
+│   ├── prisma/                 # Database schema (if using Prisma)
+│   ├── package.json
+│   └── README.md
+```
+
+#### **📚 docs/ - Documentation**
+```
+docs/
+├── 01-architecture/            # System architecture
+│   ├── overview.md             # System overview
+│   ├── microservices.md        # Microservice architecture
+│   └── database-design.md      # Database design
+├── 02-services/               # Service documentation
+│   ├── auth-service.md         # Auth service docs
+│   ├── user-service.md         # User service docs
+│   └── *.md                    # Other service docs
+├── 03-rbac/                   # RBAC system
+│   ├── roles.md                # Role definitions
+│   ├── permissions.md          # Permission system
+│   └── implementation.md       # RBAC implementation
+├── 04-implementation/          # Implementation guides
+│   ├── getting-started.md      # Setup guide
+│   ├── development.md          # Development workflow
+│   └── deployment.md           # Deployment guide
+├── 05-deployment/             # Deployment documentation
+│   ├── docker.md               # Docker setup
+│   ├── kubernetes.md           # K8s deployment
+│   └── ci-cd.md                # CI/CD pipeline
+├── service-enhancements-for-nft.md
+└── README.md                   # Documentation index
+```
+
+#### **📦 packages/ - Shared Packages**
+```
+packages/
+└── shared/
+    ├── src/
+    │   ├── types/              # Shared TypeScript types
+    │   ├── utils/              # Shared utilities
+    │   ├── constants/          # Shared constants
+    │   └── validations/        # Shared validation schemas
+    ├── package.json
+    └── tsconfig.json
+```
+
+#### **🧪 test/ - Test Files**
+```
+test/
+├── setup-test-data.js          # Database seeding
+├── check-blog-db.js            # Database verification
+├── [service]-tests/            # Service-specific tests
+├── integration-tests/          # Integration tests
+├── e2e-tests/                  # End-to-end tests
+└── utils/                      # Test utilities
+```
+
+### **Quy tắc đặt tên:**
+
+#### **📁 Thư mục:**
+- **snake_case**: `auth_service`, `user_management`
+- **kebab-case**: `auth-service`, `user-management` (preferred)
+- **camelCase**: Chỉ cho component folders trong React
+
+#### **📄 Files:**
+- **kebab-case**: `auth-service.ts`, `user-controller.ts`
+- **camelCase**: React components `UserProfile.tsx`
+- **PascalCase**: Class names, Component names
+
+#### **🗂️ File Extensions:**
+- `.ts`: TypeScript implementation
+- `.tsx`: React components
+- `.js`: JavaScript (legacy)
+- `.jsx`: React components (legacy)
+- `.json`: Configuration files
+- `.md`: Documentation
+- `.mdc`: Cursor rules
+
+### **Best Practices:**
+
+#### **🎯 Organization:**
+- **Single responsibility**: Mỗi thư mục có một mục đích rõ ràng
+- **Logical grouping**: Related files cùng thư mục
+- **Scalability**: Cấu trúc dễ mở rộng
+- **Discoverability**: Dễ tìm files
+
+#### **🔧 Maintenance:**
+- **Consistent naming**: Tuân thủ naming conventions
+- **Documentation**: README.md cho mỗi thư mục quan trọng
+- **Version control**: Git-friendly structure
+- **IDE friendly**: Tối ưu cho navigation
+
+#### **🚀 Development:**
+- **Fast navigation**: Ctrl+P, file search
+- **Import paths**: Relative imports rõ ràng
+- **Build optimization**: Tree-shaking friendly
+- **Testing**: Test files gần source code
+
+### **Migration Guide:**
+
+#### **Khi thêm service mới:**
+```bash
+# 1. Tạo thư mục service
+mkdir services/new-service
+
+# 2. Copy structure từ service có sẵn
+cp -r services/auth-service/* services/new-service/
+
+# 3. Update configuration
+# - package.json
+# - src/config/database.config.ts
+# - src/index.ts (port number)
+# - README.md
+
+# 4. Update docs
+# - docs/02-services/new-service.md
+# - docs/README.md
+```
+
+#### **Khi refactor existing code:**
+```bash
+# 1. Backup current structure
+cp -r services/old-structure services/old-structure.backup
+
+# 2. Apply new structure gradually
+# 3. Update imports
+# 4. Test thoroughly
+# 5. Remove backup when stable
+```
+
+### **Tools & Automation:**
+
+#### **Generate service structure:**
+```bash
+# Script để tạo service mới
+./scripts/create-service.sh new-service-name 7013
+```
+
+#### **Validate structure:**
+```bash
+# Check folder structure compliance
+./scripts/validate-structure.sh
+```
+
+#### **Update documentation:**
+```bash
+# Auto-generate folder tree
+tree -I 'node_modules|*.log' > docs/folder-structure.md
+```
+
+### **Important Notes:**
+- **Consistency**: Tuân thủ structure này cho tất cả services
+- **Evolution**: Cấu trúc có thể evolve nhưng phải backward compatible
+- **Documentation**: Update docs khi thay đổi structure
+- **Team alignment**: Discuss changes với team trước khi implement
